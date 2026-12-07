@@ -4145,7 +4145,7 @@ export default function Flashbolt({ shared }: { shared?: SharedPublication } = {
 
               {(learnPhase === "session" || reviewedAttempt) && currentLearnCard && (
                 <>
-                  <header className={`learn-session-header has-set-navigation${(reviewedAttempt?.retryPass ?? learnRetryPass) ? " has-retry" : ""}`}>
+                  <header className="learn-session-header has-set-navigation">
                     <Link className="learn-exit" to={routePathForView("set", selectedSet.id)} aria-label="Exit Learn">×</Link>
                     <div className="learn-question-heading">
                       {previousLearnNavigationPath && previousLearnNavigationSet ? (
@@ -4165,7 +4165,6 @@ export default function Flashbolt({ shared }: { shared?: SharedPublication } = {
                         </Link>
                       ) : learnNavigationSets.length > 1 && <span className="learn-next-set-end">Last set{folder || shared?.folder ? " in folder" : ""}</span>}
                       <h1 className="learn-session-set-title">{selectedSet.title}</h1>
-                      {(reviewedAttempt?.retryPass ?? learnRetryPass) && <div className="learn-retry-notice" role="status"><strong><span aria-hidden="true">↻</span> RETRY</strong><span>Previously missed — try this one again.</span></div>}
                     </div>
                     <div className="learn-session-progress" aria-live="polite">
                       <div className="learn-round-track" aria-label={`${learnQuestionsAnswered} of ${learnQuestionsTotal} total questions answered`}>
@@ -4219,6 +4218,7 @@ export default function Flashbolt({ shared }: { shared?: SharedPublication } = {
                     </div>
                     <div className={`question-card ${learnAnswer ? "ready-to-continue" : ""}`} onClick={(event) => { if (learnGoal === "understand" || !learnAnswer || event.target instanceof Element && event.target.closest("button, input, textarea, select, a, label, .study-explanation")) return; const retypeRequired = !learnLastCorrect && learnOptions.retypeCorrectAnswers; if (retypeRequired && normalizeAnswer(learnRetypeAnswer) !== normalizeAnswer(currentLearnCorrectAnswer)) return; nextLearnQuestion(); }}>
                       <div className="learn-question-stage"><span className="eyebrow">{currentLearnQuestionKind === "written" ? `Write the ${currentLearnAnswerSide}` : currentLearnQuestionKind === "true-false" ? "True or false" : currentLearnQuestionKind === "select-all" ? "Select all that apply" : currentLearnQuestionKind === "flashcard" ? "Recall, then reveal" : `Choose the ${currentLearnAnswerSide}`}</span></div>
+                      {learnRetryPass && <div className="learn-retry-notice" role="status"><strong><span aria-hidden="true">↻</span> RETRY</strong><span>Previously missed — try this one again.</span></div>}
                       <h1>{currentLearnPrompt}</h1>
                       {learnOptions.showImagesOnQuestions && currentLearnCard.imageData && <img width={320} height={185} className="learn-question-image" src={currentLearnCard.imageData} alt={currentLearnCard.imageName ?? "Question study aid"} />}
 

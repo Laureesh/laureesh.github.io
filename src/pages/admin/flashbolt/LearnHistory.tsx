@@ -46,6 +46,7 @@ export default function LearnHistory({ attempt, onNext, onReturn, explanation, r
     </div>
     <div className="question-card ready-to-continue">
       <div className="learn-question-stage"><span className="eyebrow">{attempt.stage ?? "Choose the definition"}</span></div>
+      {attempt.retryPass && <div className="learn-retry-notice" role="status"><strong><span aria-hidden="true">↻</span> RETRY</strong><span>Previously missed — try this one again.</span></div>}
       <h1>{attempt.prompt}</h1>
       {attempt.imageData && <img width={320} height={185} className="learn-question-image" src={attempt.imageData} alt="Question study aid" />}
       {attempt.kind === "written" || attempt.kind === "flashcard" ? <div className="written-answer"><label><span>Your answer</span><input value={attempt.answer} disabled /></label><p>Correct answer: <strong>{attempt.correctAnswer}</strong></p></div> :

@@ -156,11 +156,10 @@ test('Learn labels actual retries, retains the label on resume, and clears it fo
     for (const width of [390, 1800]) {
       await page.setViewportSize({ width, height: 900 });
       const bounds = await retry.boundingBox();
-      const question = await page.locator('.learn-current-question').boundingBox();
-      assert(bounds.x >= question.x + question.width, 'Retry belongs to the right of the question number');
-      assert(bounds.y < question.y + question.height && question.y < bounds.y + bounds.height, 'Retry and question share a header row');
-      assert(bounds.x + bounds.width <= width);
-      assert.equal(await page.locator('.question-card .learn-retry-notice').count(), 0);
+      const question = await page.locator('.question-card h1').boundingBox();
+      assert(bounds.y + bounds.height <= question.y, 'Retry appears above the question text');
+      assert(bounds.x >= 0 && bounds.x + bounds.width <= width);
+      assert.equal(await page.locator('.question-card .learn-retry-notice').count(), 1);
     }
     await page.screenshot({ path: '/tmp/flashbolt-retry-header.png', fullPage: true });
     await page.locator('.answer-grid button').filter({ hasText: 'Code' }).click();
