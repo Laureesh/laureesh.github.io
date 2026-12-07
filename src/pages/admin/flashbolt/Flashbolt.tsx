@@ -1752,6 +1752,9 @@ export default function Flashbolt({ shared }: { shared?: SharedPublication } = {
     learnMasteryTarget,
     learnQuestionsAnswered,
   );
+  const learnAnsweredPercentage = learnQuestionsTotal > 0
+    ? ((learnQuestionsAnswered / learnQuestionsTotal) * 100).toFixed(1)
+    : "0.0";
   const learnQuestionSegmentCount = Math.max(1, Math.ceil(Math.max(1, learnQuestionsTotal) / 7));
   const learnStatusCounts = enabledLearnCards.reduce((counts, card) => {
     const confidence = selectedLearnProgress[card.id]?.confidence ?? 0;
@@ -4168,7 +4171,7 @@ export default function Flashbolt({ shared }: { shared?: SharedPublication } = {
                     </div>
                     <div className="learn-session-progress" aria-live="polite">
                       <div className="learn-round-track" aria-label={`${learnQuestionsAnswered} of ${learnQuestionsTotal} total questions answered`}>
-                        <span className="learn-progress-badge learn-answered-review"><span aria-label={`${learnQuestionsAnswered} of ${learnQuestionsTotal} questions answered`}><strong>{learnQuestionsAnswered}<span className="learn-progress-total"> / {learnQuestionsTotal}</span></strong><small>Answered</small></span><button type="button" className="button quiet" disabled={previousLearnIndex < 0} onClick={() => setLearnReviewIndex(previousLearnIndex)}>Previous</button></span>
+                        <span className="learn-progress-badge learn-answered-review"><span aria-label={`${learnQuestionsAnswered} of ${learnQuestionsTotal} questions answered (${learnAnsweredPercentage}%)`}><strong>{learnQuestionsAnswered}<span className="learn-progress-total"> / {learnQuestionsTotal}</span></strong><small>Answered · {learnAnsweredPercentage}%</small></span><button type="button" className="button quiet" disabled={previousLearnIndex < 0} onClick={() => setLearnReviewIndex(previousLearnIndex)}>Previous</button></span>
                         <div className="learn-segments">{Array.from({ length: learnQuestionSegmentCount }, (_, groupIndex) => {
                           const segmentStart = groupIndex * 7;
                           const segmentSize = Math.min(7, Math.max(1, learnQuestionsTotal - segmentStart));
