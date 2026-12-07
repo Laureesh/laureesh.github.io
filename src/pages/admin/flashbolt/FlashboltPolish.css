@@ -1449,29 +1449,21 @@
   .flashbolt-shell .has-set-navigation .learn-current-question { min-width: 0; padding: 8px; }
 }
 
-/* Overall set mastery stays visible across Learn's goal, session, and results screens. */
-.flashbolt-shell .learn-set-progress {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+/* Compact set mastery occupies the space between set navigation and Options. */
+.flashbolt-shell .learn-set-mastery-inline {
+  grid-area: total;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 12px 20px;
-  margin: 0 0 18px;
-  padding: 16px 20px;
-  border: 1px solid var(--line-soft);
-  border-radius: 16px;
-  background: linear-gradient(110deg, color-mix(in srgb, var(--learn-mastery-color) 9%, transparent), transparent 70%);
+  justify-self: center;
+  gap: 4px;
+  min-width: 0;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
 }
-.flashbolt-shell .learn-set-progress-copy { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
-.flashbolt-shell .learn-set-progress-copy > span { color: var(--ink); font-size: 14px; font-weight: 700; }
-.flashbolt-shell .learn-set-progress-copy > small { color: var(--muted); font-size: 12px; }
-.flashbolt-shell .learn-set-progress-value { color: var(--learn-mastery-color); font-size: 30px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
-.flashbolt-shell .learn-set-progress-value > span { margin-left: 2px; font-size: 18px; }
-.flashbolt-shell .learn-set-progress-track { grid-column: 1 / -1; height: 6px; overflow: hidden; border-radius: 99px; background: var(--line-soft); }
-.flashbolt-shell .learn-set-progress-track > span { display: block; height: 100%; border-radius: inherit; background: var(--learn-mastery-color); transition: width 300ms ease, background 300ms ease; }
-@media (max-width: 600px) {
-  .flashbolt-shell .learn-set-progress { padding: 12px 14px; gap: 10px 12px; border-radius: 12px; }
-  .flashbolt-shell .learn-set-progress-copy { flex-direction: column; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .flashbolt-shell .learn-set-progress-track > span { transition: none; }
+.flashbolt-shell .learn-set-mastery-inline > span { color: var(--muted); font-size: calc(11px * var(--learn-size-header, 1)); line-height: 1.4; }
+.flashbolt-shell .learn-set-mastery-inline b { color: var(--ink); font-weight: 650; white-space: nowrap; }
+.flashbolt-shell .learn-set-mastery-inline > strong { font-size: calc(24px * var(--learn-size-header, 1)); font-weight: 800; line-height: 1.1; }
+@media (max-width: 1200px) {
+  .flashbolt-shell .learn-page .learn-session-header.has-set-navigation .learn-answered-review { grid-area: answered; }
 }

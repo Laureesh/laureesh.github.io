@@ -4163,11 +4163,6 @@ export default function Flashbolt({ shared }: { shared?: SharedPublication } = {
 
           {!search && view === "learn" && selectedSet && (
             <section className={`learn-page ${learnPhase === "session" ? "session-active" : ""}`} data-large-header={learnTextSizes.sizes.header > 125 || undefined} data-large-panels={Math.max(learnTextSizes.sizes.knowledge, learnTextSizes.sizes.rounds) > 125 || undefined} style={{ ...learnTextSizes.style, "--set-color": getSetColor(selectedSet.color).hex } as CSSProperties}>
-              <div className="learn-set-progress" style={{ "--learn-mastery-color": learnSetPercentage === 0 ? "var(--muted)" : `hsl(${learnSetPercentage * 1.2} 75% 65%)` } as CSSProperties}>
-                <div className="learn-set-progress-copy"><span>Set mastery</span><small>{learnSetMasteredCount} of {selectedSet.cards.length} terms mastered</small></div>
-                <strong className="learn-set-progress-value">{learnSetPercentage}<span>%</span></strong>
-                <div className="learn-set-progress-track" role="progressbar" aria-label={`Set mastery for ${selectedSet.title}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={learnSetPercentage} aria-valuetext={`${learnSetPercentage}%, ${learnSetMasteredCount} of ${selectedSet.cards.length} terms mastered`}><span style={{ width: `${learnSetPercentage}%` }} /></div>
-              </div>
               {learnPhase === "goal" && (
                 <div className="learn-goal-screen">
                   <Link className="back-link" to={routePathForView("set", selectedSet.id)}>← Back to set</Link>
@@ -4216,6 +4211,10 @@ export default function Flashbolt({ shared }: { shared?: SharedPublication } = {
                           return <i key={groupIndex}><b style={{ width: `${(answeredInSegment / segmentSize) * 100}%` }} /></i>;
                         })}</div>
                       </div>
+                    </div>
+                    <div className="learn-set-mastery-inline" aria-label={`${learnSetMasteredCount} of ${selectedSet.cards.length} terms mastered, ${learnSetPercentage}%`}>
+                      <span><b>{learnSetMasteredCount}/{selectedSet.cards.length}</b> terms mastered</span>
+                      <strong style={{ color: learnSetPercentage === 0 ? "var(--muted)" : `hsl(${learnSetPercentage * 1.2} 75% 65%)` }}>{learnSetPercentage}%</strong>
                     </div>
                     <button className="learn-options-button" onClick={openLearnOptions}>⚙ Options</button>
                   </header>
