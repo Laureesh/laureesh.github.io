@@ -1,0 +1,569 @@
+Question 101
+For Deadlock prevention, while violating Hold and Wait (Session Timer approach) if wait time expires, then process has to release all held resources.
+
+answer
+A
+True
+Correct Answer:
+B
+False
+
+Explanation
+Releasing held resources when a **timeout** expires can break a wait and allow another process to proceed.
+
+A timeout alone does not guarantee deadlock prevention, so the question's classification needs review.
+
+Question 102
+Which of the following is NOT a characteristic of deadlock?
+
+answer
+A
+Mutual Exclusion
+B
+Non-Circular wait
+Correct Answer:
+C
+Non-Preemption
+D
+Hold and Wait
+
+Explanation
+**Non-circular wait** is not a deadlock condition because deadlock requires a circular chain of waiting processes.
+
+Preventing that cycle removes one necessary condition.
+
+Question 103
+If a resource has multiple instances (Can be accessed by multiple processes) but there is cycle (Circular wait) means all processes are waiting of each other, however banking algorithm is in placed, then________
+
+answer
+A
+Deadlock will not occur at all
+B
+100% chance of Deadlock
+C
+Possibility of No deadlock
+Correct Answer:
+D
+None of them
+
+Explanation
+With multiple instances of a resource, a cycle means there is a **possibility of no deadlock**, because another instance may become available.
+
+A correctly applied Banker's algorithm prevents unsafe allocations, making that part of the question ambiguous.
+
+Question 104
+The banker's algorithm is mainly used by OS to generate safe sequence so, deadlock can be avoided.
+
+answer
+A
+True
+Correct Answer:
+B
+False
+
+Explanation
+**True.** The **Banker's algorithm** checks whether there is an order in which all processes could finish before granting a resource request.
+
+That order is called a safe sequence.
+
+Question 105
+To prevent the deadlocks, usually, it is impossible to violate Mutual Exclusion, since we cannot make all the resources cooperating (share-able).
+
+answer
+A
+True
+Correct Answer:
+B
+False
+
+Explanation
+**True.** Some resources cannot safely be shared at the same time, so removing **mutual exclusion** is not always possible.
+
+For example, two jobs cannot independently control the same printer at once.
+
+Question 106
+In Resources Allocation Graph, the vertex is used for depiction of Processes and Resources. To represent the _________ square is being used.
+
+answer
+A
+Resources
+Correct Answer:
+B
+Processes
+C
+Threads
+D
+Deadlock
+
+Explanation
+A square or rectangle represents a **resource type** in a resource-allocation graph.
+
+Dots inside it commonly represent individual instances of that resource.
+
+Question 107
+As per system model, In OS, after using the resources the process _____ resource.
+
+answer
+A
+Assign to other process
+B
+Hold
+C
+Release
+Correct Answer:
+D
+Preempt
+
+Explanation
+A process **releases** a resource after using it so another process can obtain it.
+
+Question 108
+The Circular wait, Hold & wait, Non-Preemption and ___________ are the conditions which results in deadlocks. If any one of them violates then deadlock will not occur.
+
+answer
+A
+Mutual Exclusion
+Correct Answer:
+B
+Wrong Resources Allocation Configuration
+C
+Vertex and Edge
+D
+Session Timed out
+
+Explanation
+**Mutual exclusion** means at least one resource can be used by only one process at a time.
+
+It is one of four necessary deadlock conditions; preventing any one prevents deadlock.
+
+Question 109
+In Group acquiring scheme of Hold and wait Violation (Deadlock prevention), the process will acquire resources in groups (rather than acquiring all required resources together) and then it must has to ________ the held group before making a fresh group acquiring request.
+
+answer
+A
+Release
+Correct Answer:
+B
+keep holding
+C
+compress
+
+Explanation
+The process must **release** its current resource group before requesting another, so it does not hold one group while waiting for the next.
+
+Question 110
+The ____________ is used to avoid and detect the deadlocks in OS. In that _______ we need to provide detailed information to OS about all incoming processes and their resources requirements.
+
+answer
+A
+Banker's Algorithm
+Correct Answer:
+B
+Violation of Circular Wait
+C
+Violation of Mutual Exculsion
+D
+Violation of Non-Pre-emption
+
+Explanation
+The **Banker's algorithm** uses declared maximum resource needs to decide whether granting a request is safe.
+
+It is a deadlock-avoidance method, not the standard method for detecting an existing deadlock.
+
+Question 111
+In Deadlock Prevention, for Non-preemption violation, the high priority processes are allowed to preempt resources of Low Priority even if they are in running state.
+
+answer
+A
+True
+B
+False
+Correct Answer:
+
+Explanation
+**False.** Taking resources away to prevent deadlock depends on whether they can be safely released and restored, not simply on process priority.
+
+Some resources cannot safely be taken away during use.
+
+Question 112
+"The process will acquire resources only if all the required resources are available" is the Conservative approach to violate Hold and wait trait of deadlocks.
+
+answer
+A
+True
+Correct Answer:
+B
+False
+
+Explanation
+**True.** Requiring a process to obtain all needed resources together prevents it from holding some while waiting for others.
+
+This removes the **hold-and-wait** condition.
+
+Question 113
+For real time systems (e.g. You tube, Netflix etc.) _____ deadlock handling is more suitable.
+
+answer
+A
+Deadlock Prevention
+Correct Answer:
+B
+Deadlock Avoidance
+C
+Deadlock Recovery
+D
+Deadlock Ignorance
+
+Explanation
+**Deadlock prevention** can help deadline-sensitive systems avoid getting stuck waiting forever.
+
+The best method depends on the system; YouTube and Netflix do not establish a universal real-time scheduling rule.
+
+Question 114
+"At least one of the resources should be non-sharing or should be accessed one at a time/ one by one" is the definition of which Deadlock condition?
+
+answer
+A
+Mutual Exclusion
+Correct Answer:
+B
+Hold and Wait
+C
+Non Preemptions
+D
+Circular wait
+
+Explanation
+**Mutual exclusion** means a resource allows only one user at a time.
+
+For example, a lock may permit just one thread to update shared data.
+
+Question 115
+The two most important components of computer which define the power of computer and its functionalities?
+
+answer
+A
+CPU and Hard drive
+B
+CPU and I/O devices
+C
+CPU and Memory
+Correct Answer:
+D
+CPU and Disk drivers
+
+Explanation
+The **CPU** carries out instructions, while **memory** holds the programs and data currently in use.
+
+Both strongly affect performance, although storage, devices, and software also matter.
+
+Question 116
+In Indexed Table approach for Non-Contiguous memory allocation, each process will have a page table.
+
+answer
+A
+True
+Correct Answer:
+B
+False
+
+Explanation
+**True.** In basic paging, a process's **page table** records which physical memory frame holds each page.
+
+This lets parts of a process occupy different locations in RAM.
+
+Question 117
+Whenever CPU wants to access instructions it generates ______ address of the instruction.
+
+answer
+A
+Logical
+Correct Answer:
+B
+Abstracted
+C
+Physical
+
+Explanation
+In the memory-translation model used here, the CPU generates a **logical address**, which is translated to a physical memory location.
+
+Question 118
+In contiguous Memory Allocation (Variable size Partition), in which of the following algorithm the external fragmentation is highly likely.
+
+answer
+A
+Worse
+B
+Best
+Correct Answer:
+C
+First
+
+Explanation
+**Best fit** chooses the smallest free block that is large enough, which can leave many tiny unused gaps.
+
+All three listed strategies can suffer external fragmentation, so best fit is not always the worst in every workload.
+
+Question 119
+_______ memory allocation policy requires all process instructions to be fetched and placed in Main memory all together in a sequence.
+
+answer
+A
+Contiguous
+Correct Answer:
+B
+Non-Contiguous
+
+Explanation
+**Contiguous allocation** places a process's allocated memory in one continuous block.
+
+“Contiguous” describes placement, not necessarily when every instruction is loaded.
+
+Question 120
+In Contiguous Memory allocation, the logical address can be translated into physical address by just adding the logical address (Instruction number to be fetched) with _______ of the process on Main memory.
+
+answer
+A
+Content Number
+B
+None of them
+C
+Index Number
+D
+Base Address
+Correct Answer:
+
+Explanation
+The **base address** marks where the process's memory block begins.
+
+Adding the logical offset to this starting address gives the physical address.
+
+Question 121
+In Contiguous and Non-contiguous Memory allocation, if we use fixed sized partition then internal fragmentation will occur.
+
+answer
+A
+True
+Correct Answer:
+B
+False
+
+Explanation
+Fixed-size blocks can cause **internal fragmentation** when a process does not use all the space allocated to it.
+
+It is possible, rather than inevitable: an exact fit leaves no unused space inside the block.
+
+Question 122
+If a process requires 11 KB of contiguous space in memory and memory has 3 chunks of 4KB, then an it will cause
+
+answer
+A
+External Fragmentation
+Correct Answer:
+B
+Internal Fragmentation
+C
+Critical Fragmentation
+D
+Asynchronous Fragmentation
+
+Explanation
+**External fragmentation** means enough free memory exists overall, but not in one continuous block.
+
+Three separate 4 KB gaps total 12 KB, yet none can hold an 11 KB contiguous allocation.
+
+Question 123
+_____ is the best example to describe non-contagious, where each node knows the address of the next node.
+
+answer
+A
+Array
+B
+Link List
+Correct Answer:
+C
+Data Cells
+D
+Localization
+
+Explanation
+A **linked list** stores a link to the next item, so its items do not have to occupy neighboring memory locations.
+
+Question 124
+The data/instructions stored on Main memory can be accessed using ______ address of the instruction.
+
+answer
+A
+Physical
+Correct Answer:
+B
+Abstracted
+C
+Logical
+
+Explanation
+A **physical address** identifies the actual location in main memory after any required address translation.
+
+Question 125
+The data/Instructions move from Secondary to Main memory using _________
+
+answer
+A
+Discrete and Continuous
+B
+Contiguous or Non-contiguous
+Correct Answer:
+C
+Serial or Parallel
+
+Explanation
+**Contiguous or non-contiguous allocation** describes whether a program occupies one continuous memory region or several separate regions.
+
+These are placement policies, not methods for transferring data from storage.
+
+Question 126
+If we increase the size of the memory then the access time will _______
+
+answer
+A
+decrease
+B
+increase
+Correct Answer:
+C
+remains same
+
+Explanation
+Larger storage levels are often slower in the usual **memory hierarchy**, which helps explain the expected answer **increase**.
+
+However, adding more RAM does not necessarily increase access time, so size alone cannot determine the answer.
+
+Question 127
+In Non-contiguous memory allocation policy, the external fragmentation will not occur at all.
+
+answer
+A
+True
+Correct Answer:
+B
+False
+
+Explanation
+**Paging** avoids external fragmentation because equal-size pages fit into any free frames.
+
+Other non-contiguous methods, such as segmentation, can still have external fragmentation, so the marked **True** answer is too broad.
+
+Question 128
+The access time of main memory is large as compare to secondary memory.
+
+answer
+A
+True
+B
+False
+Correct Answer:
+
+Explanation
+**False.** Main memory usually has a shorter access time than secondary storage.
+
+RAM is designed to supply working data much faster than a disk or SSD.
+
+Question 129
+In Which of the following Contiguous Memory allocation policy, the largest available memory chunk is allocated the process to be stored.
+
+answer
+A
+First
+B
+Best
+C
+Worse
+Correct Answer:
+D
+None of them
+
+Explanation
+**Worst fit**, written “Worse” in the choices, allocates from the largest available free block.
+
+The idea is to leave a relatively large remainder for later requests.
+
+Question 130
+While using paging for Non-contiguous Memory Allocation, the partition/block of the Main Memory is called ______
+
+answer
+A
+Page
+B
+Frame
+Correct Answer:
+C
+Chunk
+D
+Slice
+
+Explanation
+A **frame** is a fixed-size block of physical main memory that can hold one page of a process.
+
+Question 131
+In paging method of Non-contiguous memory allocation, the size of the Page (Partition of SM) and the size of the frame (Partition of the MM) is of same size
+
+answer
+A
+True
+Correct Answer:
+B
+False
+
+Explanation
+**True.** A page and its frame have the same size, so one page fits exactly into one frame.
+
+A page is a block of virtual memory that may be backed by storage.
+
+Question 132
+It is possible to have a single memory with large size, small access time and low per unit cost.
+
+answer
+A
+True
+B
+False
+Correct Answer:
+
+Explanation
+**False** in the usual memory-hierarchy tradeoff: large capacity, very fast access, and low cost per unit are difficult to provide together.
+
+Computers combine small fast storage with larger slower storage to balance these needs.
+
+Question 133
+If the Limit Register value = 500 and the Relocation Register of the specific process (Base address)=1200 then if the CPU generates the logical address of an instruction 450, then ____ will be the Physical address.
+
+answer
+A
+1700
+B
+1650
+Correct Answer:
+C
+700
+D
+50
+
+Explanation
+The physical address is **1650**, calculated as base address 1200 + logical offset 450.
+
+The offset is valid because 450 is less than the limit of 500.
+
+Question 134
+By using Non- Contiguous Memory Allocation, one can avoid Internal and External Fragmentations
+
+answer
+A
+True
+B
+False
+Correct Answer:
+
+Explanation
+**False.** Non-contiguous allocation does not eliminate every kind of wasted space.
+
+Paging avoids external fragmentation but can leave unused space inside the last allocated page, called internal fragmentation.

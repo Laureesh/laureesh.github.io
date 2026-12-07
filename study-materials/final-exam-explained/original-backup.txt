@@ -1,0 +1,1014 @@
+Final Exam
+
+Question 1: ______ acts as intermediary between the users and the hardware.
+Answer choices:
+A. Software
+B. Program
+C. Application
+D. Operating system
+Correct answer: Operating system
+Explanation: The **Operating System (OS)** acts as a bridge between users and computer hardware.
+
+It allows users and applications to use hardware such as the CPU, RAM,
+and storage without controlling it directly.
+
+Question 2: Program Counter points to the _____ instruction to be executed by CPU.
+Answer choices:
+A. Currently Executed
+B. Next
+C. Interruptted
+D. None
+Correct answer: Next
+Explanation: The Program Counter (PC) stores the address of the **next instruction** the CPU will execute.
+
+It helps the CPU keep track of which instruction to execute next.
+
+Question 3: Which of the following software examples represents a Type 2 Hypervisor?
+Answer choices:
+A. Bare Metal Server Firmware
+B. Docker Engine running natively on Linux
+C. VMware / VirtualBox running on a Host Operating System
+D. A hardware device controller
+Correct answer: VMware / VirtualBox running on a Host Operating System
+Explanation: **VMware Workstation and VirtualBox** are Type 2 hypervisors because they run on top of an existing operating system.
+
+Type 1 runs directly on hardware, while Type 2 requires a host operating system.
+
+Question 4: The logical Storage unit is ______
+Answer choices:
+A. Bit
+B. byte
+C. file
+D. nibble
+Correct answer: file
+Explanation: A **file** is a logical storage unit used by the operating system to organize and store data.
+
+Examples include documents, images, videos, and programs.
+
+Question 5: Which of the following is the primary goal of the general purpose computer Operating system.
+Answer choices:
+A. Convenience
+B. Efficiency
+Correct answer: Convenience
+
+Question 6: Set of instructions or piece of code to execute specific tasks, is known as ___________.
+Answer choices:
+A. Hardware
+B. Software
+C. Disk
+D. Solid State Drive
+Correct answer: Software
+
+Question 7: Program/software (without running/executing) can also refer as Process.
+Answer choices:
+A. True
+B. False
+Correct answer: False
+Explanation: A **program** is a set of instructions stored on a computer.
+A **process** is a program that has started running.
+
+A program that has not been started is not a process.
+
+Question 8: Program is ___ entity while process is ___
+Answer choices:
+A. Passive , Active
+B. Active, Passive
+C. Both are passive
+D. Both are active
+Correct answer: Passive , Active
+
+Question 9: Why might an organization choose Containerization over traditional Virtual Machines for running multiple applications?
+Answer choices:
+A. Containers completely eliminate the need for physical hardware
+B. Containers are lightweight because they bundle only the Application and its Libraries without duplicating entire Operating Systems
+C. Containers allow running Type 1 hypervisors inside Type 2 hypervisors
+D. Virtual machines cannot run Linux or Unix operating systems
+Correct answer: Containers are lightweight because they bundle only the Application and its Libraries without duplicating entire Operating Systems
+
+Question 10: What is the role of Docker regarding containers?
+Answer choices:
+A. It acts as a Type 1 Bare Metal Hypervisor
+B. It replaces the physical CPU Control Unit
+C. It is a file system format used strictly for USB drives
+D. It serves as a Container Engine that manages, opens, closes, and packages containers
+Correct answer: It serves as a Container Engine that manages, opens, closes, and packages containers
+
+Question 11: A program or a software in execution is called ________
+Answer choices:
+A. Application
+B. Process
+C. Interfacing
+D. Run
+Correct answer: Process
+
+Question 12: If the user/application requests anything through kernel then this request is called_____
+Answer choices:
+A. System Request
+B. User Request
+C. System Call
+D. System interrupt
+Correct answer: System Call
+
+Question 13: In the computer systems, the smallest storage device is register.
+Answer choices:
+A. True
+B. False
+Correct answer: True
+
+Question 14: Device controllers are the in-charge of the specific device, it also contain ____ to avoid CPU idle condition.
+Answer choices:
+A. Pointer
+B. Local Buffer
+C. RAM
+D. Cache
+Correct answer: Local Buffer
+
+Question 15: Which are three main components of the general purpose computers:
+Answer choices:
+A. RAM, CPU, ROM
+B. CPU, ALU, Control Unit
+C. CPU, Hard drive and Control Unit
+D. CPU, Device controllers, RAM
+Correct answer: CPU, Device controllers, RAM
+
+Question 16: The core part of Operating system that helps the users/applications to interact with hardware.
+Answer choices:
+A. Device Drivers
+B. Kernel
+C. Device controllers
+D. Utility Programs
+Correct answer: Kernel
+Explanation: The kernel is the core part of the operating system.
+
+It acts as a bridge between applications and hardware, managing resources such as the CPU, memory, and I/O devices.
+
+Question 17: In the CPU architecture described in the notes, what is the role of the Control Unit (CU)?
+Answer choices:
+A. Executes arithmetic and logical commands and forwards output to RAM
+B. Fetches instructions from RAM and decodes instructions (commands)
+C. Stores persistent data when the power is turned of
+D. Directly controls the rotation speed of secondary storage drives
+Correct answer: Fetches instructions from RAM and decodes instructions (commands)
+Explanation: **Control Unit (CU):** Fetches instructions from RAM, decodes them, and tells the CPU what to do.
+
+**Arithmetic Logic Unit (ALU):** Performs mathematical calculations and logical operations.
+
+Question 18: Besides Users data, the complier, Formatter and assembler is also stored in _____
+Answer choices:
+A. RAM
+B. Secondary Storage
+C. Disk
+D. Cache
+Correct answer: Secondary Storage
+Explanation: Secondary storage (HDD or SSD) stores user data and software, including compilers, formatters, and assemblers.
+
+These programs are loaded into RAM when needed for execution.
+
+Question 19: As we know, the Operating System (OS) is software, an OS is ____ software.
+Answer choices:
+A. System
+B. Application
+C. Generic
+D. none of them
+Correct answer: System
+Explanation: **System Software:** Manages computer hardware and provides a platform for applications to run. Examples include Windows, Linux, and macOS.
+
+**Application Software:** Helps users perform specific tasks. Examples include Chrome, Word, and games.
+
+Question 20: The users can directly use hardware without Operating system, however it would not be convenient and easy.
+Answer choices:
+A. True
+B. False
+Correct answer: True
+
+Question 21: Computer components may create ____ and Upon receiving CPU suspends its on-going tasks and get that one done.
+Answer choices:
+A. Requests
+B. User Interaction
+C. Interrupts
+D. Calls
+Correct answer: Interrupts
+
+Question 22: During the computer execution cycle, what signal does a Device Controller send to the CPU when its Local Buffer is full or ready?
+Answer choices:
+A. System Call
+B. Program Counter (PC)
+C. Interrupt
+D. Thread Switch
+Correct answer: Interrupt
+
+Question 23: In File Management, the Microsoft windows uses NTFS where NTFS stands for:
+Answer choices:
+A. New Translation File System
+B. New Technology File System
+C. Novel Technique File Secure
+D. None of these
+Correct answer: New Technology File System
+
+Question 24: Mechanism for controlling the access of process/user to resources is called_____
+Answer choices:
+A. Security
+B. Protection
+Correct answer: Protection
+
+Question 25: To execute a program, some of the required (most likely to be executed) instructions (depends on the size of the program) and the relevant data needs to be loaded on RAM.
+Answer choices:
+A. True
+B. False
+Correct answer: True
+
+Question 26: In _____ interface, the commands are typed in the files and these files are executed to interact with applications and programs.
+Answer choices:
+A. CLI
+B. Batch
+C. GUI
+D. None of these
+Correct answer: Batch
+
+Question 27: In _____ OS, usually the Command Interpreter/CLI is included in the Kernel.
+Answer choices:
+A. Windows
+B. Unix
+C. Linux
+D. None of these
+Correct answer: None of these
+
+Question 28: In windows, using the batch scripting, the command "md folder" makes a directory. The Command interpreter first loads _____ file in RAM and then execute _____ parameter file (folder).
+Answer choices:
+A. folder, md
+B. cmd.exe, md
+C. both will be executed simulatenously
+D. Uses Libraries only
+Correct answer: cmd.exe, md
+
+Question 29: Linux Operating system just provides Command Line Interface.
+Answer choices:
+A. True
+B. False
+Correct answer: False
+
+Question 30: When we run any application, it runs in two modes, User mode and the kernel mode. When it is running in user mode, then mode bit is_____
+Answer choices:
+A. 0
+B. 1
+C. 2
+D. 4
+Correct answer: 1
+
+Question 31: System calls are usually written in _____________Language.
+Answer choices:
+A. Assembly Language
+B. Low level
+C. High Level (C/C++)
+D. Can be written in any type
+Correct answer: High Level (C/C++)
+
+Question 32: fork( ) is ______ system call, which can duplicates the process (makes a child process).
+Answer choices:
+A. Process control
+B. Memory Management
+C. Device management
+D. File Management
+Correct answer: Process control
+
+Question 33: ______ provides interface to the users to create system calls.
+Answer choices:
+A. Kernel
+B. System Programs
+C. System Applications
+D. Application Programs
+Correct answer: System Programs
+
+Question 34: OS provides programs e.g. Assemblers, Compilers, Interpreters & debuggers to convert ______
+Answer choices:
+A. Low level languages into High level
+B. High Level to low level
+C. Application into process
+Correct answer: High Level to low level
+
+Question 35: In which OS Structure method, all of the OS functionalists are implemented in single Unit (No concept of independent Modules)
+Answer choices:
+A. Monolithic
+B. Layered
+C. Micro kernel
+D. Hybrid
+Correct answer: Monolithic
+
+Question 36: In which OS Structure method, the server processes are used to implement some of the OS functionalists e.g. File Management, I/O device etc. and these server processes are not included in kernel.
+Answer choices:
+A. Monolithic
+B. Layered
+C. Micro Kernel
+D. None of them
+Correct answer: Micro Kernel
+
+Question 37: In layered structure of OS, which layer interacts with the hardware?
+Answer choices:
+A. Layer N
+B. Layer N-1
+C. Layer 1
+D. Layer 0
+Correct answer: Layer 0
+
+Question 38: It is more easier and convenient to add a new feature in layered and Microkernel structure than monolithic.
+Answer choices:
+A. True
+B. False
+Correct answer: True
+
+Question 39: The Linux uses the Monolithic and ______ OS design structure.
+Answer choices:
+A. Layered
+B. Microkernel
+C. Modules
+D. None of them
+Correct answer: Modules
+
+Question 40: The GUI framework used in MAC OS X is called AQUA.
+Answer choices:
+A. True
+B. False
+Correct answer: True
+
+Question 41: Cocoa touch API mainly used in ______ OS.
+Answer choices:
+A. Windows
+B. MAC OS
+C. Andriod
+D. IOS
+Correct answer: IOS
+
+Question 42: The MAC OS kernel is made of MACH and _____
+Answer choices:
+A. Linux
+B. BSD
+C. Solaris
+D. Red hat
+Correct answer: BSD
+
+Question 43: In Android, at the bottom of the layered stack ______ kernel is used.
+Answer choices:
+A. Linux
+B. Unix
+C. BSD
+D. Solaris
+Correct answer: Linux
+
+Question 44: The general OS's Debugging Module mainly involves _________ and _________ sub modules
+Answer choices:
+A. Error Control & Performance management
+B. Failure Analysis and Performance Tuning
+C. Control Panel and System Preferences
+D. Loading & Fixing
+Correct answer: Failure Analysis and Performance Tuning
+
+Question 45: If the kernel fails, then OS records the incident in a log file and the log file is termed as:
+Answer choices:
+A. Core Dump
+B. Failure Report
+C. Crash Report
+D. Error Report
+Correct answer: Crash Report
+
+Question 46: In MAC OS, __________ are considered s application environments and services and usually placed in User address space.
+Answer choices:
+A. Java
+B. Cocoa
+C. Quicktime
+D. All of above
+Correct answer: All of above
+
+Question 47: In which one of the followings OS structure, the OS/kernel functionality up-gradation(Update) is extremely difficult and cumbersome (you may need to upgrade the whole OS code rather than the specific function of OS)?
+Answer choices:
+A. Simple/Monolitic
+B. Layered
+C. Microkernel
+D. Modules
+Correct answer: Simple/Monolitic
+
+Question 48: Linux and Solaris OS uses mainly ________ OS structure.
+Answer choices:
+A. Layered
+B. Microkernel
+C. Modules/Modular
+D. None of above
+Correct answer: Modules/Modular
+
+Question 49: In OS, only the Programs (Software) can make system calls while the processes (Loaded onto RAM) cannot invoke system calls.
+Answer choices:
+A. True
+B. False
+Correct answer: False
+
+Question 50: A program in execution is called________
+Answer choices:
+A. System Call
+B. Application
+C. Software
+D. Process
+Correct answer: Process
+
+Question 51: Process has four main components in RAM;Stack, Heap, Data and _____
+Answer choices:
+A. Text
+B. Port
+C. Name
+D. Information
+Correct answer: Text
+
+Question 52: _________ component of the process provides the dynamic memory allocation to the process.
+Answer choices:
+A. Stack
+B. Heap
+C. Data
+D. Text
+Correct answer: Heap
+
+Question 53: The typical time slice (Time that a process can spend at CPU/ can use CPU) for each process is ______ ms
+Answer choices:
+A. 10-100
+B. 20-60
+C. 100-1000
+D. 200-300
+Correct answer: 10-100
+
+Question 54: If a process didn't complete during the given time slice, then its state will be stored in memory and the Process will be moved to back to __________ state/Queue.
+Answer choices:
+A. Running
+B. Waiting
+C. Ready
+D. Terminate
+Correct answer: Ready
+
+Question 55: A process who didn't complete during the time slice then it is moved to Ready Queue. When that incomplete process gets its turn (CPU becomes available for it), then CPU first retrieves the old state back of that partially completed process. This restoring of the old state is called _____
+Answer choices:
+A. Context Handling
+B. Content Back
+C. Context Switching
+Correct answer: Context Switching
+
+Question 56: If a thread needs to access any resource then it will make a system call.
+Answer choices:
+A. True
+B. False
+Correct answer: False
+
+Question 57: Two main operations, an OS should perform on Processes:
+Answer choices:
+A. Process creation and Termination
+B. Process creation and deletion
+C. Process Abort and maintenance
+Correct answer: Process creation and Termination
+
+Question 58: To design a multi processing program (Process) we can use Parent-child model or ______
+Answer choices:
+A. Round Robin
+B. Threads
+C. Grant Parents and Child
+D. None of these
+Correct answer: Threads
+
+Question 59: If we add 3 fork() in a main body of C program then how many Child processes will be created.
+Answer choices:
+A. 8
+B. 7
+C. 6
+D. 5
+Correct answer: 7
+
+Question 60: To terminate a child process (Who has acquired more than allocated resources) the parent process uses _______ system call.
+Answer choices:
+A. Exit
+B. Abort
+C. die
+D. kill
+Correct answer: Abort
+
+Question 61: Renderer is the child process in google chrome that manages_____
+Answer choices:
+A. User Interface
+B. HTML and Java Scripts
+C. Plug Ins
+Correct answer: HTML and Java Scripts
+
+Question 62: _______allows the one process to communicate with other processes and provides synchronization.
+Answer choices:
+A. IPC
+B. CPC
+C. PPC
+D. PSP
+Correct answer: IPC
+
+Question 63: Processes that can be effected by other processes or can effect other processes is called cooperating process.
+Answer choices:
+A. True
+B. False
+Correct answer: True
+
+Question 64: Two mechanisms of IPC are Shared Memory and _____
+Answer choices:
+A. Bypass communication
+B. net kernel
+C. Message Passing
+D. None of them
+Correct answer: Message Passing
+
+Question 65: The shared memory resides in address space of ______ process.
+Answer choices:
+A. Any of the processes
+B. Process who initiates the communication first
+C. Process which receives message first
+Correct answer: Process who initiates the communication first
+
+Question 66: In _____, OS creates Mail box, Send & Receive operations and Deletion of mail box (after delivery)
+Answer choices:
+A. Direct Naming
+B. Indirect Naming
+Correct answer: Indirect Naming
+
+Question 67: In synchronization of IPC, the Blocking Send means _______ will be blocked until ____ receives the message.
+Answer choices:
+A. Sender, Receiver
+B. Receiver, Sender
+C. Sender, Sender
+D. Receiver, Receiver
+Correct answer: Sender, Receiver
+
+Question 68: In Buffering, the communication between processes takes place through a Temporary Queue.
+Answer choices:
+A. True
+B. False
+Correct answer: True
+
+Question 69: Which of the following is Not an IPC implementation method:
+Answer choices:
+A. SOCKET
+B. Pipelines
+C. RPC
+D. WLAN
+Correct answer: WLAN
+
+Question 70: In ________ (message passing model), there are two sub models; Direct communication and indirect communication.
+Answer choices:
+A. Naming
+B. Synchronization
+C. Buffering
+D. Socket
+Correct answer: Naming
+
+Question 71: The client can bypass its local OS/kernel (system call) and can communicate or forward request to Remote server using RPC.
+Answer choices:
+A. True
+B. False
+Correct answer: False
+
+Question 72: The program counter and contents of the registers are located onto stack.
+Answer choices:
+A. True
+B. False
+Correct answer: False
+
+Question 73: To design a multi-process applications, the developers can use either Threading or _____
+Answer choices:
+A. Context switching
+B. Modules
+C. Parent-Child Process model
+D. Register and Caches
+Correct answer: Parent-Child Process model
+
+Question 74: Thread Creation is considered ______ as compare to Process Creation
+Answer choices:
+A. More resource demanding
+B. Lightweight
+C. Same
+D. Difficult
+Correct answer: Lightweight
+
+Question 75: Basic Unit of CPU Execution is called______
+Answer choices:
+A. Process
+B. Thread
+C. Nibble
+D. Byte
+Correct answer: Thread
+
+Question 76: Threads Context Switching is _______ as compare to Processes.
+Answer choices:
+A. Fast
+B. Slow
+C. Same
+D. Half
+Correct answer: Fast
+
+Question 77: Multicore Processors can execute ______ instructions/tasks at a time.
+Answer choices:
+A. Only one
+B. same as of Single core
+C. Two or More
+D. None of them
+Correct answer: Two or More
+
+Question 78: Processes are more economical in terms of memory and computational power than Threads.
+Answer choices:
+A. True
+B. False
+Correct answer: False
+
+Question 79: What is the main difference between Global Process Variables and Thread Local Storage variables?
+Answer choices:
+A. Global variables are private to each thread; Thread Local variables are shared across processes.
+B. Global variables are shared among threads; Thread Local variables belong exclusively to an individual thread.
+C. Global variables prevent deadlocks; Thread Local variables cause deadlocks.
+D. Global variables are stored on hardware chips; Thread Local variables exist only in system calls.
+Correct answer: Global variables are shared among threads; Thread Local variables belong exclusively to an individual thread.
+
+Question 80: In Multithreaded Processes, the threads can share their own Registers and stack with each other.
+Answer choices:
+A. True
+B. False
+Correct answer: False
+
+Question 81: In User level threads, the thread library is located ______
+Answer choices:
+A. Kernel
+B. Hard Drive
+C. Inside ROM
+D. User space
+Correct answer: User space
+
+Question 82: User Level threads are Fast as compare to Kernel Level Threads.
+Answer choices:
+A. True
+B. False
+Correct answer: True
+
+Question 83: The TCB, is required for both the User level and kernel level threads.
+Answer choices:
+A. True
+B. False
+Correct answer: False
+
+Question 84: When a system supports both the User level threads or Kernel Level Threads then_____ can be used to optimize performance
+Answer choices:
+A. Thread Child Model
+B. Context Switching
+C. Multithreaded Mapping Models
+D. None of them
+Correct answer: Multithreaded Mapping Models
+
+Question 85: In Many to one model multithreaded model, the thread management of ULTs is handled by thread library which is located in________
+Answer choices:
+A. User Address space
+B. Kernel
+Correct answer: User Address space
+
+Question 86: Which of the following model is used in Microsoft Windows.
+Answer choices:
+A. Many to one
+B. one to one
+C. Many to many
+Correct answer: one to one
+
+Question 87: To resolve the system call related issues, in hyperthreading there are two versions of Fork() system call are introduced. One which duplicates the whole process (with all the threads) and other creates a child process with only one thread that invokes the system call.
+Answer choices:
+A. True
+B. False
+Correct answer: True
+
+Question 88: In multithreaded process, if one of the threads makes exec() system call (Through process) then
+Answer choices:
+A. Whole Process contents will be replaced
+B. Nothing will be replaced
+C. Only the invoked thread contents will be replaced
+Correct answer: Whole Process contents will be replaced
+
+Question 89: How does the exec() system call affect a process when invoked?
+Answer choices:
+A. Only the invoking thread's content is replaced.
+B. A new thread is appended to the current thread pool.
+C. The entire process contents are updated/replaced.
+D. The system immediately sends a cancellation signal to the CPU
+Correct answer: The entire process contents are updated/replaced.
+
+Question 90: If a thread gets terminated before it has finished executing its last statement, it is called____
+Answer choices:
+A. Thread Failure
+B. Thread Cancellation
+C. Thread Killing
+Correct answer: Thread Cancellation
+
+Question 91: In ____ cancellation, sometimes the OS is unable to reclaim all resources, and threads dependent on the target thread may also be affected.
+Answer choices:
+A. Asynchronous
+B. Deferred
+Correct answer: Asynchronous
+
+Question 92: In windows, the thread Control Block has three parts: Kthread, TEB and ____
+Answer choices:
+A. Ethread
+B. Pthread
+C. Cthread
+D. Jthread
+Correct answer: Ethread
+
+Question 93: In multithreaded models, __________ are the types of threads which don't need any kernel level privilege. Also kernel is not aware of any threading so, there is lack of coordination between kernel and threads.
+Answer choices:
+A. KLTs
+B. ULTs
+C. MLTs
+D. SLTs
+Correct answer: ULTs
+
+Question 94: In _______ multithreaded model, the ULTs are mapped to same of less number of KLTs. Usually, if we use uniprocessor, then less number of KLTs are offered while in the case of multi-processor equal number of KLTs can be offered.
+Answer choices:
+A. Many to one
+B. One to One
+C. Many to Many
+D. None of above
+Correct answer: Many to Many
+
+Question 95: If multiple threads are searching for a specific record in the database and one of the threads brings the result then the other threads need to be ____________ using asynchronous or deferred ________ methods.
+Answer choices:
+A. terminated, termination
+B. Cancelled, Cancellation
+C. Completed, Completion
+D. Executed, Execution
+Correct answer: Cancelled, Cancellation
+
+Question 96: Which one of the followings is NOT considered as a threading issue/problem or not related to threading?
+Answer choices:
+A. Thread Cancellation
+B. Thread Local Storage
+C. Signal Handling
+D. Remote Accessing
+Correct answer: Remote Accessing
+
+Question 97: For Deadlock Prevention, the violation of the Circular wait is impossible in most of the computing environments, even if you use natural numbering for resource assignments (rather than need based assignments)
+Answer choices:
+A. True
+B. False
+Correct answer: False
+
+Question 98: In Resource Allocation Graph, if edge (arrow) direction is from resource to Process then it means _____
+Answer choices:
+A. Resource is assigned to process
+B. Resource is overloaded
+C. Process is requesting for resource
+D. Deadlock will occur
+Correct answer: Resource is assigned to process
+
+Question 99: If a process is unable to change its waiting state because the requested resources are held by another waiting process, then this situation in OS is called __________
+Answer choices:
+A. Process Lock
+B. Deadlock
+C. Failed Process
+D. Process Termination
+Correct answer: Deadlock
+
+Question 100: In a multiprocessing environment, if a requested resource is not available for the process then that process enters in _____ state.
+Answer choices:
+A. Ready
+B. Waiting
+C. Execute
+D. None of them
+Correct answer: Waiting
+
+Question 101: For Deadlock prevention, while violating Hold and Wait (Session Timer approach) if wait time expires, then process has to release all held resources.
+Answer choices:
+A. True
+B. False
+Correct answer: True
+
+Question 102: Which of the following is NOT a characteristic of deadlock?
+Answer choices:
+A. Mutual Exclusion
+B. Non-Circular wait
+C. Non-Preemption
+D. Hold and Wait
+Correct answer: Non-Circular wait
+
+Question 103: If a resource has multiple instances (Can be accessed by multiple processes) but there is cycle (Circular wait) means all processes are waiting of each other, however banking algorithm is in placed, then________
+Answer choices:
+A. Deadlock will not occur at all
+B. 100% chance of Deadlock
+C. Possibility of No deadlock
+D. None of them
+Correct answer: Possibility of No deadlock
+
+Question 104: The banker's algorithm is mainly used by OS to generate safe sequence so, deadlock can be avoided.
+Answer choices:
+A. True
+B. False
+Correct answer: True
+
+Question 105: To prevent the deadlocks, usually, it is impossible to violate Mutual Exclusion, since we cannot make all the resources cooperating (share-able).
+Answer choices:
+A. True
+B. False
+Correct answer: True
+
+Question 106: In Resources Allocation Graph, the vertex is used for depiction of Processes and Resources. To represent the _________ square is being used.
+Answer choices:
+A. Resources
+B. Processes
+C. Threads
+D. Deadlock
+Correct answer: Resources
+
+Question 107: As per system model, In OS, after using the resources the process _____ resource.
+Answer choices:
+A. Assign to other process
+B. Hold
+C. Release
+D. Preempt
+Correct answer: Release
+
+Question 108: The Circular wait, Hold & wait, Non-Preemption and ___________ are the conditions which results in deadlocks. If any one of them violates then deadlock will not occur.
+Answer choices:
+A. Mutual Exclusion
+B. Wrong Resources Allocation Configuration
+C. Vertex and Edge
+D. Session Timed out
+Correct answer: Mutual Exclusion
+
+Question 109: In Group acquiring scheme of Hold and wait Violation (Deadlock prevention), the process will acquire resources in groups (rather than acquiring all required resources together) and then it must has to ________ the held group before making a fresh group acquiring request.
+Answer choices:
+A. Release
+B. keep holding
+C. compress
+Correct answer: Release
+
+Question 110: The ____________ is used to avoid and detect the deadlocks in OS. In that _______ we need to provide detailed information to OS about all incoming processes and their resources requirements.
+Answer choices:
+A. Banker's Algorithm
+B. Violation of Circular Wait
+C. Violation of Mutual Exculsion
+D. Violation of Non-Pre-emption
+Correct answer: Banker's Algorithm
+
+Question 111: In Deadlock Prevention, for Non-preemption violation, the high priority processes are allowed to preempt resources of Low Priority even if they are in running state.
+Answer choices:
+A. True
+B. False
+Correct answer: False
+
+Question 112: "The process will acquire resources only if all the required resources are available" is the Conservative approach to violate Hold and wait trait of deadlocks.
+Answer choices:
+A. True
+B. False
+Correct answer: True
+
+Question 113: For real time systems (e.g. You tube, Netflix etc.) _____ deadlock handling is more suitable.
+Answer choices:
+A. Deadlock Prevention
+B. Deadlock Avoidance
+C. Deadlock Recovery
+D. Deadlock Ignorance
+Correct answer: Deadlock Prevention
+
+Question 114: "At least one of the resources should be non-sharing or should be accessed one at a time/ one by one" is the definition of which Deadlock condition?
+Answer choices:
+A. Mutual Exclusion
+B. Hold and Wait
+C. Non Preemptions
+D. Circular wait
+Correct answer: Mutual Exclusion
+
+Question 115: The two most important components of computer which define the power of computer and its functionalities?
+Answer choices:
+A. CPU and Hard drive
+B. CPU and I/O devices
+C. CPU and Memory
+D. CPU and Disk drivers
+Correct answer: CPU and Memory
+
+Question 116: In Indexed Table approach for Non-Contiguous memory allocation, each process will have a page table.
+Answer choices:
+A. True
+B. False
+Correct answer: True
+
+Question 117: Whenever CPU wants to access instructions it generates ______ address of the instruction.
+Answer choices:
+A. Logical
+B. Abstracted
+C. Physical
+Correct answer: Logical
+
+Question 118: In contiguous Memory Allocation (Variable size Partition), in which of the following algorithm the external fragmentation is highly likely.
+Answer choices:
+A. Worse
+B. Best
+C. First
+Correct answer: Best
+
+Question 119: _______ memory allocation policy requires all process instructions to be fetched and placed in Main memory all together in a sequence.
+Answer choices:
+A. Contiguous
+B. Non-Contiguous
+Correct answer: Contiguous
+
+Question 120: In Contiguous Memory allocation, the logical address can be translated into physical address by just adding the logical address (Instruction number to be fetched) with _______ of the process on Main memory.
+Answer choices:
+A. Content Number
+B. None of them
+C. Index Number
+D. Base Address
+Correct answer: Base Address
+
+Question 121: In Contiguous and Non-contiguous Memory allocation, if we use fixed sized partition then internal fragmentation will occur.
+Answer choices:
+A. True
+B. False
+Correct answer: True
+
+Question 122: If a process requires 11 KB of contiguous space in memory and memory has 3 chunks of 4KB, then an it will cause
+Answer choices:
+A. External Fragmentation
+B. Internal Fragmentation
+C. Critical Fragmentation
+D. Asynchronous Fragmentation
+Correct answer: External Fragmentation
+
+Question 123: _____ is the best example to describe non-contagious, where each node knows the address of the next node.
+Answer choices:
+A. Array
+B. Link List
+C. Data Cells
+D. Localization
+Correct answer: Link List
+
+Question 124: The data/instructions stored on Main memory can be accessed using ______ address of the instruction.
+Answer choices:
+A. Physical
+B. Abstracted
+C. Logical
+Correct answer: Physical
+
+Question 125: The data/Instructions move from Secondary to Main memory using _________
+Answer choices:
+A. Discrete and Continuous
+B. Contiguous or Non-contiguous
+C. Serial or Parallel
+Correct answer: Contiguous or Non-contiguous
+
+Question 126: If we increase the size of the memory then the access time will _______
+Answer choices:
+A. decrease
+B. increase
+C. remains same
+Correct answer: increase
+
+Question 127: In Non-contiguous memory allocation policy, the external fragmentation will not occur at all.
+Answer choices:
+A. True
+B. False
+Correct answer: True
+
+Question 128: The access time of main memory is large as compare to secondary memory.
+Answer choices:
+A. True
+B. False
+Correct answer: False
+
+Question 129: In Which of the following Contiguous Memory allocation policy, the largest available memory chunk is allocated the process to be stored.
+Answer choices:
+A. First
+B. Best
+C. Worse
+D. None of them
+Correct answer: Worse
+
+Question 130: While using paging for Non-contiguous Memory Allocation, the partition/block of the Main Memory is called ______
+Answer choices:
+A. Page
+B. Frame
+C. Chunk
+D. Slice
+Correct answer: Frame
+
+Question 131: In paging method of Non-contiguous memory allocation, the size of the Page (Partition of SM) and the size of the frame (Partition of the MM) is of same size
+Answer choices:
+A. True
+B. False
+Correct answer: True
+
+Question 132: It is possible to have a single memory with large size, small access time and low per unit cost.
+Answer choices:
+A. True
+B. False
+Correct answer: False
+
+Question 133: If the Limit Register value = 500 and the Relocation Register of the specific process (Base address)=1200 then if the CPU generates the logical address of an instruction 450, then ____ will be the Physical address.
+Answer choices:
+A. 1700
+B. 1650
+C. 700
+D. 50
+Correct answer: 1650
+
+Question 134: By using Non- Contiguous Memory Allocation, one can avoid Internal and External Fragmentations
+Answer choices:
+A. True
+B. False
+Correct answer: False

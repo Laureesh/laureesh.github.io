@@ -1,0 +1,1714 @@
+Question 1
+______ acts as intermediary between the users and the hardware.
+
+answer
+A
+Software
+B
+Program
+C
+Application
+D
+Operating system
+Correct Answer:
+
+Explanation
+The **operating system (OS)** manages hardware so users and applications can use it without controlling each device directly.
+
+Question 2
+Program Counter points to the _____ instruction to be executed by CPU.
+
+answer
+A
+Currently Executed
+B
+Next
+Correct Answer:
+C
+Interruptted
+D
+None
+
+Explanation
+The **Program Counter (PC)** stores the address of the next instruction to execute, helping the CPU keep its place in a program.
+
+Question 3
+Which of the following software examples represents a Type 2 Hypervisor?
+
+answer
+A
+Bare Metal Server Firmware
+B
+Docker Engine running natively on Linux
+C
+VMware / VirtualBox running on a Host Operating System
+Correct Answer:
+D
+A hardware device controller
+
+Explanation
+**VMware Workstation and VirtualBox** run on an existing operating system, which makes them Type 2 hypervisors.
+
+A hypervisor is software that runs virtual computers.
+
+Question 4
+The logical Storage unit is ______
+
+answer
+A
+Bit
+B
+byte
+C
+file
+Correct Answer:
+D
+nibble
+
+Explanation
+A **file** groups related data into a named item that the operating system can store and manage, such as a photo or document.
+
+Question 5
+Which of the following is the primary goal of the general purpose computer Operating system.
+
+answer
+A
+Convenience
+Correct Answer:
+B
+Efficiency
+
+Explanation
+**Convenience** means making the computer easier to use, a main goal of a general-purpose operating system.
+
+For example, opening a file should not require knowing how the storage hardware works.
+
+Question 6
+Set of instructions or piece of code to execute specific tasks, is known as ___________.
+
+answer
+A
+Hardware
+B
+Software
+Correct Answer:
+C
+Disk
+D
+Solid State Drive
+
+Explanation
+**Software** is the instructions that tell a computer what to do, such as displaying a document or calculating a total.
+
+Question 7
+Program/software (without running/executing) can also refer as Process.
+
+answer
+A
+True
+B
+False
+Correct Answer:
+
+Explanation
+**False.** A program is stored instructions; a process is an instance of a program that has started running.
+
+Question 8
+Program is ___ entity while process is ___
+
+answer
+A
+Passive , Active
+Correct Answer:
+B
+Active, Passive
+C
+Both are passive
+D
+Both are active
+
+Explanation
+A program is **passive** because it is stored instructions.
+
+A process is **active** because those instructions are being carried out, even if it temporarily waits for the CPU.
+
+Question 9
+Why might an organization choose Containerization over traditional Virtual Machines for running multiple applications?
+
+answer
+A
+Containers completely eliminate the need for physical hardware
+B
+Containers are lightweight because they bundle only the Application and its Libraries without duplicating entire Operating Systems
+Correct Answer:
+C
+Containers allow running Type 1 hypervisors inside Type 2 hypervisors
+D
+Virtual machines cannot run Linux or Unix operating systems
+
+Explanation
+**Containers** share the host's operating-system core instead of each running a separate one, usually using less memory than virtual machines.
+
+They package an application with the supporting software it needs.
+
+Question 10
+What is the role of Docker regarding containers?
+
+answer
+A
+It acts as a Type 1 Bare Metal Hypervisor
+B
+It replaces the physical CPU Control Unit
+C
+It is a file system format used strictly for USB drives
+D
+It serves as a Container Engine that manages, opens, closes, and packages containers
+Correct Answer:
+
+Explanation
+**Docker** provides tools to package applications into images and an engine to create, start, and stop containers from those images.
+
+Question 11
+A program or a software in execution is called ________
+
+answer
+A
+Application
+B
+Process
+Correct Answer:
+C
+Interfacing
+D
+Run
+
+Explanation
+A **process** is a running instance of a program, with memory and other resources assigned to it.
+
+Question 12
+If the user/application requests anything through kernel then this request is called_____
+
+answer
+A
+System Request
+B
+User Request
+C
+System Call
+Correct Answer:
+D
+System interrupt
+
+Explanation
+A **system call** is how a running program asks the kernel, the operating system's core, to perform a service such as reading a file.
+
+Question 13
+In the computer systems, the smallest storage device is register.
+
+answer
+A
+True
+Correct Answer:
+B
+False
+
+Explanation
+A **register** is a tiny storage location inside the CPU that holds values needed immediately.
+
+The marked answer uses the usual storage-hierarchy comparison; “smallest storage device” is not a precise universal definition.
+
+Question 14
+Device controllers are the in-charge of the specific device, it also contain ____ to avoid CPU idle condition.
+
+answer
+A
+Pointer
+B
+Local Buffer
+Correct Answer:
+C
+RAM
+D
+Cache
+
+Explanation
+A **local buffer** temporarily holds data being transferred by a device controller.
+
+This helps the CPU and the device work at different speeds instead of constantly waiting for each other.
+
+Question 15
+Which are three main components of the general purpose computers:
+
+answer
+A
+RAM, CPU, ROM
+B
+CPU, ALU, Control Unit
+C
+CPU, Hard drive and Control Unit
+D
+CPU, Device controllers, RAM
+Correct Answer:
+
+Explanation
+The **CPU** executes instructions, **RAM** holds working data, and **device controllers** manage communication with devices.
+
+Together they form the simplified computer organization used here.
+
+Question 16
+The core part of Operating system that helps the users/applications to interact with hardware.
+
+answer
+A
+Device Drivers
+B
+Kernel
+Correct Answer:
+C
+Device controllers
+D
+Utility Programs
+
+Explanation
+The **kernel** is the operating system's core that manages processor time, memory, and access to devices for applications.
+
+Question 17
+In the CPU architecture described in the notes, what is the role of the Control Unit (CU)?
+
+answer
+A
+Executes arithmetic and logical commands and forwards output to RAM
+B
+Fetches instructions from RAM and decodes instructions (commands)
+Correct Answer:
+C
+Stores persistent data when the power is turned of
+D
+Directly controls the rotation speed of secondary storage drives
+
+Explanation
+The **Control Unit (CU)** directs instruction fetching and decoding, which means figuring out what each instruction asks the CPU to do.
+
+Question 18
+Besides Users data, the complier, Formatter and assembler is also stored in _____
+
+answer
+A
+RAM
+B
+Secondary Storage
+Correct Answer:
+C
+Disk
+D
+Cache
+
+Explanation
+**Secondary storage**, such as an SSD or hard disk, keeps software and user data when power is off.
+
+Programs are loaded into RAM when needed; “Disk” also overlaps with this answer.
+
+Question 19
+As we know, the Operating System (OS) is software, an OS is ____ software.
+
+answer
+A
+System
+Correct Answer:
+B
+Application
+C
+Generic
+D
+none of them
+
+Explanation
+An operating system is **system software** because it manages hardware and provides services that other programs use.
+
+Question 20
+The users can directly use hardware without Operating system, however it would not be convenient and easy.
+
+answer
+A
+True
+Correct Answer:
+B
+False
+
+Explanation
+**True.** Specially written programs can control hardware without an operating system, but they must handle tasks that the OS would normally simplify.
+
+Question 21
+Computer components may create ____ and Upon receiving CPU suspends its on-going tasks and get that one done.
+
+answer
+A
+Requests
+B
+User Interaction
+C
+Interrupts
+Correct Answer:
+D
+Calls
+
+Explanation
+**Interrupts** signal events that need attention, allowing the CPU to pause its current work, handle the event, and then resume.
+
+Some interrupts may be delayed until the CPU can handle them.
+
+Question 22
+During the computer execution cycle, what signal does a Device Controller send to the CPU when its Local Buffer is full or ready?
+
+answer
+A
+System Call
+B
+Program Counter (PC)
+C
+Interrupt
+Correct Answer:
+D
+Thread Switch
+
+Explanation
+An **interrupt** lets a device controller notify the CPU that data or an operation is ready, so the CPU does not have to keep checking constantly.
+
+Question 23
+In File Management, the Microsoft windows uses NTFS where NTFS stands for:
+
+answer
+A
+New Translation File System
+B
+New Technology File System
+Correct Answer:
+C
+Novel Technique File Secure
+D
+None of these
+
+Explanation
+**NTFS** means **New Technology File System**.
+
+It defines how Windows organizes files and folders and manages features such as file permissions.
+
+Question 24
+Mechanism for controlling the access of process/user to resources is called_____
+
+answer
+A
+Security
+B
+Protection
+Correct Answer:
+
+Explanation
+**Protection** controls which users or processes may access particular resources.
+
+For example, it can allow someone to read a file but prevent them from changing it.
+
+Question 25
+To execute a program, some of the required (most likely to be executed) instructions (depends on the size of the program) and the relevant data needs to be loaded on RAM.
+
+answer
+A
+True
+Correct Answer:
+B
+False
+
+Explanation
+**True.** In a typical system, the code and data being used must be available in RAM.
+
+The entire program need not be loaded at once because additional parts can be loaded when needed.
+
+Question 26
+In _____ interface, the commands are typed in the files and these files are executed to interact with applications and programs.
+
+answer
+A
+CLI
+B
+Batch
+Correct Answer:
+C
+GUI
+D
+None of these
+
+Explanation
+A **batch** file stores commands that an interpreter runs as a sequence, avoiding the need to type each command individually.
+
+Question 27
+In _____ OS, usually the Command Interpreter/CLI is included in the Kernel.
+
+answer
+A
+Windows
+B
+Unix
+C
+Linux
+D
+None of these
+Correct Answer:
+
+Explanation
+**None of these** fits because Windows, Unix, and Linux normally run command interpreters as separate programs outside the kernel.
+
+Question 28
+In windows, using the batch scripting, the command "md folder" makes a directory. The Command interpreter first loads _____ file in RAM and then execute _____ parameter file (folder).
+
+answer
+A
+folder, md
+B
+cmd.exe, md
+Correct Answer:
+C
+both will be executed simulatenously
+D
+Uses Libraries only
+
+Explanation
+**cmd.exe** is the Windows command interpreter, and **md** is its built-in command for creating a directory.
+
+In “md folder,” “folder” names the directory to create; it is not a file to execute.
+
+Question 29
+Linux Operating system just provides Command Line Interface.
+
+answer
+A
+True
+B
+False
+Correct Answer:
+
+Explanation
+**False.** Linux supports command-line tools and graphical desktops with windows, icons, and menus.
+
+Question 30
+When we run any application, it runs in two modes, User mode and the kernel mode. When it is running in user mode, then mode bit is_____
+
+answer
+A
+0
+B
+1
+Correct Answer:
+C
+2
+D
+4
+
+Explanation
+In the simplified model used here, **1** indicates user mode, where applications have restricted access to hardware.
+
+The actual representation of privilege levels depends on the processor.
+
+Question 31
+System calls are usually written in _____________Language.
+
+answer
+A
+Assembly Language
+B
+Low level
+C
+High Level (C/C++)
+Correct Answer:
+D
+Can be written in any type
+
+Explanation
+System-call services are commonly implemented using **C or C++**, with some low-level assembly code.
+
+A system call is an OS service, rather than a programming language feature by itself.
+
+Question 32
+fork( ) is ______ system call, which can duplicates the process (makes a child process).
+
+answer
+A
+Process control
+Correct Answer:
+B
+Memory Management
+C
+Device management
+D
+File Management
+
+Explanation
+**fork()** is a **process control** operation because it creates a child process from the calling process.
+
+Question 33
+______ provides interface to the users to create system calls.
+
+answer
+A
+Kernel
+B
+System Programs
+Correct Answer:
+C
+System Applications
+D
+Application Programs
+
+Explanation
+**System programs**, such as command interpreters, let users request OS services by making system calls on their behalf.
+
+Applications can also make system calls, so this role is not exclusive to system programs.
+
+Question 34
+OS provides programs e.g. Assemblers, Compilers, Interpreters & debuggers to convert ______
+
+answer
+A
+Low level languages into High level
+B
+High Level to low level
+Correct Answer:
+C
+Application into process
+
+Explanation
+**High level to low level** describes compilation: translating source code into instructions closer to what a CPU executes.
+
+The question groups different tools together; assemblers translate assembly, while debuggers help find errors.
+
+Question 35
+In which OS Structure method, all of the OS functionalists are implemented in single Unit (No concept of independent Modules)
+
+answer
+A
+Monolithic
+Correct Answer:
+B
+Layered
+C
+Micro kernel
+D
+Hybrid
+
+Explanation
+A **monolithic** kernel runs major OS services together in one kernel address space.
+
+Real monolithic kernels can still support modules, so “no independent modules” is an oversimplification.
+
+Question 36
+In which OS Structure method, the server processes are used to implement some of the OS functionalists e.g. File Management, I/O device etc. and these server processes are not included in kernel.
+
+answer
+A
+Monolithic
+B
+Layered
+C
+Micro Kernel
+Correct Answer:
+D
+None of them
+
+Explanation
+A **microkernel** keeps only essential services in the kernel and places other services in separate user-space processes.
+
+For example, a file service can run outside the kernel.
+
+Question 37
+In layered structure of OS, which layer interacts with the hardware?
+
+answer
+A
+Layer N
+B
+Layer N-1
+C
+Layer 1
+D
+Layer 0
+Correct Answer:
+
+Explanation
+**Layer 0** is the bottom of the usual textbook layered model, where the hardware sits.
+
+Higher layers build on the services below them; exact layer numbering depends on the diagram.
+
+Question 38
+It is more easier and convenient to add a new feature in layered and Microkernel structure than monolithic.
+
+answer
+A
+True
+Correct Answer:
+B
+False
+
+Explanation
+**True** in the simplified comparison: separating services into layers or processes can make a feature easier to change without changing everything else.
+
+The actual difficulty depends on the design.
+
+Question 39
+The Linux uses the Monolithic and ______ OS design structure.
+
+answer
+A
+Layered
+B
+Microkernel
+C
+Modules
+Correct Answer:
+D
+None of them
+
+Explanation
+Linux has a monolithic kernel that supports **modules**, which are components that can be loaded when needed, such as device drivers.
+
+Question 40
+The GUI framework used in MAC OS X is called AQUA.
+
+answer
+A
+True
+Correct Answer:
+B
+False
+
+Explanation
+**True.** **Aqua** is the name of the Mac OS X graphical interface, including its visual appearance and controls.
+
+Calling it a single framework is less precise than calling it an interface.
+
+Question 41
+Cocoa touch API mainly used in ______ OS.
+
+answer
+A
+Windows
+B
+MAC OS
+C
+Andriod
+D
+IOS
+Correct Answer:
+
+Explanation
+**Cocoa Touch** provides frameworks for building **iOS** apps, including touch-based controls and app behavior.
+
+Question 42
+The MAC OS kernel is made of MACH and _____
+
+answer
+A
+Linux
+B
+BSD
+Correct Answer:
+C
+Solaris
+D
+Red hat
+
+Explanation
+**BSD** supplies Unix-style services such as file handling and networking in Apple's kernel, alongside Mach and other components.
+
+Question 43
+In Android, at the bottom of the layered stack ______ kernel is used.
+
+answer
+A
+Linux
+Correct Answer:
+B
+Unix
+C
+BSD
+D
+Solaris
+
+Explanation
+Android uses a **Linux** kernel to manage basic resources such as memory, processor time, and device access.
+
+Question 44
+The general OS's Debugging Module mainly involves _________ and _________ sub modules
+
+answer
+A
+Error Control & Performance management
+B
+Failure Analysis and Performance Tuning
+Correct Answer:
+C
+Control Panel and System Preferences
+D
+Loading & Fixing
+
+Explanation
+**Failure analysis** investigates why something went wrong, while **performance tuning** identifies and reduces slowdowns.
+
+These are debugging activities rather than a universal pair of named OS modules.
+
+Question 45
+If the kernel fails, then OS records the incident in a log file and the log file is termed as:
+
+answer
+A
+Core Dump
+B
+Failure Report
+C
+Crash Report
+Correct Answer:
+D
+Error Report
+
+Explanation
+A **crash report** records information that helps diagnose a failure.
+
+A kernel crash may also produce a crash dump containing memory data; the exact name and available records vary by system.
+
+Question 46
+In MAC OS, __________ are considered s application environments and services and usually placed in User address space.
+
+answer
+A
+Java
+B
+Cocoa
+C
+Quicktime
+D
+All of above
+Correct Answer:
+
+Explanation
+**All of above** fits the historical Mac OS X model: Java, Cocoa, and QuickTime provide application environments or services outside the kernel.
+
+This describes older OS X architecture, not a list of current supported frameworks.
+
+Question 47
+In which one of the followings OS structure, the OS/kernel functionality up-gradation(Update) is extremely difficult and cumbersome (you may need to upgrade the whole OS code rather than the specific function of OS)?
+
+answer
+A
+Simple/Monolitic
+Correct Answer:
+B
+Layered
+C
+Microkernel
+D
+Modules
+
+Explanation
+In a tightly connected **simple/monolithic** design, changing one service can affect others, making updates harder.
+
+This does not mean every monolithic kernel requires replacing the entire OS for every update.
+
+Question 48
+Linux and Solaris OS uses mainly ________ OS structure.
+
+answer
+A
+Layered
+B
+Microkernel
+C
+Modules/Modular
+Correct Answer:
+D
+None of above
+
+Explanation
+**Modules** let Linux and Solaris extend kernel services with separately loadable components, such as drivers.
+
+Linux remains a monolithic kernel even though it supports modules.
+
+Question 49
+In OS, only the Programs (Software) can make system calls while the processes (Loaded onto RAM) cannot invoke system calls.
+
+answer
+A
+True
+B
+False
+Correct Answer:
+
+Explanation
+**False.** System calls are made by executing code in a process; a program stored on disk cannot request services until it runs.
+
+Question 50
+A program in execution is called________
+
+answer
+A
+System Call
+B
+Application
+C
+Software
+D
+Process
+Correct Answer:
+
+Explanation
+A **process** is a program in execution, including the memory and execution state needed to run it.
+
+Question 51
+Process has four main components in RAM;Stack, Heap, Data and _____
+
+answer
+A
+Text
+Correct Answer:
+B
+Port
+C
+Name
+D
+Information
+
+Explanation
+The **text** section contains the program's executable instructions.
+
+Here, “text” means code, not ordinary written text.
+
+Question 52
+_________ component of the process provides the dynamic memory allocation to the process.
+
+answer
+A
+Stack
+B
+Heap
+Correct Answer:
+C
+Data
+D
+Text
+
+Explanation
+The **heap** provides memory that a program can request while it runs, such as space for a list whose size changes.
+
+Question 53
+The typical time slice (Time that a process can spend at CPU/ can use CPU) for each process is ______ ms
+
+answer
+A
+10-100
+Correct Answer:
+B
+20-60
+C
+100-1000
+D
+200-300
+
+Explanation
+**10–100 ms** is a common textbook range for a round-robin time slice, the time a task may use the CPU before another gets a turn.
+
+Real systems use different scheduling rules and time intervals.
+
+Question 54
+If a process didn't complete during the given time slice, then its state will be stored in memory and the Process will be moved to back to __________ state/Queue.
+
+answer
+A
+Running
+B
+Waiting
+C
+Ready
+Correct Answer:
+D
+Terminate
+
+Explanation
+The process returns to the **ready** queue because it can still run but must wait for another turn on the CPU.
+
+Question 55
+A process who didn't complete during the time slice then it is moved to Ready Queue. When that incomplete process gets its turn (CPU becomes available for it), then CPU first retrieves the old state back of that partially completed process. This restoring of the old state is called _____
+
+answer
+A
+Context Handling
+B
+Content Back
+C
+Context Switching
+Correct Answer:
+
+Explanation
+**Context switching** saves one task's execution state and restores another's so execution can continue where it stopped.
+
+Restoring the saved state is one part of the switch.
+
+Question 56
+If a thread needs to access any resource then it will make a system call.
+
+answer
+A
+True
+B
+False
+Correct Answer:
+
+Explanation
+**False.** A thread can use resources already available in its process, such as shared memory, without making a system call for every access.
+
+It needs system calls when requesting services controlled by the kernel.
+
+Question 57
+Two main operations, an OS should perform on Processes:
+
+answer
+A
+Process creation and Termination
+Correct Answer:
+B
+Process creation and deletion
+C
+Process Abort and maintenance
+
+Explanation
+**Process creation and termination** start a program's execution and end it, allowing the OS to assign and later reclaim resources.
+
+Question 58
+To design a multi processing program (Process) we can use Parent-child model or ______
+
+answer
+A
+Round Robin
+B
+Threads
+Correct Answer:
+C
+Grant Parents and Child
+D
+None of these
+
+Explanation
+**Threads** allow multiple execution paths within one process while sharing its memory.
+
+They are an alternative to using separate parent and child processes, but multithreading is not the same as multiprocessing.
+
+Question 59
+If we add 3 fork() in a main body of C program then how many Child processes will be created.
+
+answer
+A
+8
+B
+7
+Correct Answer:
+C
+6
+D
+5
+
+Explanation
+Three successful, unconditional **fork()** calls produce 2 × 2 × 2 = 8 total processes.
+
+Subtracting the original parent gives **7 child processes**, assuming every process reaches each call.
+
+Question 60
+To terminate a child process (Who has acquired more than allocated resources) the parent process uses _______ system call.
+
+answer
+A
+Exit
+B
+Abort
+Correct Answer:
+C
+die
+D
+kill
+
+Explanation
+**Abort** can mean stopping a process in general, but the named C function abort() terminates the calling process.
+
+On Unix/Linux, a parent normally uses kill() to signal a child, so the marked answer needs review.
+
+Question 61
+Renderer is the child process in google chrome that manages_____
+
+answer
+A
+User Interface
+B
+HTML and Java Scripts
+Correct Answer:
+C
+Plug Ins
+
+Explanation
+Chrome's **renderer** processes web content such as **HTML and JavaScript**, turning page code into the content and behavior users see.
+
+Question 62
+_______allows the one process to communicate with other processes and provides synchronization.
+
+answer
+A
+IPC
+Correct Answer:
+B
+CPC
+C
+PPC
+D
+PSP
+
+Explanation
+**IPC**, or interprocess communication, lets processes exchange information and coordinate their work.
+
+For example, one process can send another a message when data is ready.
+
+Question 63
+Processes that can be effected by other processes or can effect other processes is called cooperating process.
+
+answer
+A
+True
+Correct Answer:
+B
+False
+
+Explanation
+**True.** Cooperating processes can influence one another by sharing data or communicating, such as one producing data that another reads.
+
+Question 64
+Two mechanisms of IPC are Shared Memory and _____
+
+answer
+A
+Bypass communication
+B
+net kernel
+C
+Message Passing
+Correct Answer:
+D
+None of them
+
+Explanation
+**Message passing** lets processes exchange data through send and receive operations.
+
+Shared memory instead gives them access to a common memory region.
+
+Question 65
+The shared memory resides in address space of ______ process.
+
+answer
+A
+Any of the processes
+B
+Process who initiates the communication first
+Correct Answer:
+C
+Process which receives message first
+
+Explanation
+The marked answer describes a model where the initiating process creates **shared memory** and other processes attach to it.
+
+In general, the same region is mapped into each participating process's address space, not exclusively the initiator's.
+
+Question 66
+In _____, OS creates Mail box, Send & Receive operations and Deletion of mail box (after delivery)
+
+answer
+A
+Direct Naming
+B
+Indirect Naming
+Correct Answer:
+
+Explanation
+**Indirect naming** sends messages through a mailbox rather than naming the receiving process directly.
+
+The mailbox acts as a shared destination for communication.
+
+Question 67
+In synchronization of IPC, the Blocking Send means _______ will be blocked until ____ receives the message.
+
+answer
+A
+Sender, Receiver
+Correct Answer:
+B
+Receiver, Sender
+C
+Sender, Sender
+D
+Receiver, Receiver
+
+Explanation
+In the synchronous model used here, a **blocking send** pauses the **sender** until the **receiver** accepts the message.
+
+Other messaging systems may unblock the sender once the message has been safely buffered.
+
+Question 68
+In Buffering, the communication between processes takes place through a Temporary Queue.
+
+answer
+A
+True
+Correct Answer:
+B
+False
+
+Explanation
+**True.** A buffer is temporary storage, often a queue, that holds messages until the receiving process takes them.
+
+Question 69
+Which of the following is Not an IPC implementation method:
+
+answer
+A
+SOCKET
+B
+Pipelines
+C
+RPC
+D
+WLAN
+Correct Answer:
+
+Explanation
+**WLAN** is a wireless local-area network, not an IPC programming mechanism.
+
+Processes can use sockets to communicate over such a network.
+
+Question 70
+In ________ (message passing model), there are two sub models; Direct communication and indirect communication.
+
+answer
+A
+Naming
+Correct Answer:
+B
+Synchronization
+C
+Buffering
+D
+Socket
+
+Explanation
+**Naming** determines how a message identifies its destination: directly by process name or indirectly through a mailbox.
+
+Question 71
+The client can bypass its local OS/kernel (system call) and can communicate or forward request to Remote server using RPC.
+
+answer
+A
+True
+B
+False
+Correct Answer:
+
+Explanation
+**False.** An **RPC**, or remote procedure call, asks another computer to perform work, but ordinary network communication still uses local OS services.
+
+Question 72
+The program counter and contents of the registers are located onto stack.
+
+answer
+A
+True
+B
+False
+Correct Answer:
+
+Explanation
+**False.** The program counter and working registers are CPU storage while a task runs.
+
+Their saved values may be kept in control structures or a kernel stack, depending on the system.
+
+Question 73
+To design a multi-process applications, the developers can use either Threading or _____
+
+answer
+A
+Context switching
+B
+Modules
+C
+Parent-Child Process model
+Correct Answer:
+D
+Register and Caches
+
+Explanation
+The **parent-child process model** creates separate processes to divide work.
+
+Threads instead divide work within one process, so these are different approaches to concurrent execution.
+
+Question 74
+Thread Creation is considered ______ as compare to Process Creation
+
+answer
+A
+More resource demanding
+B
+Lightweight
+Correct Answer:
+C
+Same
+D
+Difficult
+
+Explanation
+Thread creation is usually **lightweight** because threads can reuse their process's memory and resources instead of creating a separate process environment.
+
+Question 75
+Basic Unit of CPU Execution is called______
+
+answer
+A
+Process
+B
+Thread
+Correct Answer:
+C
+Nibble
+D
+Byte
+
+Explanation
+A **thread** is an execution path that can be scheduled to run on the CPU.
+
+A process can contain one or several threads.
+
+Question 76
+Threads Context Switching is _______ as compare to Processes.
+
+answer
+A
+Fast
+Correct Answer:
+B
+Slow
+C
+Same
+D
+Half
+
+Explanation
+Switching between threads in the same process is usually **fast** because they share a memory space.
+
+Switching processes often requires additional work to change memory mappings.
+
+Question 77
+Multicore Processors can execute ______ instructions/tasks at a time.
+
+answer
+A
+Only one
+B
+same as of Single core
+C
+Two or More
+Correct Answer:
+D
+None of them
+
+Explanation
+A multicore processor has multiple execution cores, allowing **two or more** tasks to run at the same time when suitable work is available.
+
+Question 78
+Processes are more economical in terms of memory and computational power than Threads.
+
+answer
+A
+True
+B
+False
+Correct Answer:
+
+Explanation
+**False.** Threads usually need fewer resources because they share their process's memory and other resources.
+
+Separate processes require more independent state.
+
+Question 79
+What is the main difference between Global Process Variables and Thread Local Storage variables?
+
+answer
+A
+Global variables are private to each thread; Thread Local variables are shared across processes.
+B
+Global variables are shared among threads; Thread Local variables belong exclusively to an individual thread.
+Correct Answer:
+C
+Global variables prevent deadlocks; Thread Local variables cause deadlocks.
+D
+Global variables are stored on hardware chips; Thread Local variables exist only in system calls.
+
+Explanation
+**Global variables** are shared by threads in the same process, while **thread-local storage** gives each thread its own value.
+
+For example, each thread can keep a separate error counter.
+
+Question 80
+In Multithreaded Processes, the threads can share their own Registers and stack with each other.
+
+answer
+A
+True
+B
+False
+Correct Answer:
+
+Explanation
+**False** in the usual thread model: each thread has its own register state and stack to track its execution.
+
+Threads share process resources such as code and heap memory.
+
+Question 81
+In User level threads, the thread library is located ______
+
+answer
+A
+Kernel
+B
+Hard Drive
+C
+Inside ROM
+D
+User space
+Correct Answer:
+
+Explanation
+A user-level thread library runs in **user space**, the area where ordinary application code executes rather than kernel code.
+
+Question 82
+User Level threads are Fast as compare to Kernel Level Threads.
+
+answer
+A
+True
+Correct Answer:
+B
+False
+
+Explanation
+**True** for operations such as switching between user-level threads: they can avoid entering the kernel.
+
+This does not mean user-level threads always make an application faster.
+
+Question 83
+The TCB, is required for both the User level and kernel level threads.
+
+answer
+A
+True
+B
+False
+Correct Answer:
+
+Explanation
+Both user-level and kernel-level threads need **saved thread state**, commonly stored in a thread control block (TCB).
+
+The marked **False** answer needs review unless the course uses “TCB” specifically for a kernel-owned structure.
+
+Question 84
+When a system supports both the User level threads or Kernel Level Threads then_____ can be used to optimize performance
+
+answer
+A
+Thread Child Model
+B
+Context Switching
+C
+Multithreaded Mapping Models
+Correct Answer:
+D
+None of them
+
+Explanation
+**Multithreaded mapping models** determine how user-level threads are assigned to kernel-level threads.
+
+This affects whether threads can run in parallel and how blocking is handled.
+
+Question 85
+In Many to one model multithreaded model, the thread management of ULTs is handled by thread library which is located in________
+
+answer
+A
+User Address space
+Correct Answer:
+B
+Kernel
+
+Explanation
+In **user address space**, the thread library manages many user threads mapped to one kernel thread.
+
+The kernel sees the single underlying thread rather than each user thread.
+
+Question 86
+Which of the following model is used in Microsoft Windows.
+
+answer
+A
+Many to one
+B
+one to one
+Correct Answer:
+C
+Many to many
+
+Explanation
+Windows uses **one-to-one** mapping for its ordinary OS threads: each application thread has a corresponding kernel-scheduled thread.
+
+This allows different threads to run on different cores.
+
+Question 87
+To resolve the system call related issues, in hyperthreading there are two versions of Fork() system call are introduced. One which duplicates the whole process (with all the threads) and other creates a child process with only one thread that invokes the system call.
+
+answer
+A
+True
+Correct Answer:
+B
+False
+
+Explanation
+Some systems provide ways to copy only the calling thread or all threads when creating a child process.
+
+This concerns **multithreading**, not hardware hyperthreading; standard POSIX fork() copies only the calling thread, so the marked answer needs review.
+
+Question 88
+In multithreaded process, if one of the threads makes exec() system call (Through process) then
+
+answer
+A
+Whole Process contents will be replaced
+Correct Answer:
+B
+Nothing will be replaced
+C
+Only the invoked thread contents will be replaced
+
+Explanation
+A successful **exec()** replaces the process's program with a new one, rather than replacing only the calling thread's code.
+
+Other threads in the old program do not continue running.
+
+Question 89
+How does the exec() system call affect a process when invoked?
+
+answer
+A
+Only the invoking thread's content is replaced.
+B
+A new thread is appended to the current thread pool.
+C
+The entire process contents are updated/replaced.
+Correct Answer:
+D
+The system immediately sends a cancellation signal to the CPU
+
+Explanation
+**exec()** replaces the current program's code and data with a new program while retaining the process's identity.
+
+It does not create an additional process.
+
+Question 90
+If a thread gets terminated before it has finished executing its last statement, it is called____
+
+answer
+A
+Thread Failure
+B
+Thread Cancellation
+Correct Answer:
+C
+Thread Killing
+
+Explanation
+**Thread cancellation** requests that a thread stop before it finishes its planned work, such as stopping a search that is no longer needed.
+
+Question 91
+In ____ cancellation, sometimes the OS is unable to reclaim all resources, and threads dependent on the target thread may also be affected.
+
+answer
+A
+Asynchronous
+Correct Answer:
+B
+Deferred
+
+Explanation
+**Asynchronous cancellation** can stop a thread at an unsafe moment, before it releases locks or cleans up resources.
+
+This can leave other threads unable to continue correctly.
+
+Question 92
+In windows, the thread Control Block has three parts: Kthread, TEB and ____
+
+answer
+A
+Ethread
+Correct Answer:
+B
+Pthread
+C
+Cthread
+D
+Jthread
+
+Explanation
+**ETHREAD** stores Windows executive-level thread information and includes a **KTHREAD** structure for kernel scheduling.
+
+The **TEB** stores thread information in user space.
+
+Question 93
+In multithreaded models, __________ are the types of threads which don't need any kernel level privilege. Also kernel is not aware of any threading so, there is lack of coordination between kernel and threads.
+
+answer
+A
+KLTs
+B
+ULTs
+Correct Answer:
+C
+MLTs
+D
+SLTs
+
+Explanation
+**ULTs**, or user-level threads, are managed by an application library rather than individually by the kernel in this model.
+
+The kernel schedules the underlying kernel thread or threads.
+
+Question 94
+In _______ multithreaded model, the ULTs are mapped to same of less number of KLTs. Usually, if we use uniprocessor, then less number of KLTs are offered while in the case of multi-processor equal number of KLTs can be offered.
+
+answer
+A
+Many to one
+B
+One to One
+C
+Many to Many
+Correct Answer:
+D
+None of above
+
+Explanation
+**Many-to-many** mapping lets many user threads share a pool of kernel threads.
+
+This can support parallel work without requiring a separate kernel thread for every user thread.
+
+Question 95
+If multiple threads are searching for a specific record in the database and one of the threads brings the result then the other threads need to be ____________ using asynchronous or deferred ________ methods.
+
+answer
+A
+terminated, termination
+B
+Cancelled, Cancellation
+Correct Answer:
+C
+Completed, Completion
+D
+Executed, Execution
+
+Explanation
+The remaining threads can be **cancelled** once their search results are no longer needed.
+
+Cancellation may happen immediately or be deferred until a safe stopping point.
+
+Question 96
+Which one of the followings is NOT considered as a threading issue/problem or not related to threading?
+
+answer
+A
+Thread Cancellation
+B
+Thread Local Storage
+C
+Signal Handling
+D
+Remote Accessing
+Correct Answer:
+
+Explanation
+**Remote accessing** is about reaching resources elsewhere, rather than one of the standard thread-management topics listed here.
+
+Question 97
+For Deadlock Prevention, the violation of the Circular wait is impossible in most of the computing environments, even if you use natural numbering for resource assignments (rather than need based assignments)
+
+answer
+A
+True
+B
+False
+Correct Answer:
+
+Explanation
+**False.** Requiring every process to request resources in the same fixed order prevents **circular wait**.
+
+A cycle cannot form when all requests move forward through that order.
+
+Question 98
+In Resource Allocation Graph, if edge (arrow) direction is from resource to Process then it means _____
+
+answer
+A
+Resource is assigned to process
+Correct Answer:
+B
+Resource is overloaded
+C
+Process is requesting for resource
+D
+Deadlock will occur
+
+Explanation
+An arrow from a **resource to a process** means that resource has already been assigned to that process.
+
+The arrow shows ownership, rather than a pending request.
+
+Question 99
+If a process is unable to change its waiting state because the requested resources are held by another waiting process, then this situation in OS is called __________
+
+answer
+A
+Process Lock
+B
+Deadlock
+Correct Answer:
+C
+Failed Process
+D
+Process Termination
+
+Explanation
+A **deadlock** occurs when processes wait on one another in a way that prevents any of them from moving forward.
+
+Simply waiting for a busy resource is not necessarily a deadlock.
+
+Question 100
+In a multiprocessing environment, if a requested resource is not available for the process then that process enters in _____ state.
+
+answer
+A
+Ready
+B
+Waiting
+Correct Answer:
+C
+Execute
+D
+None of them
+
+Explanation
+A process enters the **waiting** state when it must wait for a resource or event before it can continue, assuming the request blocks.
+
