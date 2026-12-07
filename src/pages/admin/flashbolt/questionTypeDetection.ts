@@ -69,3 +69,11 @@ export function editedChoiceType(card: AutoTypeCard, choices: string[]): Pick<Au
     autoTypePreviousChoices: undefined,
   };
 }
+
+export function isTrueFalseQuestion(card: AutoTypeCard): boolean {
+  if (card.questionType === "true-false") return true;
+  const choices = card.answerChoices?.map(choice => choice.trim().toLowerCase()).filter(Boolean) ?? [];
+  if (choices.length === 2 && choices.includes("true") && choices.includes("false")) return true;
+  if (card.questionTypeMode === "manual") return false;
+  return detectQuestionType(card.term) === "true-false" || /^(true|false)[.!]?$/i.test(card.definition.trim());
+}

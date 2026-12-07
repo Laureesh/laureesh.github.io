@@ -26,7 +26,7 @@ import { initialFlashboltView } from "./initialView";
 import ReviewToday from "./ReviewToday";
 import StudySummary, { StudyExplanation } from "./StudySummary";
 import { mergeReviewProgress } from "./review-engine";
-import { applyDetectedQuestionType, detectQuestionType, editedChoiceType, withCorrectChoiceAnswers } from "./questionTypeDetection";
+import { applyDetectedQuestionType, isTrueFalseQuestion, detectQuestionType, editedChoiceType, withCorrectChoiceAnswers } from "./questionTypeDetection";
 import { parseQuestionPaste } from "./questionPaste";
 import SemesterVisibilityControls from "./SemesterVisibilityControls";
 import { mergeSemesterVisibility, normalizeSemesterVisibility, type SemesterVisibility } from "./semesterVisibility";
@@ -1056,6 +1056,14 @@ export default function Flashbolt({ shared }: { shared?: SharedPublication } = {
   const [understandReviewed, setUnderstandReviewed] = useState(false);
   const [learnGoal, setLearnGoal] = useState<LearnGoal>("memorize");
   const [learnOptions, setLearnOptions] = useState<LearnOptions>(DEFAULT_LEARN_OPTIONS);
+  const [excludedTrueFalseSets, setExcludedTrueFalseSets] = useState<string[]>(() => {
+    try {
+      const saved: unknown = JSON.parse(localStorage.getItem(`${STORAGE_KEY}.excludedTrueFalseSets`) ?? "[]");
+      return Array.isArray(saved) ? saved.filter((id): id is string => typeof id === "string") : [];
+    } catch { return []; }
+  });
+  const [excludeTrueFalseDraft, setExcludeTrueFalseDraft] = useState(false);
+  const excludeTrueFalse = excludedTrueFalseSets.includes(selectedSetId);
   const [learnOptionsDraft, setLearnOptionsDraft] = useState<LearnOptions>(DEFAULT_LEARN_OPTIONS);
   const [learnOptionsOpen, setLearnOptionsOpen] = useState(false);
   const learnTextSizes = useLearnTextSizes();
@@ -1683,7 +1691,7 @@ export default function Flashbolt({ shared }: { shared?: SharedPublication } = {
 
   const testCards = testCardIds ? (selectedSet?.cards.filter(card => testCardIds.includes(card.id)) ?? []) : (selectedSet?.cards.slice(0, 8) ?? []);
   const testMissedCards = testCards.filter(card => normalizeAnswer(testAnswers[card.id] ?? "") !== normalizeAnswer(testCorrectAnswer(card)));
-  const enabledLearnCards = selectedSet?.cards.filter(card => card.learnEnabled !== false) ?? [];
+  const enabledLearnCards = selectedSet?.cards.filter(card => card.learnEnabled !== false && (!excludeTrueFalse || !isTrueFalseQuestion(card))) ?? [];
   const nextLearnSets = data.sets
     .filter(set => set.id !== selectedSet?.id && set.cards.some(card => card.learnEnabled !== false))
     .sort((a, b) => Number(Boolean(folder?.setIds.includes(b.id))) - Number(Boolean(folder?.setIds.includes(a.id))) || LIBRARY_COLLATOR.compare(a.title, b.title));
@@ -1712,7 +1720,7 @@ export default function Flashbolt({ shared }: { shared?: SharedPublication } = {
     ? currentEmbeddedQuestion.prompt
     : (currentLearnCard?.definition ?? "");
   const currentLearnCorrectAnswer = currentLearnCard?.[currentLearnAnswerSide] ?? "";
-  const currentLearnQuestionKind = learnGoal === "understand" ? (currentLearnCard && correctAnswersForCard(currentLearnCard).length > 1 ? "select-all" : "multiple-choice") : learnQuestionKind(learnOptions, learnSequence, currentLearnCorrectAnswer, learnQuestionConfidence, currentLearnAnswerSide === "definition" ? currentLearnCard : undefined);
+  const currentLearnQuestionKind = learnGoal === "understand" ? (currentLearnCard && correctAnswersForCard(currentLearnCard).length > 1 ? "select-all" : "multiple-choice") : learnQuestionKind(excludeTrueFalse ? { ...learnOptions, trueFalse: false } : learnOptions, learnSequence, currentLearnCorrectAnswer, learnQuestionConfidence, currentLearnAnswerSide === "definition" ? currentLearnCard : undefined);
   const currentLearnChoices = useMemo(
     () => currentLearnCard ? learnChoices(selectedSet, currentLearnCard, currentLearnAnswerSide, learnSequence) : [],
     [currentLearnAnswerSide, currentLearnCard, learnSequence, selectedSet],
@@ -2737,10 +2745,15 @@ export default function Flashbolt({ shared }: { shared?: SharedPublication } = {
     navigate("learn", setId);
   }
 
-  function beginLearnSession(goal = learnGoal, options = learnOptions, cardIds?: string[]) {
+  function beginLearnSession(goal = learnGoal, options = learnOptions, cardIds?: string[], exclude = excludeTrueFalse) {
     if (!selectedSet?.cards.length) return;
-    const ids = enabledLearnCards.filter(card => !cardIds || cardIds.includes(card.id)).map((card) => card.id);
-    if (!ids.length) return;
+    const ids = selectedSet.cards.filter(card => card.learnEnabled !== false && (!exclude || !isTrueFalseQuestion(card)) && (!cardIds || cardIds.includes(card.id))).map(card => card.id);
+    if (!ids.length) {
+      setLearnPhase("goal");
+      setLearnOptionsOpen(false);
+      setData(current => ({ ...current, activeLearn: current.activeLearn?.setId === selectedSet.id ? undefined : current.activeLearn }));
+      return;
+    }
     setLearnMissedIds([]);
     const cardProgress = data.learnProgress?.[selectedSet.id]?.cards ?? {};
     const orderedIds = rankAdaptiveCardIds(ids, cardProgress, options.shuffle);
@@ -2945,7 +2958,13 @@ export default function Flashbolt({ shared }: { shared?: SharedPublication } = {
     recordLearnResult(answer === currentTrueFalse.answer, answer ? "True" : "False");
   }
 
-  function saveLearnOptions() {
+  function openLearnOptions() {
+    setLearnOptionsDraft(learnOptions);
+    setExcludeTrueFalseDraft(excludeTrueFalse);
+    setLearnOptionsOpen(true);
+  }
+
+  function saveLearnOptions(restart = false) {
     if (!learnOptionsDraft.multipleChoice && !learnOptionsDraft.trueFalse && !learnOptionsDraft.selectAll && !learnOptionsDraft.written && !learnOptionsDraft.flashcards) {
       notify("Turn on at least one question type.");
       return;
@@ -2954,7 +2973,18 @@ export default function Flashbolt({ shared }: { shared?: SharedPublication } = {
       notify("Choose terms, definitions, or both as answers.");
       return;
     }
+    const filterChanged = excludeTrueFalseDraft !== excludeTrueFalse;
+    if (filterChanged && selectedSet) {
+      const next = excludedTrueFalseSets.filter(id => id !== selectedSet.id);
+      if (excludeTrueFalseDraft) next.push(selectedSet.id);
+      setExcludedTrueFalseSets(next);
+      try { localStorage.setItem(`${STORAGE_KEY}.excludedTrueFalseSets`, JSON.stringify(next)); } catch { /* Keep the in-memory preference. */ }
+    }
     setLearnOptions(learnOptionsDraft);
+    if (restart || (filterChanged && learnPhase === "session")) {
+      beginLearnSession(learnGoal, learnOptionsDraft, undefined, excludeTrueFalseDraft);
+      return;
+    }
     setData((current) => current.activeLearn?.setId === selectedSet?.id
       ? { ...current, activeLearn: { ...current.activeLearn, options: learnOptionsDraft, updatedAt: new Date().toISOString() } }
       : current);
@@ -4141,8 +4171,8 @@ export default function Flashbolt({ shared }: { shared?: SharedPublication } = {
                     <button role="radio" aria-checked={learnGoal === "understand"} className={learnGoal === "understand" ? "selected" : ""} onClick={() => setLearnGoal("understand")}><span className="goal-copy"><strong>Understand the concepts</strong><small>Study saved explanations and why each choice fits or fails</small></span><span className="goal-icon memorize"><UiIcon symbol="✦" /></span></button>
                   </div>
                   <div className="learn-mastery-overview" aria-label="Saved knowledge levels"><span><i className="level-new" />New <b>{learnStatusCounts.new}</b></span><span><i className="level-learning" />Learning <b>{learnStatusCounts.learning}</b></span><span><i className="level-familiar" />Familiar <b>{learnStatusCounts.familiar}</b></span><span><i className="level-mastered" />Mastered <b>{learnStatusCounts.mastered}</b></span></div>
-                  {!enabledLearnCards.length && <div className="empty-state" role="status"><p>No questions are enabled for Learn mode. {shared ? 'Ask the owner to enable questions and update the shared copy.' : 'Enable questions on the edit set page to begin.'}</p>{!shared && <button className="button quiet" onClick={() => startEdit(selectedSet)}>Edit set</button>}</div>}
-                  <div className="learn-goal-footer"><span>{enabledLearnCards.length} enabled terms · progress saves on this device</span><div className="learn-goal-actions">{resumableLearn && <button className="button quiet learn-start" onClick={resumeLearnSession} disabled={!enabledLearnCards.length}>Resume session</button>}<button className="button primary learn-start" onClick={() => beginLearnSession(learnGoal)} disabled={!enabledLearnCards.length}>{resumableLearn ? "Start new" : "Start Learn"} <b>→</b></button></div></div>
+                  {!enabledLearnCards.length && <div className="empty-state" role="status"><p>No questions are enabled for Learn mode. {excludeTrueFalse && "True-or-false questions are excluded. Turn off the filter in Options to include them. "}{shared ? 'Ask the owner to enable questions and update the shared copy.' : 'Enable questions on the edit set page to begin.'}</p>{!shared && <button className="button quiet" onClick={() => startEdit(selectedSet)}>Edit set</button>}</div>}
+                  <div className="learn-goal-footer"><span>{enabledLearnCards.length} enabled terms · progress saves on this device</span><div className="learn-goal-actions"><button className="button quiet" onClick={openLearnOptions}>⚙ Options</button>{resumableLearn && <button className="button quiet learn-start" onClick={resumeLearnSession} disabled={!enabledLearnCards.length}>Resume session</button>}<button className="button primary learn-start" onClick={() => beginLearnSession(learnGoal)} disabled={!enabledLearnCards.length}>{resumableLearn ? "Start new" : "Start Learn"} <b>→</b></button></div></div>
                 </div>
               )}
 
@@ -4180,7 +4210,7 @@ export default function Flashbolt({ shared }: { shared?: SharedPublication } = {
                         })}</div>
                       </div>
                     </div>
-                    <button className="learn-options-button" onClick={() => { setLearnOptionsDraft(learnOptions); setLearnOptionsOpen(true); }}>⚙ Options</button>
+                    <button className="learn-options-button" onClick={openLearnOptions}>⚙ Options</button>
                   </header>
 
                   <div className="learn-question-shell">
@@ -4303,11 +4333,12 @@ export default function Flashbolt({ shared }: { shared?: SharedPublication } = {
                   </details>
                 </section>}
                 <div className="learn-quick-options"><button className={learnOptionsDraft.shuffle ? "selected" : ""} aria-pressed={learnOptionsDraft.shuffle} onClick={() => setLearnOptionsDraft((options) => ({ ...options, shuffle: !options.shuffle }))}><span><UiIcon symbol="⇄" /></span>Shuffle</button><button className={learnOptionsDraft.soundEffects ? "selected" : ""} aria-pressed={learnOptionsDraft.soundEffects} onClick={() => setLearnOptionsDraft((options) => ({ ...options, soundEffects: !options.soundEffects }))}><span><UiIcon symbol="♪" /></span>Sound</button><button className={learnOptionsDraft.textToSpeech ? "selected" : ""} aria-pressed={learnOptionsDraft.textToSpeech} onClick={() => setLearnOptionsDraft((options) => ({ ...options, textToSpeech: !options.textToSpeech }))}><span><UiIcon symbol="◖" /></span>Read aloud</button></div>
+                <section className="options-section"><h3>Questions in this set</h3><label className="option-row"><span><strong>Exclude true-or-false questions</strong><small>Temporarily skip these cards in Learn. Turn off to include them again.</small></span><input type="checkbox" role="switch" checked={excludeTrueFalseDraft} onChange={event => setExcludeTrueFalseDraft(event.target.checked)} /></label><p>Saved for this set on this device until turned off. Changing this filter restarts the question queue and keeps saved learning progress.</p></section>
                 <section className="options-section"><h3>Question types</h3>{([['multipleChoice','Multiple choice','▤'],['trueFalse','True or false','◐'],['selectAll','Select all that apply','✓'],['written','Written','✎'],['flashcards','Flashcards','▱']] as const).map(([key,label,icon]) => <label className="option-row" key={key}><span className="option-row-icon"><UiIcon symbol={icon} /></span><strong>{label}</strong><input type="checkbox" role="switch" checked={learnOptionsDraft[key]} onChange={() => setLearnOptionsDraft((options) => ({ ...options, [key]: !options[key] }))} /></label>)}</section>
                 <section className="options-section"><h3>Answer with</h3><label className="option-row"><strong>Terms</strong><input type="checkbox" role="switch" checked={learnOptionsDraft.answerTerms} onChange={() => setLearnOptionsDraft((options) => ({ ...options, answerTerms: !options.answerTerms }))} /></label><label aria-label="Definitions, recommended for question cards" className="option-row"><span><strong>Definitions</strong><small>Recommended for question cards</small></span><input type="checkbox" role="switch" checked={learnOptionsDraft.answerDefinitions} onChange={() => setLearnOptionsDraft((options) => ({ ...options, answerDefinitions: !options.answerDefinitions }))} /></label></section>
                 <section className="options-section"><h3>See images with</h3><label className="option-row"><strong>Questions</strong><input type="checkbox" role="switch" checked={learnOptionsDraft.showImagesOnQuestions} onChange={() => setLearnOptionsDraft((options) => ({ ...options, showImagesOnQuestions: !options.showImagesOnQuestions }))} /></label><label className="option-row"><strong>Answer choices</strong><input type="checkbox" role="switch" checked={learnOptionsDraft.showImagesOnAnswers} onChange={() => setLearnOptionsDraft((options) => ({ ...options, showImagesOnAnswers: !options.showImagesOnAnswers }))} /></label></section>
                 <section className="options-section"><h3>Grading</h3><div className="grading-options">{([['relaxed','Relaxed','Meaning and small wording differences count.'],['moderate','Moderate','Close matches and small misspellings count.'],['strict','Strict','The normalized answer must match exactly.']] as const).map(([value,label,description]) => <label aria-label={`${label}: ${description}`} key={value} className={learnOptionsDraft.grading === value ? "selected" : ""}><input type="radio" name="learn-grading" value={value} checked={learnOptionsDraft.grading === value} onChange={() => setLearnOptionsDraft((options) => ({ ...options, grading: value }))} /><span><strong>{label}</strong><small>{description}</small></span></label>)}</div><label aria-label="Retype correct answers" className="option-row"><span><strong>Retype correct answers</strong><small>Required after a missed written question.</small></span><input type="checkbox" role="switch" checked={learnOptionsDraft.retypeCorrectAnswers} onChange={() => setLearnOptionsDraft((options) => ({ ...options, retypeCorrectAnswers: !options.retypeCorrectAnswers }))} /></label></section>
-                <footer><button className="text-button danger-text" onClick={() => { setLearnOptions(learnOptionsDraft); beginLearnSession(learnGoal, learnOptionsDraft); }}>Restart Learn</button><div><button className="button quiet" onClick={() => setLearnOptionsOpen(false)}>Cancel</button><button className="button primary" onClick={saveLearnOptions}>Save</button></div></footer>
+                <footer><button className="text-button danger-text" onClick={() => saveLearnOptions(true)}>Restart Learn</button><div><button className="button quiet" onClick={() => setLearnOptionsOpen(false)}>Cancel</button><button className="button primary" onClick={() => saveLearnOptions()}>Save</button></div></footer>
               </Modal>}
             </section>
           )}
