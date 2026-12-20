@@ -1449,6 +1449,49 @@
   color: color-mix(in srgb, var(--text-secondary) 82%, white 18%);
 }
 
+.admin-task-filters {
+  display: grid;
+  grid-template-columns: minmax(240px, 2fr) repeat(4, minmax(140px, 1fr));
+  gap: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.admin-task-filters > * {
+  min-width: 0;
+}
+
+.admin-task-search-match {
+  color: #241900;
+  background: #ffd36a;
+  border-radius: 2px;
+}
+
+.admin-task-card__copy.is-searching p {
+  display: block;
+  -webkit-line-clamp: unset;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.admin-task-card__copy h3 {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1200px) {
+  .admin-task-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .admin-task-filters > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 560px) {
+  .admin-task-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .admin-task-priority.is-high {
   color: #fda4af;
   border-color: rgba(251, 113, 133, 0.28);

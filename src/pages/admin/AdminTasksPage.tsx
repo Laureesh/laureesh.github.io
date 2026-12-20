@@ -9,6 +9,7 @@ import {
   ListTodo,
   PencilLine,
   Plus,
+  Search,
   Trash2,
   UserRound,
 } from "lucide-react";
@@ -25,6 +26,7 @@ import {
 } from "../../services/adminTasks";
 import type { TaskColumn, TaskPriority, TaskRecord } from "../../types/models";
 import { getAuthPhotoURL } from "../../utils/authUserProfile";
+import { DEFAULT_TASK_VIEW, getVisibleTasks, taskSearchParts } from "../../utils/adminTaskView";
 
 import {
   createAdminTaskBoard, subscribeAdminTaskBoards, DEFAULT_TASK_BOARD, MAX_TASK_BOARDS,
@@ -314,6 +316,12 @@ function isTaskOverdue(task: TaskRecord) {
   }
 }
 
+function HighlightedTaskText({ text, search }: { text: string; search: string }) {
+  return taskSearchParts(text, search).map((part, index) => part.match
+    ? <mark className="admin-task-search-match" key={index}>{part.text}</mark>
+    : part.text);
+}
+
 export default function AdminTasksPage() {
   const { user, userProfile } = useAuth();
   const editorFormId = useId();
@@ -330,7 +338,12 @@ export default function AdminTasksPage() {
   const [boardError, setBoardError] = useState<string | null>(null);
   const [creatingBoard, setCreatingBoard] = useState(false);
   const [importingTasks, setImportingTasks] = useState(false);
+  const [taskView, setTaskView] = useState(DEFAULT_TASK_VIEW);
   const tasks = allTasks.filter((task) => (task.boardId ?? DEFAULT_TASK_BOARD.id) === activeBoardId);
+  const visibleTasks = getVisibleTasks(tasks, taskView);
+  const hasFilters = Boolean(taskView.search.trim() || taskView.column || taskView.priority || taskView.assignee);
+  const canReorder = !hasFilters && taskView.sort === "manual";
+  const assignees = [...new Set(tasks.map((task) => task.assignedTo?.trim()).filter((name): name is string => Boolean(name)))].sort();
   const setTasks = (nextTasks: TaskRecord[]) => setAllTasks((current) => [
     ...current.filter((task) => (task.boardId ?? DEFAULT_TASK_BOARD.id) !== activeBoardId),
     ...nextTasks,
@@ -389,7 +402,8 @@ export default function AdminTasksPage() {
   }), []);
 
   const editingTask = tasks.find((task) => task.id === editingTaskId) ?? null;
-  const navigableTasks = sortAdminTasks(tasks).filter((task) => Boolean(task.id));
+  const navigableTasks = TASK_COLUMNS.flatMap((column) => getColumnTasks(visibleTasks, column.value))
+    .filter((task) => Boolean(task.id));
   const editingTaskIndex = navigableTasks.findIndex((task) => task.id === editingTaskId);
   const currentUserAvatarSrc = userProfile?.photoURL || getAuthPhotoURL(user) || null;
   const currentUserCardLabel = userProfile?.username?.trim()
@@ -475,7 +489,7 @@ export default function AdminTasksPage() {
   };
 
   const handleTaskDrop = async (targetColumn: TaskColumn, targetIndex: number) => {
-    if (!draggingTaskId) {
+    if (!draggingTaskId || !canReorder) {
       return;
     }
 
@@ -756,6 +770,7 @@ export default function AdminTasksPage() {
                 aria-pressed={board.id === activeBoardId} disabled={boardBusy}
                 onClick={() => {
                   setActiveBoardId(board.id);
+                  setTaskView(DEFAULT_TASK_VIEW);
                   resetEditorState();
                   closeQuickAdd();
                   setDraggingTaskId(null);
@@ -820,6 +835,42 @@ export default function AdminTasksPage() {
           </div>
         </div>
 
+        <div className="admin-task-filters">
+          <Input label="Search tasks" type="search" icon={<Search size={16} />}
+            placeholder="Search titles and details…" value={taskView.search}
+            onChange={(event) => setTaskView((view) => ({ ...view, search: event.target.value }))} />
+          <Select label="Filter by column" value={taskView.column}
+            options={[{ value: "", label: "All columns" }, ...TASK_COLUMN_OPTIONS]}
+            onChange={(event) => setTaskView((view) => ({ ...view, column: event.target.value }))} />
+          <Select label="Filter by priority" value={taskView.priority}
+            options={[{ value: "", label: "All priorities" }, ...TASK_PRIORITY_OPTIONS]}
+            onChange={(event) => setTaskView((view) => ({ ...view, priority: event.target.value }))} />
+          <Select label="Filter by assignee" value={taskView.assignee}
+            options={[{ value: "", label: "All assignees" }, { value: "unassigned", label: "Unassigned" },
+              ...assignees.map((name) => ({ value: `name:${name}`, label: name }))]}
+            onChange={(event) => setTaskView((view) => ({ ...view, assignee: event.target.value }))} />
+          <Select label="Sort tasks" value={taskView.sort}
+            options={[
+              { value: "manual", label: "Board order" },
+              { value: "title", label: "Title (A–Z)" },
+              { value: "priority", label: "Priority (high first)" },
+              { value: "due", label: "Due date (soonest first)" },
+              { value: "updated", label: "Recently updated" },
+            ]}
+            onChange={(event) => setTaskView((view) => ({ ...view, sort: event.target.value }))} />
+        </div>
+        <div className="admin-task-toolbar">
+          <div className="admin-task-toolbar__info">
+            <span role="status" aria-live="polite" aria-atomic="true">
+              {loading ? "Loading tasks…" : `Showing ${visibleTasks.length} of ${tasks.length} tasks`}
+            </span>
+            {!canReorder && <span className="admin-task-toolbar__hint">Clear filters and use Board order to drag cards. You can still change columns in task details.</span>}
+          </div>
+          {(hasFilters || taskView.search || taskView.sort !== "manual") && (
+            <Button variant="secondary" size="sm" onClick={() => setTaskView(DEFAULT_TASK_VIEW)}>Reset view</Button>
+          )}
+        </div>
+
         {statusMessage ? (
           <div className={`admin-inline-status ${statusTone ? `is-${statusTone}` : ""}`}>
             {statusMessage}
@@ -832,7 +883,7 @@ export default function AdminTasksPage() {
           <div className="admin-task-board-shell">
             <div className="admin-task-board">
               {TASK_COLUMNS.map((column) => {
-                const columnTasks = getColumnTasks(tasks, column.value);
+                const columnTasks = getColumnTasks(visibleTasks, column.value);
                 const highPriorityCount = columnTasks.filter((task) => task.priority === "high").length;
                 const laneFill = totalTasks
                   ? `${Math.max((columnTasks.length / totalTasks) * 100, columnTasks.length ? 14 : 0)}%`
@@ -938,7 +989,7 @@ export default function AdminTasksPage() {
                     <div className="admin-task-column__body">
                       {columnTasks.length === 0 ? (
                         <div className="admin-empty-state admin-empty-state--compact">
-                          Nothing here yet. Add a card or drop one into this lane.
+                          {hasFilters ? "No tasks match your search or filters in this column." : "Nothing here yet. Add a card or drop one into this lane."}
                         </div>
                       ) : null}
 
@@ -976,7 +1027,7 @@ export default function AdminTasksPage() {
                               className={`admin-task-card ${toneClassName} ${
                                 editorOpen && editingTaskId === task.id ? "is-open" : ""
                               } ${draggingTaskId === task.id ? "is-dragging" : ""}`}
-                              draggable={Boolean(task.id && !saving && !movingTaskId)}
+                              draggable={Boolean(canReorder && task.id && !saving && !movingTaskId)}
                               role="button"
                               tabIndex={0}
                               aria-label={`Open task ${task.title}`}
@@ -988,7 +1039,7 @@ export default function AdminTasksPage() {
                                 }
                               }}
                               onDragStart={(event) => {
-                                if (!task.id) {
+                                if (!task.id || !canReorder) {
                                   event.preventDefault();
                                   return;
                                 }
@@ -1025,10 +1076,12 @@ export default function AdminTasksPage() {
                                 </span>
                               </div>
 
-                              <div className="admin-task-card__copy">
-                                <h3>{task.title}</h3>
+                              <div className={`admin-task-card__copy ${taskView.search.trim() ? "is-searching" : ""}`}>
+                                <h3><HighlightedTaskText text={task.title} search={taskView.search} /></h3>
                                 <p className={task.description ? undefined : "is-empty"}>
-                                  {task.description || "No details yet. Open the card to add scope, links, or notes."}
+                                  {task.description
+                                    ? <HighlightedTaskText text={task.description} search={taskView.search} />
+                                    : "No details yet. Open the card to add scope, links, or notes."}
                                 </p>
                               </div>
 
@@ -1098,6 +1151,7 @@ export default function AdminTasksPage() {
             const board = await createAdminTaskBoard(boardName);
             setBoards((current) => current.some((item) => item.id === board.id) ? current : [...current, board]);
             setActiveBoardId(board.id);
+            setTaskView(DEFAULT_TASK_VIEW);
             closeQuickAdd();
             resetEditorState();
             setDraggingTaskId(null);
