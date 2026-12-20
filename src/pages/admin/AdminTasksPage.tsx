@@ -1,4 +1,4 @@
-import { useEffect, useId, useState, type DragEvent, type FormEvent, type KeyboardEvent } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type DragEvent, type FormEvent, type KeyboardEvent } from "react";
 import { Timestamp } from "firebase/firestore";
 import {
   CalendarRange,
@@ -315,6 +315,7 @@ function isTaskOverdue(task: TaskRecord) {
 export default function AdminTasksPage() {
   const { user, userProfile } = useAuth();
   const editorFormId = useId();
+  const titleFieldRef = useRef<HTMLTextAreaElement>(null);
   const [allTasks, setAllTasks] = useState<TaskRecord[]>([]);
   const [boards, setBoards] = useState<AdminTaskBoard[]>([DEFAULT_TASK_BOARD]);
   const [boardsLoading, setBoardsLoading] = useState(true);
@@ -347,6 +348,26 @@ export default function AdminTasksPage() {
   const [dropTarget, setDropTarget] = useState<DropTarget | null>(null);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [statusTone, setStatusTone] = useState<StatusTone>(null);
+
+  useLayoutEffect(() => {
+    const field = titleFieldRef.current;
+    if (!editorOpen || !field) return;
+    const fitTitle = () => {
+      field.style.height = "auto";
+      field.style.height = `${field.scrollHeight + field.offsetHeight - field.clientHeight}px`;
+    };
+    fitTitle();
+    let width = field.getBoundingClientRect().width;
+    const observer = new ResizeObserver(() => {
+      const nextWidth = field.getBoundingClientRect().width;
+      if (nextWidth !== width) {
+        width = nextWidth;
+        fitTitle();
+      }
+    });
+    observer.observe(field);
+    return () => observer.disconnect();
+  }, [editorOpen, formState.title]);
 
   const boardBusy = importingTasks || saving || Boolean(movingTaskId || deletingTaskId || quickAddSubmittingColumn) || creatingBoard;
   const activeBoard = boards.find((board) => board.id === activeBoardId) ?? DEFAULT_TASK_BOARD;
@@ -1124,7 +1145,10 @@ export default function AdminTasksPage() {
           ) : null}
 
           <div className="admin-content-form-grid">
-            <Input
+            <Textarea
+              ref={titleFieldRef}
+              className="admin-task-title-field"
+              rows={1}
               label="Task title"
               value={formState.title}
               onChange={(event) =>

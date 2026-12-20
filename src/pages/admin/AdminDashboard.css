@@ -1706,3 +1706,11 @@
   overflow-wrap: anywhere;
   white-space: normal;
 }
+
+.admin-task-title-field {
+  min-height: 2.5rem;
+  line-height: 1.5;
+  resize: none;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
