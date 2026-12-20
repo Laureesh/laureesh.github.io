@@ -1707,7 +1707,8 @@
   white-space: normal;
 }
 
-.admin-task-title-field {
+.admin-task-title-field,
+.admin-task-details-field {
   min-height: 2.5rem;
   line-height: 1.5;
   resize: none;

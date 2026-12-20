@@ -316,6 +316,7 @@ export default function AdminTasksPage() {
   const { user, userProfile } = useAuth();
   const editorFormId = useId();
   const titleFieldRef = useRef<HTMLTextAreaElement>(null);
+  const detailsFieldRef = useRef<HTMLTextAreaElement>(null);
   const [allTasks, setAllTasks] = useState<TaskRecord[]>([]);
   const [boards, setBoards] = useState<AdminTaskBoard[]>([DEFAULT_TASK_BOARD]);
   const [boardsLoading, setBoardsLoading] = useState(true);
@@ -350,24 +351,27 @@ export default function AdminTasksPage() {
   const [statusTone, setStatusTone] = useState<StatusTone>(null);
 
   useLayoutEffect(() => {
-    const field = titleFieldRef.current;
-    if (!editorOpen || !field) return;
-    const fitTitle = () => {
-      field.style.height = "auto";
-      field.style.height = `${field.scrollHeight + field.offsetHeight - field.clientHeight}px`;
-    };
-    fitTitle();
-    let width = field.getBoundingClientRect().width;
-    const observer = new ResizeObserver(() => {
-      const nextWidth = field.getBoundingClientRect().width;
-      if (nextWidth !== width) {
-        width = nextWidth;
-        fitTitle();
-      }
+    if (!editorOpen) return;
+    const observers = [titleFieldRef.current, detailsFieldRef.current].flatMap((field) => {
+      if (!field) return [];
+      const fitContent = () => {
+        field.style.height = "auto";
+        field.style.height = `${field.scrollHeight + field.offsetHeight - field.clientHeight}px`;
+      };
+      fitContent();
+      let width = field.getBoundingClientRect().width;
+      const observer = new ResizeObserver(() => {
+        const nextWidth = field.getBoundingClientRect().width;
+        if (nextWidth !== width) {
+          width = nextWidth;
+          fitContent();
+        }
+      });
+      observer.observe(field);
+      return [observer];
     });
-    observer.observe(field);
-    return () => observer.disconnect();
-  }, [editorOpen, formState.title]);
+    return () => observers.forEach((observer) => observer.disconnect());
+  }, [editorOpen, formState.title, formState.description]);
 
   const boardBusy = importingTasks || saving || Boolean(movingTaskId || deletingTaskId || quickAddSubmittingColumn) || creatingBoard;
   const activeBoard = boards.find((board) => board.id === activeBoardId) ?? DEFAULT_TASK_BOARD;
@@ -1174,6 +1178,8 @@ export default function AdminTasksPage() {
           </div>
 
           <Textarea
+            ref={detailsFieldRef}
+            className="admin-task-details-field"
             label="Details"
             value={formState.description}
             onChange={(event) =>
