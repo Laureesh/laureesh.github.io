@@ -29,6 +29,8 @@ import {
   type AdminTaskBoard,
 } from "../../services/adminTaskBoards";
 
+import { importFrameForecastTasks } from "../../services/importFrameForecastTasks";
+
 type StatusTone = "success" | "error" | null;
 type EditorMode = "create" | "edit";
 
@@ -322,6 +324,7 @@ export default function AdminTasksPage() {
   const [boardName, setBoardName] = useState("");
   const [boardError, setBoardError] = useState<string | null>(null);
   const [creatingBoard, setCreatingBoard] = useState(false);
+  const [importingTasks, setImportingTasks] = useState(false);
   const tasks = allTasks.filter((task) => (task.boardId ?? DEFAULT_TASK_BOARD.id) === activeBoardId);
   const setTasks = (nextTasks: TaskRecord[]) => setAllTasks((current) => [
     ...current.filter((task) => (task.boardId ?? DEFAULT_TASK_BOARD.id) !== activeBoardId),
@@ -345,7 +348,7 @@ export default function AdminTasksPage() {
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [statusTone, setStatusTone] = useState<StatusTone>(null);
 
-  const boardBusy = saving || Boolean(movingTaskId || deletingTaskId || quickAddSubmittingColumn) || creatingBoard;
+  const boardBusy = importingTasks || saving || Boolean(movingTaskId || deletingTaskId || quickAddSubmittingColumn) || creatingBoard;
   const activeBoard = boards.find((board) => board.id === activeBoardId) ?? DEFAULT_TASK_BOARD;
 
   useEffect(() => subscribeAdminTaskBoards((records) => {
@@ -738,6 +741,28 @@ export default function AdminTasksPage() {
             </span>
           </div>
           <div className="admin-task-toolbar__actions">
+            {activeBoard.name.trim().toLowerCase() === "frameforecast" ? (
+              <Button type="button" variant="secondary" loading={importingTasks}
+                disabled={loading || boardsLoading || Boolean(boardsError) || boardBusy}
+                onClick={async () => {
+                  setImportingTasks(true);
+                  setStatusMessage(null);
+                  try {
+                    const count = await importFrameForecastTasks(
+                      activeBoardId, Math.max(-1, ...tasks.map((task) => task.order)) + 1,
+                    );
+                    setStatusMessage(count ? `Imported ${count} FrameForecast tasks. Existing imported cards were preserved.` : "All 100 FrameForecast tasks have already been imported.");
+                    setStatusTone("success");
+                  } catch (error) {
+                    setStatusMessage(error instanceof Error ? error.message : "Unable to import tasks. Please try again.");
+                    setStatusTone("error");
+                  } finally {
+                    setImportingTasks(false);
+                  }
+                }}>
+                Import 100 roadmap tasks
+              </Button>
+            ) : null}
             <Button
               type="button"
               variant="secondary"

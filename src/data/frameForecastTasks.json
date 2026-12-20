@@ -1,0 +1,802 @@
+[
+  {
+    "sourceId": "W1",
+    "title": "W1 · Point the desktop app and APP_URL at frameforecast.app instead of localhost, and rebuild the installer",
+    "description": "Website · Go live and build trust\nPhase 0 · Effort: M (a few days)\n\nWhy: The site is live on Vercel with Turso, Resend and live Stripe, but the app’s buttons and links still open localhost\n\nExisting progress: Done: the app points at frameforecast.app, and Download works.\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "completed",
+    "priority": "high",
+    "phase": 0
+  },
+  {
+    "sourceId": "W2",
+    "title": "W2 · Run one real purchase on live Stripe, check the webhook and portal, then refund it",
+    "description": "Website · Go live and build trust\nPhase 0 · Effort: S (under a day)\n\nWhy: Live keys are set, but a real card test proves checkout works end to end\n\nExisting progress: Marked complete in Phase 0: real purchase and billing test.\n\nYour setup steps:\n2.  ✅ Test a real purchase (W2). Sign in on frameforecast.app with your own account, buy Pro with your own card, and check the account page says Pro. Click Manage billing and cancel. In the Stripe dashboard, open Payments, find that payment and click Refund.\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "completed",
+    "priority": "high",
+    "phase": 0
+  },
+  {
+    "sourceId": "W3",
+    "title": "W3 · Turn on Vercel’s Firewall and bot protection (Vercel advises against putting Cloudflare’s proxy in front)",
+    "description": "Website · Go live and build trust\nPhase 0 · Effort: S (under a day)\n\nWhy: Protects the server-only FPS model from scrapers\n\nExisting progress: Marked complete in Phase 0: turn on protection.\n\nYour setup steps:\n4.  ✅ Turn on protection (W3). In Vercel, open the project, then Firewall, and turn on Bot Protection. Leave Attack Challenge Mode off unless the site is under attack.\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "completed",
+    "priority": "medium",
+    "phase": 0
+  },
+  {
+    "sourceId": "W18",
+    "title": "W18 · Submit the sitemap to Google and Bing and fix Core Web Vitals",
+    "description": "Website · Search traffic\nPhase 0 · Effort: S (under a day)\n\nWhy: Faster indexing and ranking\n\nYour setup steps:\n7.  Submit the site to search engines (W18). Add frameforecast.app in Google Search Console and Bing Webmaster Tools, verify it with the DNS record they give you, and submit https://frameforecast.app/sitemap.xml.\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 0
+  },
+  {
+    "sourceId": "W34",
+    "title": "W34 · Add yearly plans with two months free",
+    "description": "Website · Making money\nPhase 1 · Effort: S (under a day)\n\nWhy: Better cash flow and fewer cancellations\n\nExisting progress: Already available: yearly plans at $59/year.\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "completed",
+    "priority": "medium",
+    "phase": 1
+  },
+  {
+    "sourceId": "W4",
+    "title": "W4 · Get the Terms and Privacy pages reviewed, and add the speed test and desktop data to Privacy",
+    "description": "Website · Go live and build trust\nPhase 1 · Effort: M (a few days)\n\nWhy: Required before taking payments and collecting PC data\n\nExisting progress: Partly done: Privacy and Terms edits await completion/review.\n\nYour setup steps:\n5.  🟨 Commit your Privacy and Terms edits (W4). Tell me when they’re ready and I’ll add the speed test and desktop data lines and push them. Before you take a lot of payments, have a lawyer or a service like Termly review both pages.\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "in_progress",
+    "priority": "medium",
+    "phase": 1
+  },
+  {
+    "sourceId": "W5",
+    "title": "W5 · Add error tracking (Sentry) and uptime alerts",
+    "description": "Website · Go live and build trust\nPhase 1 · Effort: S (under a day)\n\nWhy: You find out about broken checkout before customers do\n\nExisting progress: Account setup marked partly done in Phase 0.\n\nYour setup steps:\n6.  🟨 Make the accounts I need (W5, W6). Sign up for Sentry (free plan) and Plausible ($9/month) or PostHog (free tier). Paste each one’s key into Vercel, under Settings, then Environment Variables. Tell me the names you used.\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "in_progress",
+    "priority": "medium",
+    "phase": 1
+  },
+  {
+    "sourceId": "W6",
+    "title": "W6 · Add privacy-friendly analytics (Plausible or PostHog) with funnels from calculator to signup to paid",
+    "description": "Website · Go live and build trust\nPhase 1 · Effort: S (under a day)\n\nWhy: You can’t grow what you don’t measure\n\nExisting progress: Account setup marked partly done in Phase 0.\n\nYour setup steps:\n6.  🟨 Make the accounts I need (W5, W6). Sign up for Sentry (free plan) and Plausible ($9/month) or PostHog (free tier). Paste each one’s key into Vercel, under Settings, then Environment Variables. Tell me the names you used.\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "in_progress",
+    "priority": "high",
+    "phase": 1
+  },
+  {
+    "sourceId": "W7",
+    "title": "W7 · Add a cookie and consent banner for EU visitors",
+    "description": "Website · Go live and build trust\nPhase 1 · Effort: S (under a day)\n\nWhy: Needed once analytics and affiliate links run\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 1
+  },
+  {
+    "sourceId": "W8",
+    "title": "W8 · Add an About page, a contact form and a support email",
+    "description": "Website · Go live and build trust\nPhase 1 · Effort: S (under a day)\n\nWhy: Real contact details raise trust and conversion\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 1
+  },
+  {
+    "sourceId": "W9",
+    "title": "W9 · Add a status page and a changelog page",
+    "description": "Website · Go live and build trust\nPhase 1 · Effort: S (under a day)\n\nWhy: Shows the site is active and maintained\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 1
+  },
+  {
+    "sourceId": "W10",
+    "title": "W10 · Add automated tests for signup, checkout, export gating and the estimate API",
+    "description": "Website · Go live and build trust\nPhase 1 · Effort: M (a few days)\n\nWhy: Stops paid features from leaking or breaking on deploy\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 1
+  },
+  {
+    "sourceId": "W31",
+    "title": "W31 · Add Amazon, Newegg and Best Buy affiliate links on every part and plan step",
+    "description": "Website · Making money\nPhase 1 · Effort: S (under a day)\n\nWhy: The fastest revenue that doesn’t need subscriptions\n\nExisting progress: Affiliate link code is already in place and switches on once IDs are added.\n\nYour setup steps:\n8.  Apply for affiliate programs (W31). Amazon Associates first, then Best Buy (through Impact) and Newegg. Approval can take a few days. Paste the IDs into Vercel’s environment variables, and the links switch on by themselves.\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "in_progress",
+    "priority": "high",
+    "phase": 1
+  },
+  {
+    "sourceId": "W33",
+    "title": "W33 · Add a 7-day Pro trial that needs no card",
+    "description": "Website · Making money\nPhase 1 · Effort: S (under a day)\n\nWhy: Lets people feel the paid features before paying\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 1
+  },
+  {
+    "sourceId": "W35",
+    "title": "W35 · Add a cancellation survey with a discount offer",
+    "description": "Website · Making money\nPhase 1 · Effort: S (under a day)\n\nWhy: Saves a share of cancellations\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 1
+  },
+  {
+    "sourceId": "W17",
+    "title": "W17 · Make share images for every game and GPU page, so links look good on Discord and Reddit",
+    "description": "Website · Search traffic\nPhase 1 · Effort: S (under a day)\n\nWhy: Better click-through from social posts\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 1
+  },
+  {
+    "sourceId": "W47",
+    "title": "W47 · Add a mobile layout check of every page and fix what breaks",
+    "description": "Website · Accounts, community and polish\nPhase 1 · Effort: M (a few days)\n\nWhy: Much of the traffic comes from phones\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 1
+  },
+  {
+    "sourceId": "W48",
+    "title": "W48 · Add two-factor sign-in and a login history",
+    "description": "Website · Accounts, community and polish\nPhase 1 · Effort: S (under a day)\n\nWhy: Account safety for paying users\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 1
+  },
+  {
+    "sourceId": "W50",
+    "title": "W50 · Add accessibility checks: contrast, keyboard use and screen reader labels",
+    "description": "Website · Accounts, community and polish\nPhase 1 · Effort: S (under a day)\n\nWhy: Wider audience and fewer legal risks\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 1
+  },
+  {
+    "sourceId": "W11",
+    "title": "W11 · Finish the GPU × game × CPU pages with unique text, FAQ and structured data",
+    "description": "Website · Search traffic\nPhase 2 · Effort: L (a week or more)\n\nWhy: Long-tail searches like “RTX 4060 Cyberpunk FPS” are the main free traffic source\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "high",
+    "phase": 2
+  },
+  {
+    "sourceId": "W12",
+    "title": "W12 · Add “Can my PC run [game]?” pages for every game",
+    "description": "Website · Search traffic\nPhase 2 · Effort: M (a few days)\n\nWhy: High-volume searches with clear intent\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 2
+  },
+  {
+    "sourceId": "W13",
+    "title": "W13 · Add GPU vs GPU comparison pages (for example 4070 Super vs 7800 XT)",
+    "description": "Website · Search traffic\nPhase 2 · Effort: M (a few days)\n\nWhy: Comparison searches convert well to affiliate clicks\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 2
+  },
+  {
+    "sourceId": "W14",
+    "title": "W14 · Add “best GPU under $300 / $500 / $800” guides that update with live prices",
+    "description": "Website · Search traffic\nPhase 2 · Effort: M (a few days)\n\nWhy: Buying-guide searches earn the most affiliate money\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 2
+  },
+  {
+    "sourceId": "W16",
+    "title": "W16 · Add bottleneck calculator pages for each CPU and GPU pair",
+    "description": "Website · Search traffic\nPhase 2 · Effort: M (a few days)\n\nWhy: One of the most searched PC tools\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 2
+  },
+  {
+    "sourceId": "W26",
+    "title": "W26 · Add ray tracing on and off results for games that support it",
+    "description": "Website · Calculator and data\nPhase 2 · Effort: S (under a day)\n\nWhy: Common question for RTX buyers\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 2
+  },
+  {
+    "sourceId": "W27",
+    "title": "W27 · Add a monitor match: “your 144 Hz screen needs X FPS” with a pass or fail",
+    "description": "Website · Calculator and data\nPhase 2 · Effort: S (under a day)\n\nWhy: Connects the FPS result to what the user owns\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 2
+  },
+  {
+    "sourceId": "W30",
+    "title": "W30 · Add a power and PSU check for each build, with yearly electricity cost",
+    "description": "Website · Calculator and data\nPhase 2 · Effort: S (under a day)\n\nWhy: Stops users from buying parts their PSU can’t run\n\nExisting progress: Partly done: build planner sizes the PSU; yearly electricity cost is missing.\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "in_progress",
+    "priority": "medium",
+    "phase": 2
+  },
+  {
+    "sourceId": "W28",
+    "title": "W28 · Add new games automatically each month, with a request-a-game form",
+    "description": "Website · Calculator and data\nPhase 2 · Effort: M (a few days)\n\nWhy: Keeps the game list current\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 2
+  },
+  {
+    "sourceId": "W15",
+    "title": "W15 · Add a blog for patch notes, new game benchmarks and upgrade guides",
+    "description": "Website · Search traffic\nPhase 2 · Effort: M (a few days)\n\nWhy: Fresh content keeps search rankings\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 2
+  },
+  {
+    "sourceId": "D41",
+    "title": "D41 · Sign the installer with a code-signing certificate",
+    "description": "Desktop app · App quality and distribution\nPhase 3 · Effort: S (under a day)\n\nWhy: Removes the Windows SmartScreen warning that scares off installs\n\nYour setup steps:\n9.  Order a code-signing certificate (D41). Microsoft’s Azure Artifact Signing (about $10 a month) is the cheapest. An OV certificate from a seller such as Certum or SSL.com also works. Identity checks take a few days, so start now.\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "high",
+    "phase": 3
+  },
+  {
+    "sourceId": "D42",
+    "title": "D42 · Add automatic updates",
+    "description": "Desktop app · App quality and distribution\nPhase 3 · Effort: M (a few days)\n\nWhy: Users get fixes without reinstalling\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 3
+  },
+  {
+    "sourceId": "D43",
+    "title": "D43 · Offer a per-user installer that needs no admin prompt",
+    "description": "Desktop app · App quality and distribution\nPhase 3 · Effort: S (under a day)\n\nWhy: Fewer people drop out during install\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 3
+  },
+  {
+    "sourceId": "D44",
+    "title": "D44 · Add a tray icon with quick stats and a start-with-Windows option",
+    "description": "Desktop app · App quality and distribution\nPhase 3 · Effort: S (under a day)\n\nWhy: Keeps the app running for overlays, alerts and scheduled tests\n\nExisting progress: Partly done: tray icon exists; quick stats and start-with-Windows are missing.\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "in_progress",
+    "priority": "medium",
+    "phase": 3
+  },
+  {
+    "sourceId": "D45",
+    "title": "D45 · Add a first-run tour that shows the 5 main features",
+    "description": "Desktop app · App quality and distribution\nPhase 3 · Effort: S (under a day)\n\nWhy: Users find more than the specs page\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 3
+  },
+  {
+    "sourceId": "D47",
+    "title": "D47 · Add crash reports with the user’s permission",
+    "description": "Desktop app · App quality and distribution\nPhase 3 · Effort: S (under a day)\n\nWhy: Fixes problems you’d never hear about\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 3
+  },
+  {
+    "sourceId": "D23",
+    "title": "D23 · Add a step-by-step XMP or EXPO guide when RAM runs below its rated speed",
+    "description": "Desktop app · PC health and maintenance\nPhase 3 · Effort: S (under a day)\n\nWhy: Your own PC needs this, so others will too\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 3
+  },
+  {
+    "sourceId": "D29",
+    "title": "D29 · Add a Windows settings check: HAGS, Game Mode, VBS, mouse acceleration, display scaling",
+    "description": "Desktop app · PC health and maintenance\nPhase 3 · Effort: S (under a day)\n\nWhy: Settings that change FPS and input lag\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 3
+  },
+  {
+    "sourceId": "D10",
+    "title": "D10 · Add a one-click gaming mode: high-performance power plan, close background apps, turn off notifications",
+    "description": "Desktop app · Gaming performance\nPhase 3 · Effort: S (under a day)\n\nWhy: A simple win users can feel\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 3
+  },
+  {
+    "sourceId": "D19",
+    "title": "D19 · Add an alert when the Ethernet link drops to 100 Mb/s or Wi-Fi signal goes weak",
+    "description": "Desktop app · Network\nPhase 3 · Effort: S (under a day)\n\nWhy: Catches cable and router problems early\n\nExisting progress: Partly done: health check flags a 100 Mb/s link; live alert is missing.\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "in_progress",
+    "priority": "medium",
+    "phase": 3
+  },
+  {
+    "sourceId": "D21",
+    "title": "D21 · Add driver update checks for NVIDIA, AMD and Intel, with links to the official download",
+    "description": "Desktop app · PC health and maintenance\nPhase 3 · Effort: M (a few days)\n\nWhy: Outdated drivers are a top cause of low FPS\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "high",
+    "phase": 3
+  },
+  {
+    "sourceId": "D22",
+    "title": "D22 · Add a BIOS update check for the user’s motherboard, with a link to the maker’s page",
+    "description": "Desktop app · PC health and maintenance\nPhase 3 · Effort: M (a few days)\n\nWhy: Old BIOS versions cause stability and performance issues\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 3
+  },
+  {
+    "sourceId": "D11",
+    "title": "D11 · Add ping and packet-loss tests to real game servers (Valorant, CS2, Fortnite, Apex, by region)",
+    "description": "Desktop app · Network\nPhase 3 · Effort: M (a few days)\n\nWhy: Cloudflare ping is lower than in-game ping, so this is what gamers really want\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "high",
+    "phase": 3
+  },
+  {
+    "sourceId": "D12",
+    "title": "D12 · Add scheduled speed tests, for example every hour, with a “worst times of day” chart",
+    "description": "Desktop app · Network\nPhase 3 · Effort: S (under a day)\n\nWhy: Shows when the internet slows down, as evidence for the ISP\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 3
+  },
+  {
+    "sourceId": "D16",
+    "title": "D16 · Add a DNS speed test with a one-click switch to the fastest DNS",
+    "description": "Desktop app · Network\nPhase 3 · Effort: S (under a day)\n\nWhy: Small but visible improvement\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 3
+  },
+  {
+    "sourceId": "D36",
+    "title": "D36 · Add Pro-only features in the app, such as the overlay, game server ping and history beyond 30 days",
+    "description": "Desktop app · Upgrades and money\nPhase 3 · Effort: S (under a day)\n\nWhy: Gives a reason to pay from inside the app\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 3
+  },
+  {
+    "sourceId": "D37",
+    "title": "D37 · Add sign-in inside the app instead of only device linking",
+    "description": "Desktop app · Upgrades and money\nPhase 3 · Effort: M (a few days)\n\nWhy: Makes the account and app feel like one product\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 3
+  },
+  {
+    "sourceId": "D1",
+    "title": "D1 · Add an in-game FPS overlay with a hotkey, showing FPS, 1% lows, GPU and CPU load and temperatures",
+    "description": "Desktop app · Gaming performance\nPhase 4 · Effort: L (a week or more)\n\nWhy: The feature gamers most expect from an app like this\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "high",
+    "phase": 4
+  },
+  {
+    "sourceId": "D5",
+    "title": "D5 · Detect running games automatically and start recording without a click",
+    "description": "Desktop app · Gaming performance\nPhase 4 · Effort: M (a few days)\n\nWhy: More sessions with less effort, which means more data for the site\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 4
+  },
+  {
+    "sourceId": "D4",
+    "title": "D4 · Add frame-time graphs and stutter detection for each recorded session",
+    "description": "Desktop app · Gaming performance\nPhase 4 · Effort: M (a few days)\n\nWhy: Shows problems that average FPS hides\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 4
+  },
+  {
+    "sourceId": "D2",
+    "title": "D2 · Add before and after benchmark reports: record, change something, record again, compare side by side",
+    "description": "Desktop app · Gaming performance\nPhase 4 · Effort: M (a few days)\n\nWhy: Proves an upgrade or tweak worked, and ties into upgrade plans\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 4
+  },
+  {
+    "sourceId": "D3",
+    "title": "D3 · Add a bottleneck meter that tells the user if the CPU or the GPU is holding them back in each game",
+    "description": "Desktop app · Gaming performance\nPhase 4 · Effort: M (a few days)\n\nWhy: Answers the most common upgrade question with their own data\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 4
+  },
+  {
+    "sourceId": "D7",
+    "title": "D7 · Add a built-in short GPU and CPU benchmark with a score",
+    "description": "Desktop app · Gaming performance\nPhase 4 · Effort: M (a few days)\n\nWhy: Gives a quick number to compare with friends and after upgrades\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 4
+  },
+  {
+    "sourceId": "D9",
+    "title": "D9 · Add a performance history per game across weeks, with alerts when FPS drops",
+    "description": "Desktop app · Gaming performance\nPhase 4 · Effort: M (a few days)\n\nWhy: Catches driver or Windows updates that hurt performance\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 4
+  },
+  {
+    "sourceId": "D13",
+    "title": "D13 · Add a live ping graph that runs while a game is open",
+    "description": "Desktop app · Network\nPhase 4 · Effort: M (a few days)\n\nWhy: Links lag spikes to what happened in the match\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 4
+  },
+  {
+    "sourceId": "D27",
+    "title": "D27 · Add temperature and throttling logs while gaming, with an alert above a set limit",
+    "description": "Desktop app · PC health and maintenance\nPhase 4 · Effort: M (a few days)\n\nWhy: Shows overheating that hurts FPS\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 4
+  },
+  {
+    "sourceId": "D28",
+    "title": "D28 · Add a short stability test (CPU and GPU load for 10 minutes) with a pass or fail",
+    "description": "Desktop app · PC health and maintenance\nPhase 4 · Effort: M (a few days)\n\nWhy: Checks overclocks and new builds\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 4
+  },
+  {
+    "sourceId": "W21",
+    "title": "W21 · Show real FPS from desktop-app users next to the estimate (“based on 214 real sessions”)",
+    "description": "Website · Calculator and data\nPhase 4 · Effort: M (a few days)\n\nWhy: Real data is what makes the site better than the competition\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "high",
+    "phase": 4
+  },
+  {
+    "sourceId": "W22",
+    "title": "W22 · Add DLSS, FSR and frame generation toggles to the calculator",
+    "description": "Website · Calculator and data\nPhase 4 · Effort: M (a few days)\n\nWhy: Most new games are played with upscaling on\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 4
+  },
+  {
+    "sourceId": "W23",
+    "title": "W23 · Add 1% low FPS and frame-time stability, not just average FPS",
+    "description": "Website · Calculator and data\nPhase 4 · Effort: M (a few days)\n\nWhy: Gamers care about stutter as much as average\n\nExisting progress: Partly done: 1% lows are already in the Pro calculator.\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "in_progress",
+    "priority": "medium",
+    "phase": 4
+  },
+  {
+    "sourceId": "W25",
+    "title": "W25 · Add RAM speed and amount to the estimate",
+    "description": "Website · Calculator and data\nPhase 4 · Effort: M (a few days)\n\nWhy: The model ignores memory, which matters in CPU-heavy games\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 4
+  },
+  {
+    "sourceId": "W41",
+    "title": "W41 · Add a My PC page on the website that syncs specs from the desktop app",
+    "description": "Website · Accounts, community and polish\nPhase 4 · Effort: M (a few days)\n\nWhy: Makes the account useful every day, not only when buying\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 4
+  },
+  {
+    "sourceId": "W42",
+    "title": "W42 · Add public PC profile pages with specs, benchmarks and speed tests",
+    "description": "Website · Accounts, community and polish\nPhase 4 · Effort: M (a few days)\n\nWhy: Shareable on Reddit and Discord, which brings visitors\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 4
+  },
+  {
+    "sourceId": "D39",
+    "title": "D39 · Add a one-click “share my PC” card image for Reddit and Discord",
+    "description": "Desktop app · Upgrades and money\nPhase 4 · Effort: S (under a day)\n\nWhy: Free marketing every time someone shares\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 4
+  },
+  {
+    "sourceId": "D35",
+    "title": "D35 · Track the user’s upgrade plan inside the app, ticking steps off as new parts are detected",
+    "description": "Desktop app · Upgrades and money\nPhase 4 · Effort: M (a few days)\n\nWhy: Connects the app to the website’s plans\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 4
+  },
+  {
+    "sourceId": "D31",
+    "title": "D31 · Add an “upgrade for me” page that ranks the best next part for the user’s own PC and budget",
+    "description": "Desktop app · Upgrades and money\nPhase 4 · Effort: M (a few days)\n\nWhy: The most useful paid feature, based on their real specs\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 4
+  },
+  {
+    "sourceId": "D32",
+    "title": "D32 · Add part price alerts in the app, with affiliate links",
+    "description": "Desktop app · Upgrades and money\nPhase 4 · Effort: S (under a day)\n\nWhy: Turns app users into affiliate revenue\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 4
+  },
+  {
+    "sourceId": "D34",
+    "title": "D34 · Add a compatibility check before buying: socket, PSU, case size, BIOS version",
+    "description": "Desktop app · Upgrades and money\nPhase 4 · Effort: M (a few days)\n\nWhy: Prevents costly mistakes\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 4
+  },
+  {
+    "sourceId": "W32",
+    "title": "W32 · Sell the one-time Build Report as a polished PDF with a checkout of its own",
+    "description": "Website · Making money\nPhase 5 · Effort: M (a few days)\n\nWhy: People who won’t subscribe will still pay once\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 5
+  },
+  {
+    "sourceId": "W36",
+    "title": "W36 · Add a referral program: give a month, get a month",
+    "description": "Website · Making money\nPhase 5 · Effort: M (a few days)\n\nWhy: Turns users into a sales channel\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 5
+  },
+  {
+    "sourceId": "W37",
+    "title": "W37 · Add a gift subscription option",
+    "description": "Website · Making money\nPhase 5 · Effort: S (under a day)\n\nWhy: Good sales around holidays and birthdays\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 5
+  },
+  {
+    "sourceId": "W38",
+    "title": "W38 · Add a creator page for YouTubers and PC builders, with white-label reports and an affiliate code",
+    "description": "Website · Making money\nPhase 5 · Effort: M (a few days)\n\nWhy: High-value customers who bring their own audience\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 5
+  },
+  {
+    "sourceId": "W39",
+    "title": "W39 · Add an API pricing page and API keys for developers and shops",
+    "description": "Website · Making money\nPhase 5 · Effort: M (a few days)\n\nWhy: B2B revenue from the same data\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 5
+  },
+  {
+    "sourceId": "W40",
+    "title": "W40 · Show tasteful ads only to free users, and remove them on any paid plan",
+    "description": "Website · Making money\nPhase 5 · Effort: S (under a day)\n\nWhy: Earns from free users and gives a reason to upgrade\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 5
+  },
+  {
+    "sourceId": "W43",
+    "title": "W43 · Add leaderboards by GPU, CPU and game from real sessions",
+    "description": "Website · Accounts, community and polish\nPhase 5 · Effort: M (a few days)\n\nWhy: Gives people a reason to come back and compete\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 5
+  },
+  {
+    "sourceId": "W44",
+    "title": "W44 · Add user build gallery with likes and comments",
+    "description": "Website · Accounts, community and polish\nPhase 5 · Effort: L (a week or more)\n\nWhy: Community content that also ranks in search\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 5
+  },
+  {
+    "sourceId": "W45",
+    "title": "W45 · Add a weekly email with price drops for the user’s saved parts",
+    "description": "Website · Accounts, community and polish\nPhase 5 · Effort: S (under a day)\n\nWhy: Brings people back to click affiliate links\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 5
+  },
+  {
+    "sourceId": "W46",
+    "title": "W46 · Add a first-run onboarding that asks for the user’s PC and goal",
+    "description": "Website · Accounts, community and polish\nPhase 5 · Effort: S (under a day)\n\nWhy: Faster to the first useful result\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 5
+  },
+  {
+    "sourceId": "W49",
+    "title": "W49 · Add a Discord server link and a Discord bot that answers “FPS for X in Y”",
+    "description": "Website · Accounts, community and polish\nPhase 5 · Effort: M (a few days)\n\nWhy: Community growth and free marketing\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 5
+  },
+  {
+    "sourceId": "W20",
+    "title": "W20 · Add an embeddable FPS widget that YouTubers and blogs can put on their sites",
+    "description": "Website · Search traffic\nPhase 5 · Effort: M (a few days)\n\nWhy: Free backlinks and traffic\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 5
+  },
+  {
+    "sourceId": "W24",
+    "title": "W24 · Add laptop GPUs and handhelds (Steam Deck, ROG Ally, Legion Go)",
+    "description": "Website · Calculator and data\nPhase 5 · Effort: M (a few days)\n\nWhy: Large audience the site doesn’t cover yet\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 5
+  },
+  {
+    "sourceId": "W29",
+    "title": "W29 · Add a used-market price option (eBay sold prices) for parts",
+    "description": "Website · Calculator and data\nPhase 5 · Effort: M (a few days)\n\nWhy: Many buyers shop used\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 5
+  },
+  {
+    "sourceId": "D8",
+    "title": "D8 · Add a Steam, Epic and Xbox library scan to list installed games and their expected FPS",
+    "description": "Desktop app · Gaming performance\nPhase 5 · Effort: M (a few days)\n\nWhy: Personalised list of what the PC can run\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 5
+  },
+  {
+    "sourceId": "D6",
+    "title": "D6 · Add a game settings tuner that suggests settings for a target FPS on the user’s PC",
+    "description": "Desktop app · Gaming performance\nPhase 5 · Effort: L (a week or more)\n\nWhy: Practical help that brings people back for each new game\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 5
+  },
+  {
+    "sourceId": "D14",
+    "title": "D14 · Add a Wi-Fi analyser with signal strength, channel congestion and a tip to change channel",
+    "description": "Desktop app · Network\nPhase 5 · Effort: M (a few days)\n\nWhy: Many players are on Wi-Fi and don’t know it’s the problem\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 5
+  },
+  {
+    "sourceId": "D15",
+    "title": "D15 · Add a route trace to a game server that shows where the lag starts",
+    "description": "Desktop app · Network\nPhase 5 · Effort: M (a few days)\n\nWhy: Tells the user if the problem is their router, ISP or the game\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 5
+  },
+  {
+    "sourceId": "D17",
+    "title": "D17 · Add a list of apps using the network right now, and how much",
+    "description": "Desktop app · Network\nPhase 5 · Effort: M (a few days)\n\nWhy: Finds background downloads that cause lag\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 5
+  },
+  {
+    "sourceId": "D18",
+    "title": "D18 · Add an ISP report: plan speed versus measured speed over the month, exportable as a PDF",
+    "description": "Desktop app · Network\nPhase 5 · Effort: S (under a day)\n\nWhy: Gives users proof to get a refund or a fix\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 5
+  },
+  {
+    "sourceId": "D20",
+    "title": "D20 · Add a speed test comparison with other FrameForecast users on the same ISP and city",
+    "description": "Desktop app · Network\nPhase 5 · Effort: M (a few days)\n\nWhy: Community data that also feeds the website\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 5
+  },
+  {
+    "sourceId": "D24",
+    "title": "D24 · Add drive health (SMART), wear level and a warning before a drive fails",
+    "description": "Desktop app · PC health and maintenance\nPhase 5 · Effort: M (a few days)\n\nWhy: Prevents data loss\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 5
+  },
+  {
+    "sourceId": "D25",
+    "title": "D25 · Add a startup apps manager that shows each app’s boot impact",
+    "description": "Desktop app · PC health and maintenance\nPhase 5 · Effort: M (a few days)\n\nWhy: Faster boot and less background load\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 5
+  },
+  {
+    "sourceId": "D26",
+    "title": "D26 · Add a cleanup tool for shader caches, temp files and old installers",
+    "description": "Desktop app · PC health and maintenance\nPhase 5 · Effort: M (a few days)\n\nWhy: Frees space safely\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 5
+  },
+  {
+    "sourceId": "D30",
+    "title": "D30 · Add a weekly health report notification with one thing to fix",
+    "description": "Desktop app · PC health and maintenance\nPhase 5 · Effort: S (under a day)\n\nWhy: Brings the user back each week\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 5
+  },
+  {
+    "sourceId": "D33",
+    "title": "D33 · Add a resale value estimate for the user’s current parts",
+    "description": "Desktop app · Upgrades and money\nPhase 5 · Effort: M (a few days)\n\nWhy: Helps people afford the upgrade\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 5
+  },
+  {
+    "sourceId": "D38",
+    "title": "D38 · Reward contributors with badges and free Pro time for recorded sessions",
+    "description": "Desktop app · Upgrades and money\nPhase 5 · Effort: S (under a day)\n\nWhy: More real data for the website\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 5
+  },
+  {
+    "sourceId": "D40",
+    "title": "D40 · Add a “what can I run” score for upcoming games using their minimum and recommended specs",
+    "description": "Desktop app · Upgrades and money\nPhase 5 · Effort: M (a few days)\n\nWhy: Timely reason to open the app before big releases\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 5
+  },
+  {
+    "sourceId": "D48",
+    "title": "D48 · Publish on the Microsoft Store and winget",
+    "description": "Desktop app · App quality and distribution\nPhase 5 · Effort: M (a few days)\n\nWhy: More installs and more trust\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 5
+  },
+  {
+    "sourceId": "D49",
+    "title": "D49 · Add a portable version (no install) for USB sticks and PC shops",
+    "description": "Desktop app · App quality and distribution\nPhase 5 · Effort: S (under a day)\n\nWhy: Useful for builders checking many PCs\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 5
+  },
+  {
+    "sourceId": "W19",
+    "title": "W19 · Translate the top pages into Spanish, Portuguese and German",
+    "description": "Website · Search traffic\nPhase 6 · Effort: L (a week or more)\n\nWhy: Large PC gaming audiences with less competition\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 6
+  },
+  {
+    "sourceId": "D50",
+    "title": "D50 · Add translations that match the website’s languages",
+    "description": "Desktop app · App quality and distribution\nPhase 6 · Effort: M (a few days)\n\nWhy: Same new audiences as W19\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 6
+  },
+  {
+    "sourceId": "D46",
+    "title": "D46 · Add light theme and compact mode options",
+    "description": "Desktop app · App quality and distribution\nPhase 6 · Effort: S (under a day)\n\nWhy: Matches user preference\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 6
+  }
+]
