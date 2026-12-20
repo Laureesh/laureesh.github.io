@@ -1,5 +1,5 @@
 .admin-shell:has(.admin-jobs-page) {
-  max-width: min(1560px, 100%);
+  max-width: none;
 }
 
 .admin-jobs-form__notes {

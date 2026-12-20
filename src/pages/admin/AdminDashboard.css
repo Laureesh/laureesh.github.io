@@ -1,14 +1,11 @@
 .admin-shell {
-  max-width: 1240px;
-  margin: 0 auto;
-  padding: 4.75rem 1rem 4rem;
+  width: 100%;
+  min-width: 0;
+  padding: 4.75rem clamp(1rem, 2vw, 2.5rem) 4rem;
   display: grid;
   gap: 1.2rem;
 }
 
-.admin-shell:has(.ps99-inventory) {
-  max-width: min(1680px, 100%);
-}
 
 .admin-shell__header {
   display: grid;
@@ -94,18 +91,11 @@
 }
 
 .admin-sidebar {
-  position: sticky;
-  top: 7.4rem;
+  position: static;
   display: grid;
   align-content: start;
   gap: 1rem;
-  /* The sidebar is taller than most screens; let it scroll on its own. */
-  max-height: calc(100vh - 8.4rem);
-  max-height: calc(100dvh - 8.4rem);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  scrollbar-width: thin;
-  padding-right: 0.2rem;
+  min-width: 0;
 }
 
 .admin-sidebar__section,
@@ -260,6 +250,12 @@
   margin: 0;
   padding-left: 1.1rem;
   color: var(--text-secondary);
+}
+
+.admin-content,
+.admin-panel-stack,
+.admin-panel {
+  min-width: 0;
 }
 
 .admin-content,
@@ -1163,23 +1159,24 @@
     radial-gradient(circle at top left, color-mix(in srgb, var(--accent) 10%, transparent), transparent 26%),
     linear-gradient(180deg, color-mix(in srgb, var(--accent) 4%, transparent), transparent 30%),
     var(--bg-card);
-  overflow-x: auto;
+  min-width: 0;
   padding-bottom: 0.45rem;
 }
 
 .admin-task-board {
   display: grid;
-  grid-template-columns: repeat(3, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   gap: 1rem;
-  min-width: 980px;
+  min-width: 0;
   align-items: stretch;
 }
 
 .admin-task-column {
   display: grid;
-  grid-template-rows: auto auto auto auto minmax(0, 1fr);
+  align-content: start;
   gap: 0.9rem;
-  min-height: 620px;
+  min-width: 0;
+  overflow-wrap: anywhere;
   padding: 1rem;
   border: 1px solid var(--border);
   border-radius: 22px;
@@ -1323,18 +1320,7 @@
   gap: 0.75rem;
   align-content: start;
   min-height: 260px;
-  max-height: clamp(420px, 58vh, 720px);
-  overflow-y: auto;
-  padding-right: 0.2rem;
-}
-
-.admin-task-column__body::-webkit-scrollbar {
-  width: 0.45rem;
-}
-
-.admin-task-column__body::-webkit-scrollbar-thumb {
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--accent) 18%, var(--border));
+  min-width: 0;
 }
 
 .admin-task-drop-indicator {
@@ -1658,9 +1644,6 @@
     align-items: stretch;
   }
 
-  .admin-task-board {
-    min-width: 920px;
-  }
 }
 
 @media (max-width: 640px) {
@@ -1699,9 +1682,6 @@
     align-items: stretch;
   }
 
-  .admin-task-board {
-    min-width: 840px;
-  }
 }
 
 .admin-task-board-picker,
