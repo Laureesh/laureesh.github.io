@@ -1,8 +1,168 @@
 [
   {
+    "sourceId": "N1",
+    "title": "N1 · Set STRIPE_PORTAL_CONFIG to the live portal and redeploy",
+    "description": "Goal: Make \"Manage subscription\" open the live Stripe customer portal.\nWho: You\n\nSteps:\n1. In Vercel, open the project, then Settings, then Environment Variables.\n2. Add or edit STRIPE_PORTAL_CONFIG and set it to bpc_1UomZDEnsWmXhGtFVNZTJgZ5.\n3. Tick Production only. Leave Preview on the test value.\n4. Open Deployments and redeploy the latest Production deployment.\n5. On frameforecast.app, open Account and click Manage subscription.\n\nDone when: The Stripe portal opens with no Sandbox badge.\n\nWebsite · Payments · Phase 0 · Effort: S (under a day)",
+    "column": "todo",
+    "priority": "high",
+    "phase": 0
+  },
+  {
+    "sourceId": "N2",
+    "title": "N2 · Check the live webhook has the right secret and all 7 events",
+    "description": "Goal: Make sure paid plans switch on after checkout.\nWho: You\n\nSteps:\n1. In Stripe, turn test mode off, then open Developers, then Webhooks.\n2. Open (or add) the endpoint https://frameforecast.app/api/stripe/webhook.\n3. Tick checkout.session.completed, customer.subscription.created, .updated, .deleted, .paused, .resumed and invoice.payment_failed.\n4. Copy its signing secret (whsec_...) into Vercel as STRIPE_WEBHOOK_SECRET for Production.\n5. Redeploy, then check the endpoint's recent events show 200.\n\nDone when: A test checkout turns the account to Pro within a few seconds.\n\nWebsite · Payments · Phase 0 · Effort: S (under a day)",
+    "column": "todo",
+    "priority": "high",
+    "phase": 0
+  },
+  {
+    "sourceId": "N3",
+    "title": "N3 · Add Charges: Read and Refunds: Write to the live Stripe key",
+    "description": "Goal: Let the admin page issue refunds.\nWho: You\n\nSteps:\n1. In Stripe, open Developers, then API keys.\n2. Click \"Limited\" next to FrameForecast Production, then Edit.\n3. Set Charges to Read and Refunds to Write. Keep the existing Write permissions.\n4. Save. The key value doesn't change, so Vercel needs no update.\n\nDone when: The admin page refunds a test request without a permission error.\n\nWebsite · Payments · Phase 0 · Effort: S (under a day)",
+    "column": "todo",
+    "priority": "high",
+    "phase": 0
+  },
+  {
+    "sourceId": "N4",
+    "title": "N4 · Add the charge.refunded event to the live webhook",
+    "description": "Goal: Keep refund requests in sync when you refund from the Stripe Dashboard.\nWho: You\n\nSteps:\n1. In Stripe (live), open Developers, then Webhooks, then the frameforecast.app endpoint.\n2. Click Update details or Add events, and tick charge.refunded.\n3. Save.\n\nDone when: A refund made in the Stripe Dashboard closes the matching request on /admin.\n\nWebsite · Payments · Phase 0 · Effort: S (under a day)",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 0
+  },
+  {
+    "sourceId": "N5",
+    "title": "N5 · Push the refund request form and admin refund button live",
+    "description": "Goal: Give customers a way to ask for refunds and you a one-click refund.\nWho: Claude\n\nSteps:\n1. Tap \"Push it live\" on the card in the project thread (commit 3d8919a).\n2. Claude pushes, waits for Vercel, and checks Account, Refunds and /admin, Refund requests.\n3. Do N3 and N4 first or right after, so refunds work live.\n4. Make sure your email is in ADMIN_EMAILS (and SUPPORT_EMAIL if you use one) in Vercel.\n\nDone when: A customer request emails you, and one click on /admin refunds it.\n\nWebsite · Payments · Phase 1 · Effort: S (under a day)",
+    "column": "todo",
+    "priority": "high",
+    "phase": 1
+  },
+  {
+    "sourceId": "N6",
+    "title": "N6 · Refund the $6.99 test payment and end the test subscription",
+    "description": "Goal: Get your own test money back.\nWho: You\n\nSteps:\n1. In Stripe (live), open Transactions and click the $6.99 FrameForecast Pro payment.\n2. Click Refund, keep the full amount, choose \"Requested by customer\" and confirm.\n3. Open Customers, then your customer, then the subscription.\n4. Click Cancel subscription and choose Immediately.\n\nDone when: The payment shows Refunded and your account is back on Free.\n\nWebsite · Payments · Phase 0 · Effort: S (under a day)",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 0
+  },
+  {
+    "sourceId": "N7",
+    "title": "N7 · Move Preview environment variables to Stripe test keys",
+    "description": "Goal: Stop preview links from charging real cards.\nWho: You\n\nSteps:\n1. In Vercel, open Settings, then Environment Variables.\n2. For STRIPE_SECRET_KEY and STRIPE_WEBHOOK_SECRET, untick Preview on the live values.\n3. Add new entries for Preview only with your sk_test_ key and the test webhook secret.\n4. Do the same for STRIPE_PORTAL_CONFIG with the test portal ID (bpc_1Uo3u...).\n\nDone when: A *.vercel.app preview checkout shows the Sandbox badge, and frameforecast.app doesn't.\n\nWebsite · Payments · Phase 0 · Effort: S (under a day)",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 0
+  },
+  {
+    "sourceId": "N8",
+    "title": "N8 · Delete the temporary \"FrameForecast setup\" Stripe key",
+    "description": "Goal: Remove a key you no longer need.\nWho: You\n\nSteps:\n1. In Stripe (live), open Developers, then API keys.\n2. Find \"FrameForecast setup\", click the ... menu and choose Delete.\n3. Don't touch \"FrameForecast Production\".\n\nDone when: Only FrameForecast Production is listed under restricted keys.\n\nWebsite · Payments · Phase 0 · Effort: S (under a day)",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 0
+  },
+  {
+    "sourceId": "N9",
+    "title": "N9 · Turn on Stripe customer emails for receipts and refunds",
+    "description": "Goal: Send customers a receipt after every payment and refund.\nWho: You\n\nSteps:\n1. In Stripe, open Settings, then Customer emails.\n2. Turn on Successful payments and Refunds.\n3. Add your support email and logo under Settings, then Branding.\n\nDone when: A test payment sends a branded receipt email.\n\nWebsite · Payments · Phase 0 · Effort: S (under a day)",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 0
+  },
+  {
+    "sourceId": "N10",
+    "title": "N10 · Check whether you need to collect sales tax",
+    "description": "Goal: Stay compliant as sales grow.\nWho: You\n\nSteps:\n1. In Stripe, open Tax, then Registrations, and read the threshold monitoring report.\n2. If you're close to a state or country threshold, turn on Stripe Tax and add the registration.\n3. Ask Claude to add automatic_tax to checkout once Stripe Tax is on.\n\nDone when: You know which places you must collect tax in, and checkout charges it there.\n\nWebsite · Payments · Phase 1 · Effort: S (under a day)",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 1
+  },
+  {
+    "sourceId": "N11",
+    "title": "N11 · Publish desktop app v0.1.1 with the recording fix",
+    "description": "Goal: Make the Download button give the version that saves recordings.\nWho: Claude\n\nSteps:\n1. Tap \"Publish v0.1.1\" on the card in the project thread.\n2. Claude creates the v0.1.1 release on Laureesh/frameforecast-desktop with FrameForecast-Setup.exe.\n3. Claude checks the site's Download button now serves v0.1.1.\n\nDone when: A fresh download installs v0.1.1 and records a game session.\n\nDesktop app · Distribution · Phase 0 · Effort: S (under a day)",
+    "column": "todo",
+    "priority": "high",
+    "phase": 0
+  },
+  {
+    "sourceId": "N12",
+    "title": "N12 · Record your first game session with the desktop app",
+    "description": "Goal: Check recording works on your own PC.\nWho: You\n\nSteps:\n1. Install v0.1.1 from web/public/downloads/FrameForecast-Setup.exe (or the site once N11 is done).\n2. Open Record FPS and press Start recording.\n3. Play a supported game (Fortnite, Valorant, CS2...) for more than a minute, then close it.\n4. Open the session in the list and check FPS, 1% lows and GPU temperature.\n5. To see it on the site: on frameforecast.app, open Account, turn on data sharing, get a link code, and enter it in the app.\n\nDone when: The session shows in the app and on your account page.\n\nDesktop app · Recording · Phase 0 · Effort: S (under a day)",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 0
+  },
+  {
+    "sourceId": "N13",
+    "title": "N13 · Fix the Memory page channel detection on ASUS boards",
+    "description": "Goal: Show which channel each RAM stick is in on your new board.\nWho: Claude\n\nSteps:\n1. Claude reads the slot names Windows reports on your PC (for example \"P0 CHANNEL A\").\n2. Claude adds ASUS naming to the slot parser, keeping the ASRock rules.\n3. Claude rebuilds and checks the Memory page on your PC.\n\nDone when: The Memory page shows Channel A and Channel B for your sticks.\n\nDesktop app · My PC · Phase 1 · Effort: S (under a day)",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 1
+  },
+  {
+    "sourceId": "N14",
+    "title": "N14 · Make the PC Plan component status buttons obviously clickable",
+    "description": "Goal: People should see they can click a part's status to change it.\nWho: Claude\n\nSteps:\n1. Claude adds a clear label (\"Status: click to change\") and a hover and focus style to the status buttons.\n2. Claude adds a short hint at the top of the components list the first time it's shown.\n3. Claude checks it on desktop and phone, then asks you before pushing.\n\nDone when: A new user changes a part's status without being told how.\n\nWebsite · Plans · Phase 1 · Effort: S (under a day)",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 1
+  },
+  {
+    "sourceId": "N15",
+    "title": "N15 · Send higher-resolution Valorant and Minecraft covers",
+    "description": "Goal: Make the game page banners sharp.\nWho: You\n\nSteps:\n1. Find versions of the Valorant and Minecraft images at least 1280 px wide.\n2. Send them in the project thread.\n3. Claude swaps them in and pushes once you say so.\n\nDone when: Both banners look sharp on a full-width game page.\n\nWebsite · Games · Phase 2 · Effort: S (under a day)",
+    "column": "todo",
+    "priority": "low",
+    "phase": 2
+  },
+  {
+    "sourceId": "N16",
+    "title": "N16 · Commit your own unsaved website changes",
+    "description": "Goal: Stop unfinished edits from blocking or getting lost.\nWho: Both\n\nSteps:\n1. Tell Claude which of your unsaved edits are finished: pricing, billing, account devices and subscription, Features, Plans, Privacy, Terms, web/scripts/data/.\n2. Claude reviews and builds them, then commits the finished ones.\n3. Claude pushes after you confirm.\n\nDone when: git status in web/ shows no surprise changes.\n\nWebsite · Housekeeping · Phase 0 · Effort: S (under a day)",
+    "column": "todo",
+    "priority": "high",
+    "phase": 0
+  },
+  {
+    "sourceId": "N17",
+    "title": "N17 · Add the refund policy line to the Terms page",
+    "description": "Goal: Tell customers how refunds work.\nWho: Both\n\nSteps:\n1. Add: \"You can ask for a refund of any payment from the last 6 months from Account, then Refunds. We reply within 2 business days, and approved refunds reach your card in 5 to 10 business days.\"\n2. Do it together with W4, since your Terms edits aren't committed yet.\n3. Claude pushes after you confirm.\n\nDone when: The live Terms page has the refund section.\n\nWebsite · Go live and build trust · Phase 1 · Effort: S (under a day)",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 1
+  },
+  {
+    "sourceId": "N18",
+    "title": "N18 · Add a Best Buy API key for live prices and product photos",
+    "description": "Goal: Turn on live prices, price history and real part photos.\nWho: You\n\nSteps:\n1. Sign up at developer.bestbuy.com and request an API key.\n2. In Vercel, add BESTBUY_API_KEY for Production and redeploy.\n3. Open /parts on frameforecast.app and check prices and photos appear.\n\nDone when: Parts show Best Buy prices and photos instead of only drawings.\n\nWebsite · Parts · Phase 1 · Effort: S (under a day)",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 1
+  },
+  {
+    "sourceId": "N19",
+    "title": "N19 · Set up a weekly backup of the Turso database",
+    "description": "Goal: Don't lose accounts, plans or payment records.\nWho: Both\n\nSteps:\n1. Check your Turso plan's point-in-time restore window in the Turso dashboard.\n2. Claude adds a weekly export (Vercel cron or GitHub Action) to private storage.\n3. Test restoring one backup into a scratch database.\n\nDone when: A backup from the last 7 days exists and restores cleanly.\n\nWebsite · Housekeeping · Phase 1 · Effort: S (under a day)",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 1
+  },
+  {
+    "sourceId": "N20",
+    "title": "N20 · Make sure your email is in ADMIN_EMAILS and SUPPORT_EMAIL",
+    "description": "Goal: Get admin access and support emails.\nWho: You\n\nSteps:\n1. In Vercel, open Settings, then Environment Variables.\n2. Set ADMIN_EMAILS to your login email (comma-separate extra admins).\n3. Optionally set SUPPORT_EMAIL to the address that should get refund and contact emails.\n4. Redeploy and open frameforecast.app/admin.\n\nDone when: /admin opens for you and refund emails reach your inbox.\n\nWebsite · Housekeeping · Phase 0 · Effort: S (under a day)",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 0
+  },
+  {
     "sourceId": "W1",
     "title": "W1 · Point the desktop app and APP_URL at frameforecast.app instead of localhost, and rebuild the installer",
-    "description": "Website · Go live and build trust\nPhase 0 · Effort: M (a few days)\n\nWhy: The site is live on Vercel with Turso, Resend and live Stripe, but the app’s buttons and links still open localhost\n\nExisting progress: Done: the app points at frameforecast.app, and Download works.\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "description": "Goal: Make the app and links use the live site.\nWho: Claude\n\nProgress so far: Done Dec 20: the app points at frameforecast.app and Download works.\n\nSteps:\n1. Set frameforecastUrl in desktop/package.json and APP_URL in Vercel to https://frameforecast.app.\n2. Rebuild the installer and publish it on the GitHub release.\n3. Check Download, Check FPS and device linking open frameforecast.app.\n\nDone when: Nothing in the app or site opens localhost.\n\nWebsite · Go live and build trust · Phase 0 · Effort: M (a few days)",
     "column": "completed",
     "priority": "high",
     "phase": 0
@@ -10,39 +170,23 @@
   {
     "sourceId": "W2",
     "title": "W2 · Run one real purchase on live Stripe, check the webhook and portal, then refund it",
-    "description": "Website · Go live and build trust\nPhase 0 · Effort: S (under a day)\n\nWhy: Live keys are set, but a real card test proves checkout works end to end\n\nExisting progress: Marked complete in Phase 0: real purchase and billing test.\n\nYour setup steps:\n2.  ✅ Test a real purchase (W2). Sign in on frameforecast.app with your own account, buy Pro with your own card, and check the account page says Pro. Click Manage billing and cancel. In the Stripe dashboard, open Payments, find that payment and click Refund.\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "description": "Goal: Prove live checkout works end to end.\nWho: You\n\nProgress so far: Done Dec 20: live checkout worked and the Pro subscription showed in the portal.\n\nSteps:\n1. Buy Pro on frameforecast.app with your own card.\n2. Check the account page says Pro and Manage subscription opens the portal.\n3. Refund it (see N6).\n\nDone when: A real payment, portal visit and refund all worked.\n\nWebsite · Go live and build trust · Phase 0 · Effort: S (under a day)",
     "column": "completed",
     "priority": "high",
     "phase": 0
   },
   {
     "sourceId": "W3",
-    "title": "W3 · Turn on Vercel’s Firewall and bot protection (Vercel advises against putting Cloudflare’s proxy in front)",
-    "description": "Website · Go live and build trust\nPhase 0 · Effort: S (under a day)\n\nWhy: Protects the server-only FPS model from scrapers\n\nExisting progress: Marked complete in Phase 0: turn on protection.\n\nYour setup steps:\n4.  ✅ Turn on protection (W3). In Vercel, open the project, then Firewall, and turn on Bot Protection. Leave Attack Challenge Mode off unless the site is under attack.\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "title": "W3 · Turn on Vercel's Firewall and bot protection (Vercel advises against putting Cloudflare's proxy in front)",
+    "description": "Goal: Block scrapers and bots from the FPS model.\nWho: You\n\nProgress so far: Marked done in Phase 0.\n\nSteps:\n1. In Vercel, open the project, then Firewall.\n2. Turn on Bot Protection.\n3. Leave Attack Challenge Mode off unless the site is under attack.\n\nDone when: Bot Protection shows as On.\n\nWebsite · Go live and build trust · Phase 0 · Effort: S (under a day)",
     "column": "completed",
     "priority": "medium",
     "phase": 0
-  },
-  {
-    "sourceId": "W18",
-    "title": "W18 · Submit the sitemap to Google and Bing and fix Core Web Vitals",
-    "description": "Website · Search traffic\nPhase 0 · Effort: S (under a day)\n\nWhy: Faster indexing and ranking\n\nYour setup steps:\n7.  Submit the site to search engines (W18). Add frameforecast.app in Google Search Console and Bing Webmaster Tools, verify it with the DNS record they give you, and submit https://frameforecast.app/sitemap.xml.\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
-    "column": "todo",
-    "priority": "medium",
-    "phase": 0
-  },
-  {
-    "sourceId": "W34",
-    "title": "W34 · Add yearly plans with two months free",
-    "description": "Website · Making money\nPhase 1 · Effort: S (under a day)\n\nWhy: Better cash flow and fewer cancellations\n\nExisting progress: Already available: yearly plans at $59/year.\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
-    "column": "completed",
-    "priority": "medium",
-    "phase": 1
   },
   {
     "sourceId": "W4",
     "title": "W4 · Get the Terms and Privacy pages reviewed, and add the speed test and desktop data to Privacy",
-    "description": "Website · Go live and build trust\nPhase 1 · Effort: M (a few days)\n\nWhy: Required before taking payments and collecting PC data\n\nExisting progress: Partly done: Privacy and Terms edits await completion/review.\n\nYour setup steps:\n5.  🟨 Commit your Privacy and Terms edits (W4). Tell me when they’re ready and I’ll add the speed test and desktop data lines and push them. Before you take a lot of payments, have a lawyer or a service like Termly review both pages.\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "description": "Goal: Have legal pages that match what the site and app collect.\nWho: Both\n\nProgress so far: Partly done: your edits are saved locally but not committed.\n\nSteps:\n1. Finish and save your own Privacy and Terms edits, then tell Claude.\n2. Claude adds: speed test results stay on the PC unless \"Save to my account\" is on, then the site stores results, ISP and server city but no IP or location.\n3. Claude adds desktop recording data (FPS, temperatures, specs; uploaded only when linked and sharing is on) and the refund policy (N17).\n4. Claude pushes after you confirm.\n5. Have a lawyer or a service like Termly review both pages before scaling.\n\nDone when: Both pages are live and reviewed.\n\nWebsite · Go live and build trust · Phase 1 · Effort: M (a few days)",
     "column": "in_progress",
     "priority": "medium",
     "phase": 1
@@ -50,7 +194,7 @@
   {
     "sourceId": "W5",
     "title": "W5 · Add error tracking (Sentry) and uptime alerts",
-    "description": "Website · Go live and build trust\nPhase 1 · Effort: S (under a day)\n\nWhy: You find out about broken checkout before customers do\n\nExisting progress: Account setup marked partly done in Phase 0.\n\nYour setup steps:\n6.  🟨 Make the accounts I need (W5, W6). Sign up for Sentry (free plan) and Plausible ($9/month) or PostHog (free tier). Paste each one’s key into Vercel, under Settings, then Environment Variables. Tell me the names you used.\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "description": "Goal: Find out about errors before customers do.\nWho: Both\n\nProgress so far: Account setup started.\n\nSteps:\n1. Create a free Sentry account and a Next.js project; copy its DSN.\n2. Add SENTRY_DSN (and NEXT_PUBLIC_SENTRY_DSN) to Vercel for Production.\n3. Claude installs @sentry/nextjs, wires it in and pushes after you confirm.\n4. Set up a free uptime check (Better Stack or UptimeRobot) on https://frameforecast.app and /api/health, alerting your email.\n\nDone when: A test error shows in Sentry and the uptime monitor is green.\n\nWebsite · Go live and build trust · Phase 1 · Effort: S (under a day)",
     "column": "in_progress",
     "priority": "medium",
     "phase": 1
@@ -58,7 +202,7 @@
   {
     "sourceId": "W6",
     "title": "W6 · Add privacy-friendly analytics (Plausible or PostHog) with funnels from calculator to signup to paid",
-    "description": "Website · Go live and build trust\nPhase 1 · Effort: S (under a day)\n\nWhy: You can’t grow what you don’t measure\n\nExisting progress: Account setup marked partly done in Phase 0.\n\nYour setup steps:\n6.  🟨 Make the accounts I need (W5, W6). Sign up for Sentry (free plan) and Plausible ($9/month) or PostHog (free tier). Paste each one’s key into Vercel, under Settings, then Environment Variables. Tell me the names you used.\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "description": "Goal: See where visitors drop off before paying.\nWho: Both\n\nProgress so far: Account setup started.\n\nSteps:\n1. Create a Plausible ($9/month) or PostHog (free tier) account and add frameforecast.app.\n2. Put the site key in Vercel and tell Claude the variable name.\n3. Claude adds the script and events: calculator used, signup, checkout started, paid.\n4. Build a funnel from those events in the analytics dashboard.\n\nDone when: The funnel shows real visitors moving from calculator to paid.\n\nWebsite · Go live and build trust · Phase 1 · Effort: S (under a day)",
     "column": "in_progress",
     "priority": "high",
     "phase": 1
@@ -66,7 +210,7 @@
   {
     "sourceId": "W7",
     "title": "W7 · Add a cookie and consent banner for EU visitors",
-    "description": "Website · Go live and build trust\nPhase 1 · Effort: S (under a day)\n\nWhy: Needed once analytics and affiliate links run\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "description": "Goal: Stay compliant once analytics and affiliate links run.\nWho: Claude\n\nSteps:\n1. Decide on analytics first (W6). Plausible needs no banner.\n2. If you pick PostHog or add ads, Claude adds a small consent banner shown only to EU and UK visitors.\n3. Tracking scripts load only after consent.\n\nDone when: EU visitors see the banner and nothing tracks before they accept.\n\nWebsite · Go live and build trust · Phase 1 · Effort: S (under a day)",
     "column": "todo",
     "priority": "medium",
     "phase": 1
@@ -74,7 +218,7 @@
   {
     "sourceId": "W8",
     "title": "W8 · Add an About page, a contact form and a support email",
-    "description": "Website · Go live and build trust\nPhase 1 · Effort: S (under a day)\n\nWhy: Real contact details raise trust and conversion\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "description": "Goal: Show visitors a real business behind the site.\nWho: Both\n\nSteps:\n1. Pick a support address, for example support@frameforecast.app (forwarding to Gmail already exists).\n2. Write 3 to 5 sentences about who you are and why you built FrameForecast.\n3. Claude builds /about and /contact (form emails you via Resend, rate-limited) and links them in the footer.\n\nDone when: /about and /contact are live and a test message reaches you.\n\nWebsite · Go live and build trust · Phase 1 · Effort: S (under a day)",
     "column": "todo",
     "priority": "medium",
     "phase": 1
@@ -82,7 +226,7 @@
   {
     "sourceId": "W9",
     "title": "W9 · Add a status page and a changelog page",
-    "description": "Website · Go live and build trust\nPhase 1 · Effort: S (under a day)\n\nWhy: Shows the site is active and maintained\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "description": "Goal: Show the site is active and maintained.\nWho: Claude\n\nSteps:\n1. Claude adds /changelog listing releases (site and app), newest first.\n2. Link the uptime monitor's public status page (from W5) in the footer.\n\nDone when: /changelog is live and the footer links to status.\n\nWebsite · Go live and build trust · Phase 1 · Effort: S (under a day)",
     "column": "todo",
     "priority": "medium",
     "phase": 1
@@ -90,63 +234,7 @@
   {
     "sourceId": "W10",
     "title": "W10 · Add automated tests for signup, checkout, export gating and the estimate API",
-    "description": "Website · Go live and build trust\nPhase 1 · Effort: M (a few days)\n\nWhy: Stops paid features from leaking or breaking on deploy\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
-    "column": "todo",
-    "priority": "medium",
-    "phase": 1
-  },
-  {
-    "sourceId": "W31",
-    "title": "W31 · Add Amazon, Newegg and Best Buy affiliate links on every part and plan step",
-    "description": "Website · Making money\nPhase 1 · Effort: S (under a day)\n\nWhy: The fastest revenue that doesn’t need subscriptions\n\nExisting progress: Affiliate link code is already in place and switches on once IDs are added.\n\nYour setup steps:\n8.  Apply for affiliate programs (W31). Amazon Associates first, then Best Buy (through Impact) and Newegg. Approval can take a few days. Paste the IDs into Vercel’s environment variables, and the links switch on by themselves.\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
-    "column": "in_progress",
-    "priority": "high",
-    "phase": 1
-  },
-  {
-    "sourceId": "W33",
-    "title": "W33 · Add a 7-day Pro trial that needs no card",
-    "description": "Website · Making money\nPhase 1 · Effort: S (under a day)\n\nWhy: Lets people feel the paid features before paying\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
-    "column": "todo",
-    "priority": "medium",
-    "phase": 1
-  },
-  {
-    "sourceId": "W35",
-    "title": "W35 · Add a cancellation survey with a discount offer",
-    "description": "Website · Making money\nPhase 1 · Effort: S (under a day)\n\nWhy: Saves a share of cancellations\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
-    "column": "todo",
-    "priority": "medium",
-    "phase": 1
-  },
-  {
-    "sourceId": "W17",
-    "title": "W17 · Make share images for every game and GPU page, so links look good on Discord and Reddit",
-    "description": "Website · Search traffic\nPhase 1 · Effort: S (under a day)\n\nWhy: Better click-through from social posts\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
-    "column": "todo",
-    "priority": "medium",
-    "phase": 1
-  },
-  {
-    "sourceId": "W47",
-    "title": "W47 · Add a mobile layout check of every page and fix what breaks",
-    "description": "Website · Accounts, community and polish\nPhase 1 · Effort: M (a few days)\n\nWhy: Much of the traffic comes from phones\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
-    "column": "todo",
-    "priority": "medium",
-    "phase": 1
-  },
-  {
-    "sourceId": "W48",
-    "title": "W48 · Add two-factor sign-in and a login history",
-    "description": "Website · Accounts, community and polish\nPhase 1 · Effort: S (under a day)\n\nWhy: Account safety for paying users\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
-    "column": "todo",
-    "priority": "medium",
-    "phase": 1
-  },
-  {
-    "sourceId": "W50",
-    "title": "W50 · Add accessibility checks: contrast, keyboard use and screen reader labels",
-    "description": "Website · Accounts, community and polish\nPhase 1 · Effort: S (under a day)\n\nWhy: Wider audience and fewer legal risks\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "description": "Goal: Stop a deploy from breaking payments or leaking paid features.\nWho: Claude\n\nSteps:\n1. Claude adds tests for signup and login, checkout session creation (test key), paid export gating and /api/estimate.\n2. Claude adds a GitHub Action that runs them on every push.\n3. Vercel deploys only after tests pass.\n\nDone when: A push with a broken checkout fails the tests.\n\nWebsite · Go live and build trust · Phase 1 · Effort: M (a few days)",
     "column": "todo",
     "priority": "medium",
     "phase": 1
@@ -154,15 +242,15 @@
   {
     "sourceId": "W11",
     "title": "W11 · Finish the GPU × game × CPU pages with unique text, FAQ and structured data",
-    "description": "Website · Search traffic\nPhase 2 · Effort: L (a week or more)\n\nWhy: Long-tail searches like “RTX 4060 Cyberpunk FPS” are the main free traffic source\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "description": "Goal: Rank for searches like \"RTX 4060 Cyberpunk FPS\".\nWho: Claude\n\nSteps:\n1. Claude writes page text from each pairing's real numbers, so no two pages read the same.\n2. Claude adds an FAQ block and FAQPage plus Product structured data.\n3. Claude adds internal links between related pages and checks them in Google's Rich Results Test.\n4. You resubmit the sitemap in Search Console.\n\nDone when: Search Console shows these pages indexed and getting impressions.\n\nWebsite · Search traffic · Phase 2 · Effort: L (a week or more)",
     "column": "todo",
     "priority": "high",
     "phase": 2
   },
   {
     "sourceId": "W12",
-    "title": "W12 · Add “Can my PC run [game]?” pages for every game",
-    "description": "Website · Search traffic\nPhase 2 · Effort: M (a few days)\n\nWhy: High-volume searches with clear intent\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "title": "W12 · Add \"Can my PC run [game]?\" pages for every game",
+    "description": "Goal: Catch high-intent \"can I run\" searches.\nWho: Claude\n\nSteps:\n1. Claude builds /can-i-run/[game] with minimum and recommended specs and a pick-your-parts checker.\n2. Each result links to the full FPS estimate and upgrade plan.\n3. Pages go in the sitemap.\n\nDone when: Every game has a working can-I-run page.\n\nWebsite · Search traffic · Phase 2 · Effort: M (a few days)",
     "column": "todo",
     "priority": "medium",
     "phase": 2
@@ -170,55 +258,15 @@
   {
     "sourceId": "W13",
     "title": "W13 · Add GPU vs GPU comparison pages (for example 4070 Super vs 7800 XT)",
-    "description": "Website · Search traffic\nPhase 2 · Effort: M (a few days)\n\nWhy: Comparison searches convert well to affiliate clicks\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "description": "Goal: Win comparison searches and send buyers to affiliate links.\nWho: Claude\n\nSteps:\n1. Claude generates pages for popular pairs only (similar price or tier).\n2. Each page shows FPS per game, price per frame, power and a winner.\n3. Buy buttons use affiliate links (W31).\n\nDone when: Comparison pages are live, indexed and link to retailers.\n\nWebsite · Search traffic · Phase 2 · Effort: M (a few days)",
     "column": "todo",
     "priority": "medium",
     "phase": 2
   },
   {
     "sourceId": "W14",
-    "title": "W14 · Add “best GPU under $300 / $500 / $800” guides that update with live prices",
-    "description": "Website · Search traffic\nPhase 2 · Effort: M (a few days)\n\nWhy: Buying-guide searches earn the most affiliate money\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
-    "column": "todo",
-    "priority": "medium",
-    "phase": 2
-  },
-  {
-    "sourceId": "W16",
-    "title": "W16 · Add bottleneck calculator pages for each CPU and GPU pair",
-    "description": "Website · Search traffic\nPhase 2 · Effort: M (a few days)\n\nWhy: One of the most searched PC tools\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
-    "column": "todo",
-    "priority": "medium",
-    "phase": 2
-  },
-  {
-    "sourceId": "W26",
-    "title": "W26 · Add ray tracing on and off results for games that support it",
-    "description": "Website · Calculator and data\nPhase 2 · Effort: S (under a day)\n\nWhy: Common question for RTX buyers\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
-    "column": "todo",
-    "priority": "medium",
-    "phase": 2
-  },
-  {
-    "sourceId": "W27",
-    "title": "W27 · Add a monitor match: “your 144 Hz screen needs X FPS” with a pass or fail",
-    "description": "Website · Calculator and data\nPhase 2 · Effort: S (under a day)\n\nWhy: Connects the FPS result to what the user owns\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
-    "column": "todo",
-    "priority": "medium",
-    "phase": 2
-  },
-  {
-    "sourceId": "W30",
-    "title": "W30 · Add a power and PSU check for each build, with yearly electricity cost",
-    "description": "Website · Calculator and data\nPhase 2 · Effort: S (under a day)\n\nWhy: Stops users from buying parts their PSU can’t run\n\nExisting progress: Partly done: build planner sizes the PSU; yearly electricity cost is missing.\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
-    "column": "in_progress",
-    "priority": "medium",
-    "phase": 2
-  },
-  {
-    "sourceId": "W28",
-    "title": "W28 · Add new games automatically each month, with a request-a-game form",
-    "description": "Website · Calculator and data\nPhase 2 · Effort: M (a few days)\n\nWhy: Keeps the game list current\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "title": "W14 · Add \"best GPU under $300 / $500 / $800\" guides that update with live prices",
+    "description": "Goal: Earn affiliate money from buying-guide searches.\nWho: Claude\n\nSteps:\n1. Needs N18 (Best Buy key) for live prices.\n2. Claude builds guides that rank cards by FPS per dollar at today's prices.\n3. Guides refresh daily with the price cron.\n\nDone when: Three guides are live with prices from today.\n\nWebsite · Search traffic · Phase 2 · Effort: M (a few days)",
     "column": "todo",
     "priority": "medium",
     "phase": 2
@@ -226,231 +274,55 @@
   {
     "sourceId": "W15",
     "title": "W15 · Add a blog for patch notes, new game benchmarks and upgrade guides",
-    "description": "Website · Search traffic\nPhase 2 · Effort: M (a few days)\n\nWhy: Fresh content keeps search rankings\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "description": "Goal: Keep fresh content coming for search.\nWho: Both\n\nSteps:\n1. Claude adds /blog with posts written in Markdown files and an RSS feed.\n2. You write or approve one post a week.\n3. Share each post on Reddit and Discord.\n\nDone when: The blog has 4 posts and an RSS feed.\n\nWebsite · Search traffic · Phase 2 · Effort: M (a few days)",
     "column": "todo",
     "priority": "medium",
     "phase": 2
   },
   {
-    "sourceId": "D41",
-    "title": "D41 · Sign the installer with a code-signing certificate",
-    "description": "Desktop app · App quality and distribution\nPhase 3 · Effort: S (under a day)\n\nWhy: Removes the Windows SmartScreen warning that scares off installs\n\nYour setup steps:\n9.  Order a code-signing certificate (D41). Microsoft’s Azure Artifact Signing (about $10 a month) is the cheapest. An OV certificate from a seller such as Certum or SSL.com also works. Identity checks take a few days, so start now.\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
-    "column": "todo",
-    "priority": "high",
-    "phase": 3
-  },
-  {
-    "sourceId": "D42",
-    "title": "D42 · Add automatic updates",
-    "description": "Desktop app · App quality and distribution\nPhase 3 · Effort: M (a few days)\n\nWhy: Users get fixes without reinstalling\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "sourceId": "W16",
+    "title": "W16 · Add bottleneck calculator pages for each CPU and GPU pair",
+    "description": "Goal: Rank for one of the most searched PC tools.\nWho: Claude\n\nSteps:\n1. Claude builds /bottleneck/[cpu]/[gpu] from the existing model.\n2. Each page says which part limits FPS at 1080p, 1440p and 4K, and suggests the fix.\n3. Only common pairs get pages, so there's no thin content.\n\nDone when: Bottleneck pages are live and in the sitemap.\n\nWebsite · Search traffic · Phase 2 · Effort: M (a few days)",
     "column": "todo",
     "priority": "medium",
-    "phase": 3
+    "phase": 2
   },
   {
-    "sourceId": "D43",
-    "title": "D43 · Offer a per-user installer that needs no admin prompt",
-    "description": "Desktop app · App quality and distribution\nPhase 3 · Effort: S (under a day)\n\nWhy: Fewer people drop out during install\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "sourceId": "W17",
+    "title": "W17 · Make share images for every game and GPU page, so links look good on Discord and Reddit",
+    "description": "Goal: Get more clicks from shared links.\nWho: Claude\n\nSteps:\n1. Claude adds generated Open Graph images with the game art, GPU and FPS number.\n2. Check a link in Discord and in a social card validator.\n\nDone when: Pasting a game or GPU link shows a rich preview.\n\nWebsite · Search traffic · Phase 1 · Effort: S (under a day)",
     "column": "todo",
     "priority": "medium",
-    "phase": 3
+    "phase": 1
   },
   {
-    "sourceId": "D44",
-    "title": "D44 · Add a tray icon with quick stats and a start-with-Windows option",
-    "description": "Desktop app · App quality and distribution\nPhase 3 · Effort: S (under a day)\n\nWhy: Keeps the app running for overlays, alerts and scheduled tests\n\nExisting progress: Partly done: tray icon exists; quick stats and start-with-Windows are missing.\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "sourceId": "W18",
+    "title": "W18 · Submit the sitemap to Google and Bing and fix Core Web Vitals",
+    "description": "Goal: Get pages indexed faster.\nWho: Both\n\nProgress so far: Google Search Console connected, domain verified, sitemap submitted, robots.txt checked.\n\nSteps:\n1. Add frameforecast.app in Google Search Console and verify by DNS.\n2. Submit https://frameforecast.app/sitemap.xml.\n3. In Bing Webmaster Tools, choose \"Import from Google Search Console\".\n4. After a week, send Claude the Core Web Vitals report and Claude fixes the slow pages.\n\nDone when: Both search engines show the sitemap as Success and Core Web Vitals pass.\n\nWebsite · Search traffic · Phase 0 · Effort: S (under a day)",
     "column": "in_progress",
     "priority": "medium",
-    "phase": 3
+    "phase": 0
   },
   {
-    "sourceId": "D45",
-    "title": "D45 · Add a first-run tour that shows the 5 main features",
-    "description": "Desktop app · App quality and distribution\nPhase 3 · Effort: S (under a day)\n\nWhy: Users find more than the specs page\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "sourceId": "W19",
+    "title": "W19 · Translate the top pages into Spanish, Portuguese and German",
+    "description": "Goal: Reach large audiences with less competition.\nWho: Claude\n\nSteps:\n1. Wait until English pages rank (W11).\n2. Claude adds locale routing and hreflang tags.\n3. Claude translates the home, games, calculator and pricing pages, and a native speaker checks one page per language.\n\nDone when: /es, /pt and /de pages are live and indexed.\n\nWebsite · Search traffic · Phase 6 · Effort: L (a week or more)",
     "column": "todo",
     "priority": "medium",
-    "phase": 3
+    "phase": 6
   },
   {
-    "sourceId": "D47",
-    "title": "D47 · Add crash reports with the user’s permission",
-    "description": "Desktop app · App quality and distribution\nPhase 3 · Effort: S (under a day)\n\nWhy: Fixes problems you’d never hear about\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "sourceId": "W20",
+    "title": "W20 · Add an embeddable FPS widget that YouTubers and blogs can put on their sites",
+    "description": "Goal: Get free backlinks and traffic.\nWho: Claude\n\nSteps:\n1. Claude builds a small embed (iframe) that shows FPS for a chosen GPU and game, with a link back.\n2. Claude adds an /embed page with copy-paste code.\n3. Offer it to creators along with W38.\n\nDone when: The widget works on an outside test page and links back.\n\nWebsite · Search traffic · Phase 5 · Effort: M (a few days)",
     "column": "todo",
     "priority": "medium",
-    "phase": 3
-  },
-  {
-    "sourceId": "D23",
-    "title": "D23 · Add a step-by-step XMP or EXPO guide when RAM runs below its rated speed",
-    "description": "Desktop app · PC health and maintenance\nPhase 3 · Effort: S (under a day)\n\nWhy: Your own PC needs this, so others will too\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
-    "column": "todo",
-    "priority": "medium",
-    "phase": 3
-  },
-  {
-    "sourceId": "D29",
-    "title": "D29 · Add a Windows settings check: HAGS, Game Mode, VBS, mouse acceleration, display scaling",
-    "description": "Desktop app · PC health and maintenance\nPhase 3 · Effort: S (under a day)\n\nWhy: Settings that change FPS and input lag\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
-    "column": "todo",
-    "priority": "medium",
-    "phase": 3
-  },
-  {
-    "sourceId": "D10",
-    "title": "D10 · Add a one-click gaming mode: high-performance power plan, close background apps, turn off notifications",
-    "description": "Desktop app · Gaming performance\nPhase 3 · Effort: S (under a day)\n\nWhy: A simple win users can feel\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
-    "column": "todo",
-    "priority": "medium",
-    "phase": 3
-  },
-  {
-    "sourceId": "D19",
-    "title": "D19 · Add an alert when the Ethernet link drops to 100 Mb/s or Wi-Fi signal goes weak",
-    "description": "Desktop app · Network\nPhase 3 · Effort: S (under a day)\n\nWhy: Catches cable and router problems early\n\nExisting progress: Partly done: health check flags a 100 Mb/s link; live alert is missing.\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
-    "column": "in_progress",
-    "priority": "medium",
-    "phase": 3
-  },
-  {
-    "sourceId": "D21",
-    "title": "D21 · Add driver update checks for NVIDIA, AMD and Intel, with links to the official download",
-    "description": "Desktop app · PC health and maintenance\nPhase 3 · Effort: M (a few days)\n\nWhy: Outdated drivers are a top cause of low FPS\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
-    "column": "todo",
-    "priority": "high",
-    "phase": 3
-  },
-  {
-    "sourceId": "D22",
-    "title": "D22 · Add a BIOS update check for the user’s motherboard, with a link to the maker’s page",
-    "description": "Desktop app · PC health and maintenance\nPhase 3 · Effort: M (a few days)\n\nWhy: Old BIOS versions cause stability and performance issues\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
-    "column": "todo",
-    "priority": "medium",
-    "phase": 3
-  },
-  {
-    "sourceId": "D11",
-    "title": "D11 · Add ping and packet-loss tests to real game servers (Valorant, CS2, Fortnite, Apex, by region)",
-    "description": "Desktop app · Network\nPhase 3 · Effort: M (a few days)\n\nWhy: Cloudflare ping is lower than in-game ping, so this is what gamers really want\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
-    "column": "todo",
-    "priority": "high",
-    "phase": 3
-  },
-  {
-    "sourceId": "D12",
-    "title": "D12 · Add scheduled speed tests, for example every hour, with a “worst times of day” chart",
-    "description": "Desktop app · Network\nPhase 3 · Effort: S (under a day)\n\nWhy: Shows when the internet slows down, as evidence for the ISP\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
-    "column": "todo",
-    "priority": "medium",
-    "phase": 3
-  },
-  {
-    "sourceId": "D16",
-    "title": "D16 · Add a DNS speed test with a one-click switch to the fastest DNS",
-    "description": "Desktop app · Network\nPhase 3 · Effort: S (under a day)\n\nWhy: Small but visible improvement\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
-    "column": "todo",
-    "priority": "medium",
-    "phase": 3
-  },
-  {
-    "sourceId": "D36",
-    "title": "D36 · Add Pro-only features in the app, such as the overlay, game server ping and history beyond 30 days",
-    "description": "Desktop app · Upgrades and money\nPhase 3 · Effort: S (under a day)\n\nWhy: Gives a reason to pay from inside the app\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
-    "column": "todo",
-    "priority": "medium",
-    "phase": 3
-  },
-  {
-    "sourceId": "D37",
-    "title": "D37 · Add sign-in inside the app instead of only device linking",
-    "description": "Desktop app · Upgrades and money\nPhase 3 · Effort: M (a few days)\n\nWhy: Makes the account and app feel like one product\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
-    "column": "todo",
-    "priority": "medium",
-    "phase": 3
-  },
-  {
-    "sourceId": "D1",
-    "title": "D1 · Add an in-game FPS overlay with a hotkey, showing FPS, 1% lows, GPU and CPU load and temperatures",
-    "description": "Desktop app · Gaming performance\nPhase 4 · Effort: L (a week or more)\n\nWhy: The feature gamers most expect from an app like this\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
-    "column": "todo",
-    "priority": "high",
-    "phase": 4
-  },
-  {
-    "sourceId": "D5",
-    "title": "D5 · Detect running games automatically and start recording without a click",
-    "description": "Desktop app · Gaming performance\nPhase 4 · Effort: M (a few days)\n\nWhy: More sessions with less effort, which means more data for the site\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
-    "column": "todo",
-    "priority": "medium",
-    "phase": 4
-  },
-  {
-    "sourceId": "D4",
-    "title": "D4 · Add frame-time graphs and stutter detection for each recorded session",
-    "description": "Desktop app · Gaming performance\nPhase 4 · Effort: M (a few days)\n\nWhy: Shows problems that average FPS hides\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
-    "column": "todo",
-    "priority": "medium",
-    "phase": 4
-  },
-  {
-    "sourceId": "D2",
-    "title": "D2 · Add before and after benchmark reports: record, change something, record again, compare side by side",
-    "description": "Desktop app · Gaming performance\nPhase 4 · Effort: M (a few days)\n\nWhy: Proves an upgrade or tweak worked, and ties into upgrade plans\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
-    "column": "todo",
-    "priority": "medium",
-    "phase": 4
-  },
-  {
-    "sourceId": "D3",
-    "title": "D3 · Add a bottleneck meter that tells the user if the CPU or the GPU is holding them back in each game",
-    "description": "Desktop app · Gaming performance\nPhase 4 · Effort: M (a few days)\n\nWhy: Answers the most common upgrade question with their own data\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
-    "column": "todo",
-    "priority": "medium",
-    "phase": 4
-  },
-  {
-    "sourceId": "D7",
-    "title": "D7 · Add a built-in short GPU and CPU benchmark with a score",
-    "description": "Desktop app · Gaming performance\nPhase 4 · Effort: M (a few days)\n\nWhy: Gives a quick number to compare with friends and after upgrades\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
-    "column": "todo",
-    "priority": "medium",
-    "phase": 4
-  },
-  {
-    "sourceId": "D9",
-    "title": "D9 · Add a performance history per game across weeks, with alerts when FPS drops",
-    "description": "Desktop app · Gaming performance\nPhase 4 · Effort: M (a few days)\n\nWhy: Catches driver or Windows updates that hurt performance\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
-    "column": "todo",
-    "priority": "medium",
-    "phase": 4
-  },
-  {
-    "sourceId": "D13",
-    "title": "D13 · Add a live ping graph that runs while a game is open",
-    "description": "Desktop app · Network\nPhase 4 · Effort: M (a few days)\n\nWhy: Links lag spikes to what happened in the match\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
-    "column": "todo",
-    "priority": "medium",
-    "phase": 4
-  },
-  {
-    "sourceId": "D27",
-    "title": "D27 · Add temperature and throttling logs while gaming, with an alert above a set limit",
-    "description": "Desktop app · PC health and maintenance\nPhase 4 · Effort: M (a few days)\n\nWhy: Shows overheating that hurts FPS\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
-    "column": "todo",
-    "priority": "medium",
-    "phase": 4
-  },
-  {
-    "sourceId": "D28",
-    "title": "D28 · Add a short stability test (CPU and GPU load for 10 minutes) with a pass or fail",
-    "description": "Desktop app · PC health and maintenance\nPhase 4 · Effort: M (a few days)\n\nWhy: Checks overclocks and new builds\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
-    "column": "todo",
-    "priority": "medium",
-    "phase": 4
+    "phase": 5
   },
   {
     "sourceId": "W21",
-    "title": "W21 · Show real FPS from desktop-app users next to the estimate (“based on 214 real sessions”)",
-    "description": "Website · Calculator and data\nPhase 4 · Effort: M (a few days)\n\nWhy: Real data is what makes the site better than the competition\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "title": "W21 · Show real FPS from desktop-app users next to the estimate (\"based on 214 real sessions\")",
+    "description": "Goal: Make estimates more trustworthy than competitors'.\nWho: Claude\n\nSteps:\n1. Needs recorded sessions first (N11, N12, and friends using the app).\n2. Claude groups shared sessions by GPU, CPU, game and resolution.\n3. Show the real median next to the estimate once there are at least 5 sessions.\n\nDone when: Calculator results show real-session numbers where enough data exists.\n\nWebsite · Calculator and data · Phase 4 · Effort: M (a few days)",
     "column": "todo",
     "priority": "high",
     "phase": 4
@@ -458,7 +330,7 @@
   {
     "sourceId": "W22",
     "title": "W22 · Add DLSS, FSR and frame generation toggles to the calculator",
-    "description": "Website · Calculator and data\nPhase 4 · Effort: M (a few days)\n\nWhy: Most new games are played with upscaling on\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "description": "Goal: Match how most new games are played.\nWho: Claude\n\nSteps:\n1. Claude adds upscaler (Off, Quality, Balanced, Performance) and frame generation toggles.\n2. Only show options the GPU supports (DLSS for RTX, FSR for all).\n3. Apply published scaling factors per game.\n\nDone when: The calculator shows separate FPS with upscaling on.\n\nWebsite · Calculator and data · Phase 4 · Effort: M (a few days)",
     "column": "todo",
     "priority": "medium",
     "phase": 4
@@ -466,87 +338,111 @@
   {
     "sourceId": "W23",
     "title": "W23 · Add 1% low FPS and frame-time stability, not just average FPS",
-    "description": "Website · Calculator and data\nPhase 4 · Effort: M (a few days)\n\nWhy: Gamers care about stutter as much as average\n\nExisting progress: Partly done: 1% lows are already in the Pro calculator.\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "description": "Goal: Show stutter, not just average FPS.\nWho: Claude\n\nProgress so far: Partly done: 1% lows are already in the Pro calculator.\n\nSteps:\n1. Claude adds a frame-time stability score next to the 1% lows.\n2. Use real-session lows (W21) where they exist.\n\nDone when: Results show average, 1% lows and a stability rating.\n\nWebsite · Calculator and data · Phase 4 · Effort: M (a few days)",
     "column": "in_progress",
     "priority": "medium",
     "phase": 4
   },
   {
-    "sourceId": "W25",
-    "title": "W25 · Add RAM speed and amount to the estimate",
-    "description": "Website · Calculator and data\nPhase 4 · Effort: M (a few days)\n\nWhy: The model ignores memory, which matters in CPU-heavy games\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
-    "column": "todo",
-    "priority": "medium",
-    "phase": 4
-  },
-  {
-    "sourceId": "W41",
-    "title": "W41 · Add a My PC page on the website that syncs specs from the desktop app",
-    "description": "Website · Accounts, community and polish\nPhase 4 · Effort: M (a few days)\n\nWhy: Makes the account useful every day, not only when buying\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
-    "column": "todo",
-    "priority": "medium",
-    "phase": 4
-  },
-  {
-    "sourceId": "W42",
-    "title": "W42 · Add public PC profile pages with specs, benchmarks and speed tests",
-    "description": "Website · Accounts, community and polish\nPhase 4 · Effort: M (a few days)\n\nWhy: Shareable on Reddit and Discord, which brings visitors\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
-    "column": "todo",
-    "priority": "medium",
-    "phase": 4
-  },
-  {
-    "sourceId": "D39",
-    "title": "D39 · Add a one-click “share my PC” card image for Reddit and Discord",
-    "description": "Desktop app · Upgrades and money\nPhase 4 · Effort: S (under a day)\n\nWhy: Free marketing every time someone shares\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
-    "column": "todo",
-    "priority": "medium",
-    "phase": 4
-  },
-  {
-    "sourceId": "D35",
-    "title": "D35 · Track the user’s upgrade plan inside the app, ticking steps off as new parts are detected",
-    "description": "Desktop app · Upgrades and money\nPhase 4 · Effort: M (a few days)\n\nWhy: Connects the app to the website’s plans\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
-    "column": "todo",
-    "priority": "medium",
-    "phase": 4
-  },
-  {
-    "sourceId": "D31",
-    "title": "D31 · Add an “upgrade for me” page that ranks the best next part for the user’s own PC and budget",
-    "description": "Desktop app · Upgrades and money\nPhase 4 · Effort: M (a few days)\n\nWhy: The most useful paid feature, based on their real specs\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
-    "column": "todo",
-    "priority": "medium",
-    "phase": 4
-  },
-  {
-    "sourceId": "D32",
-    "title": "D32 · Add part price alerts in the app, with affiliate links",
-    "description": "Desktop app · Upgrades and money\nPhase 4 · Effort: S (under a day)\n\nWhy: Turns app users into affiliate revenue\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
-    "column": "todo",
-    "priority": "medium",
-    "phase": 4
-  },
-  {
-    "sourceId": "D34",
-    "title": "D34 · Add a compatibility check before buying: socket, PSU, case size, BIOS version",
-    "description": "Desktop app · Upgrades and money\nPhase 4 · Effort: M (a few days)\n\nWhy: Prevents costly mistakes\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
-    "column": "todo",
-    "priority": "medium",
-    "phase": 4
-  },
-  {
-    "sourceId": "W32",
-    "title": "W32 · Sell the one-time Build Report as a polished PDF with a checkout of its own",
-    "description": "Website · Making money\nPhase 5 · Effort: M (a few days)\n\nWhy: People who won’t subscribe will still pay once\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "sourceId": "W24",
+    "title": "W24 · Add laptop GPUs and handhelds (Steam Deck, ROG Ally, Legion Go)",
+    "description": "Goal: Cover a large audience the site misses.\nWho: Claude\n\nSteps:\n1. Claude adds laptop GPU entries with typical power limits.\n2. Claude adds handhelds as whole devices with their own presets.\n3. Mark these estimates as \"approximate\" until real sessions exist.\n\nDone when: You can pick a Steam Deck or an RTX 4060 Laptop and get FPS.\n\nWebsite · Calculator and data · Phase 5 · Effort: M (a few days)",
     "column": "todo",
     "priority": "medium",
     "phase": 5
   },
   {
+    "sourceId": "W25",
+    "title": "W25 · Add RAM speed and amount to the estimate",
+    "description": "Goal: Account for memory in CPU-heavy games.\nWho: Claude\n\nSteps:\n1. Claude adds RAM amount and speed inputs to the calculator.\n2. Apply a penalty for 8 GB, single-channel or slow RAM in CPU-bound games.\n3. Explain the effect in one line under the result.\n\nDone when: Changing RAM changes FPS in CPU-heavy games.\n\nWebsite · Calculator and data · Phase 4 · Effort: M (a few days)",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 4
+  },
+  {
+    "sourceId": "W26",
+    "title": "W26 · Add ray tracing on and off results for games that support it",
+    "description": "Goal: Answer a common RTX buyer question.\nWho: Claude\n\nSteps:\n1. Claude marks which games support ray tracing.\n2. Claude adds an RT toggle with per-GPU-family factors.\n3. Show both numbers side by side.\n\nDone when: Ray tracing games show FPS with RT on and off.\n\nWebsite · Calculator and data · Phase 2 · Effort: S (under a day)",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 2
+  },
+  {
+    "sourceId": "W27",
+    "title": "W27 · Add a monitor match: \"your 144 Hz screen needs X FPS\" with a pass or fail",
+    "description": "Goal: Connect the FPS result to the user's screen.\nWho: Claude\n\nSteps:\n1. Claude adds a refresh rate picker (60, 144, 165, 240, 360 Hz).\n2. Show pass or fail and how far off the result is.\n3. Fill it in from the desktop app's scan when linked.\n\nDone when: Results say whether the user's monitor is maxed out.\n\nWebsite · Calculator and data · Phase 2 · Effort: S (under a day)",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 2
+  },
+  {
+    "sourceId": "W28",
+    "title": "W28 · Add new games automatically each month, with a request-a-game form",
+    "description": "Goal: Keep the game list current.\nWho: Both\n\nSteps:\n1. Claude adds a request-a-game form that saves votes.\n2. Each month, Claude adds the top-voted games with benchmark data.\n3. You approve the list before it goes live.\n\nDone when: The form works and new games appear monthly.\n\nWebsite · Calculator and data · Phase 2 · Effort: M (a few days)",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 2
+  },
+  {
+    "sourceId": "W29",
+    "title": "W29 · Add a used-market price option (eBay sold prices) for parts",
+    "description": "Goal: Help buyers who shop used.\nWho: Both\n\nSteps:\n1. Apply for the eBay Partner Network and Browse API.\n2. Claude adds a used price column with median recent sold prices.\n3. Used links go through your eBay affiliate ID.\n\nDone when: Parts show a used price with an affiliate link.\n\nWebsite · Calculator and data · Phase 5 · Effort: M (a few days)",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 5
+  },
+  {
+    "sourceId": "W30",
+    "title": "W30 · Add a power and PSU check for each build, with yearly electricity cost",
+    "description": "Goal: Stop buyers picking parts their PSU can't run.\nWho: Claude\n\nProgress so far: Partly done: the build planner already sizes the PSU.\n\nSteps:\n1. Claude adds yearly electricity cost from wattage, hours per day and the user's price per kWh.\n2. Warn when the PSU has less than 20% headroom.\n\nDone when: The build planner shows PSU headroom and yearly cost.\n\nWebsite · Calculator and data · Phase 2 · Effort: S (under a day)",
+    "column": "in_progress",
+    "priority": "medium",
+    "phase": 2
+  },
+  {
+    "sourceId": "W31",
+    "title": "W31 · Add Amazon, Newegg and Best Buy affiliate links on every part and plan step",
+    "description": "Goal: Earn from every part people buy.\nWho: You\n\nProgress so far: Link code is in place; waiting for affiliate IDs.\n\nSteps:\n1. Apply to Amazon Associates, Best Buy (through Impact) and Newegg's affiliate program.\n2. Once approved, paste each tracking ID into Vercel's environment variables (Claude gives you the names).\n3. Redeploy. The link code is already in place and turns on by itself.\n4. Click a part's Buy button and check the URL carries your ID.\n\nDone when: Buy buttons on parts and plan steps carry your affiliate IDs.\n\nWebsite · Making money · Phase 1 · Effort: S (under a day)",
+    "column": "in_progress",
+    "priority": "high",
+    "phase": 1
+  },
+  {
+    "sourceId": "W32",
+    "title": "W32 · Sell the one-time Build Report as a polished PDF with a checkout of its own",
+    "description": "Goal: Earn from people who won't subscribe.\nWho: Claude\n\nSteps:\n1. The live price ffv2_build_report already exists.\n2. Claude designs the PDF (summary, parts, FPS before and after, shopping list).\n3. Claude adds a one-time checkout and emails the PDF after payment.\n\nDone when: Buying the report emails a PDF within a minute.\n\nWebsite · Making money · Phase 5 · Effort: M (a few days)",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 5
+  },
+  {
+    "sourceId": "W33",
+    "title": "W33 · Add a 7-day Pro trial that needs no card",
+    "description": "Goal: Let people try paid features before paying.\nWho: Claude\n\nSteps:\n1. Claude adds a \"Try Pro free for 7 days\" button for signed-in free users (one trial per account).\n2. Send a reminder email 2 days before the trial ends.\n3. Drop back to Free automatically if they don't subscribe.\n\nDone when: A new account can start a trial and is back on Free after 7 days.\n\nWebsite · Making money · Phase 1 · Effort: S (under a day)",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 1
+  },
+  {
+    "sourceId": "W34",
+    "title": "W34 · Add yearly plans with two months free",
+    "description": "Goal: Get better cash flow and fewer cancellations.\nWho: Claude\n\nProgress so far: Done: yearly plans exist at $59 a year.\n\nSteps:\n1. Yearly prices exist in live Stripe (ffv2_pro_year, ffv2_builder_year).\n2. Check the Monthly and Yearly toggle on /pricing opens the right checkout.\n\nDone when: Yearly checkout works on the live site.\n\nWebsite · Making money · Phase 1 · Effort: S (under a day)",
+    "column": "completed",
+    "priority": "medium",
+    "phase": 1
+  },
+  {
+    "sourceId": "W35",
+    "title": "W35 · Add a cancellation survey with a discount offer",
+    "description": "Goal: Save some cancellations.\nWho: Claude\n\nSteps:\n1. Claude adds a short \"Why are you leaving?\" step before cancelling.\n2. Offer 30% off the next 3 months once, using a Stripe coupon.\n3. Answers show on /admin.\n\nDone when: Cancelling shows the survey and the offer works.\n\nWebsite · Making money · Phase 1 · Effort: S (under a day)",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 1
+  },
+  {
     "sourceId": "W36",
     "title": "W36 · Add a referral program: give a month, get a month",
-    "description": "Website · Making money\nPhase 5 · Effort: M (a few days)\n\nWhy: Turns users into a sales channel\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "description": "Goal: Turn users into a sales channel.\nWho: Claude\n\nSteps:\n1. Claude gives each account a referral link.\n2. When a referred user pays, both get a free month via a Stripe credit.\n3. Show referrals and credits on the account page.\n\nDone when: A referred purchase credits both accounts.\n\nWebsite · Making money · Phase 5 · Effort: M (a few days)",
     "column": "todo",
     "priority": "medium",
     "phase": 5
@@ -554,7 +450,7 @@
   {
     "sourceId": "W37",
     "title": "W37 · Add a gift subscription option",
-    "description": "Website · Making money\nPhase 5 · Effort: S (under a day)\n\nWhy: Good sales around holidays and birthdays\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "description": "Goal: Sell more around holidays and birthdays.\nWho: Claude\n\nSteps:\n1. Claude adds one-time gift prices (3 or 12 months of Pro).\n2. The buyer gets a code to send, and the recipient redeems it on the account page.\n\nDone when: A gift code turns on Pro for the recipient.\n\nWebsite · Making money · Phase 5 · Effort: S (under a day)",
     "column": "todo",
     "priority": "medium",
     "phase": 5
@@ -562,7 +458,7 @@
   {
     "sourceId": "W38",
     "title": "W38 · Add a creator page for YouTubers and PC builders, with white-label reports and an affiliate code",
-    "description": "Website · Making money\nPhase 5 · Effort: M (a few days)\n\nWhy: High-value customers who bring their own audience\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "description": "Goal: Win high-value customers who bring an audience.\nWho: Both\n\nSteps:\n1. Claude builds /creators explaining Builder plan perks and a revenue share code.\n2. You contact 5 to 10 small PC YouTubers with a free month.\n3. Track signups per creator code on /admin.\n\nDone when: At least one creator code brings a paying signup.\n\nWebsite · Making money · Phase 5 · Effort: M (a few days)",
     "column": "todo",
     "priority": "medium",
     "phase": 5
@@ -570,7 +466,7 @@
   {
     "sourceId": "W39",
     "title": "W39 · Add an API pricing page and API keys for developers and shops",
-    "description": "Website · Making money\nPhase 5 · Effort: M (a few days)\n\nWhy: B2B revenue from the same data\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "description": "Goal: Earn B2B revenue from the same data.\nWho: Claude\n\nSteps:\n1. Claude adds /api-docs with the estimate endpoint and rate limits per plan.\n2. Account page lets Builder users create and revoke keys (exists in part).\n3. Usage is metered and shown on the account page.\n\nDone when: An outside script gets an estimate with a key.\n\nWebsite · Making money · Phase 5 · Effort: M (a few days)",
     "column": "todo",
     "priority": "medium",
     "phase": 5
@@ -578,15 +474,31 @@
   {
     "sourceId": "W40",
     "title": "W40 · Show tasteful ads only to free users, and remove them on any paid plan",
-    "description": "Website · Making money\nPhase 5 · Effort: S (under a day)\n\nWhy: Earns from free users and gives a reason to upgrade\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "description": "Goal: Earn from free users and give a reason to upgrade.\nWho: Both\n\nSteps:\n1. Wait until traffic passes about 50,000 visits a month.\n2. You apply to an ad network (Carbon Ads or EthicalAds fit the audience).\n3. Claude adds one small ad slot for free users only.\n\nDone when: Free users see one ad and paid users see none.\n\nWebsite · Making money · Phase 5 · Effort: S (under a day)",
+    "column": "todo",
+    "priority": "low",
+    "phase": 5
+  },
+  {
+    "sourceId": "W41",
+    "title": "W41 · Add a My PC page on the website that syncs specs from the desktop app",
+    "description": "Goal: Make the account useful every day.\nWho: Claude\n\nSteps:\n1. Claude adds /account/my-pc showing the linked device's specs, health check and recent sessions.\n2. Specs update when the app scans.\n\nDone when: Your PC's specs show on the website after linking.\n\nWebsite · Accounts, community and polish · Phase 4 · Effort: M (a few days)",
     "column": "todo",
     "priority": "medium",
-    "phase": 5
+    "phase": 4
+  },
+  {
+    "sourceId": "W42",
+    "title": "W42 · Add public PC profile pages with specs, benchmarks and speed tests",
+    "description": "Goal: Get shared on Reddit and Discord.\nWho: Claude\n\nSteps:\n1. Claude adds an opt-in public profile at /pc/[handle].\n2. Users choose what to show (specs, FPS, speed tests). Nothing personal shows by default.\n\nDone when: A public profile link opens for logged-out visitors.\n\nWebsite · Accounts, community and polish · Phase 4 · Effort: M (a few days)",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 4
   },
   {
     "sourceId": "W43",
     "title": "W43 · Add leaderboards by GPU, CPU and game from real sessions",
-    "description": "Website · Accounts, community and polish\nPhase 5 · Effort: M (a few days)\n\nWhy: Gives people a reason to come back and compete\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "description": "Goal: Give people a reason to come back.\nWho: Claude\n\nSteps:\n1. Needs enough shared sessions (W21).\n2. Claude adds leaderboards per game and GPU, using opt-in display names only.\n\nDone when: Leaderboards show real opted-in sessions.\n\nWebsite · Accounts, community and polish · Phase 5 · Effort: M (a few days)",
     "column": "todo",
     "priority": "medium",
     "phase": 5
@@ -594,79 +506,167 @@
   {
     "sourceId": "W44",
     "title": "W44 · Add user build gallery with likes and comments",
-    "description": "Website · Accounts, community and polish\nPhase 5 · Effort: L (a week or more)\n\nWhy: Community content that also ranks in search\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "description": "Goal: Get community content that ranks in search.\nWho: Claude\n\nSteps:\n1. Claude adds build posts with photos, parts and FPS.\n2. Add likes, comments, reporting and admin moderation.\n3. Store images in Vercel Blob.\n\nDone when: Users can post a build and others can like and comment.\n\nWebsite · Accounts, community and polish · Phase 5 · Effort: L (a week or more)",
     "column": "todo",
     "priority": "medium",
     "phase": 5
   },
   {
     "sourceId": "W45",
-    "title": "W45 · Add a weekly email with price drops for the user’s saved parts",
-    "description": "Website · Accounts, community and polish\nPhase 5 · Effort: S (under a day)\n\nWhy: Brings people back to click affiliate links\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "title": "W45 · Add a weekly email with price drops for the user's saved parts",
+    "description": "Goal: Bring people back to click affiliate links.\nWho: Claude\n\nSteps:\n1. Needs N18 for live prices.\n2. Claude adds a weekly cron that emails drops of 5% or more on saved parts, via Resend.\n3. Add a one-click unsubscribe.\n\nDone when: A test account gets a weekly price-drop email.\n\nWebsite · Accounts, community and polish · Phase 5 · Effort: S (under a day)",
     "column": "todo",
     "priority": "medium",
     "phase": 5
   },
   {
     "sourceId": "W46",
-    "title": "W46 · Add a first-run onboarding that asks for the user’s PC and goal",
-    "description": "Website · Accounts, community and polish\nPhase 5 · Effort: S (under a day)\n\nWhy: Faster to the first useful result\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "title": "W46 · Add a first-run onboarding that asks for the user's PC and goal",
+    "description": "Goal: Get new users to a useful result faster.\nWho: Claude\n\nSteps:\n1. Claude adds a 3-step welcome after signup: your PC, your main game, your goal.\n2. It ends on their FPS estimate and a suggested upgrade.\n\nDone when: A new signup sees their estimate within a minute.\n\nWebsite · Accounts, community and polish · Phase 5 · Effort: S (under a day)",
     "column": "todo",
     "priority": "medium",
     "phase": 5
+  },
+  {
+    "sourceId": "W47",
+    "title": "W47 · Add a mobile layout check of every page and fix what breaks",
+    "description": "Goal: Work well for phone visitors.\nWho: Claude\n\nSteps:\n1. Claude checks every page at 375 px and 768 px wide.\n2. Claude fixes overflow, tap targets and tables.\n\nDone when: No page scrolls sideways on a phone.\n\nWebsite · Accounts, community and polish · Phase 1 · Effort: M (a few days)",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 1
+  },
+  {
+    "sourceId": "W48",
+    "title": "W48 · Add two-factor sign-in and a login history",
+    "description": "Goal: Protect paying accounts.\nWho: Claude\n\nSteps:\n1. Claude adds optional authenticator-app 2FA with backup codes.\n2. Add a login history list on the account page.\n\nDone when: You can turn on 2FA and see recent logins.\n\nWebsite · Accounts, community and polish · Phase 1 · Effort: S (under a day)",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 1
   },
   {
     "sourceId": "W49",
-    "title": "W49 · Add a Discord server link and a Discord bot that answers “FPS for X in Y”",
-    "description": "Website · Accounts, community and polish\nPhase 5 · Effort: M (a few days)\n\nWhy: Community growth and free marketing\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "title": "W49 · Add a Discord server link and a Discord bot that answers \"FPS for X in Y\"",
+    "description": "Goal: Grow a community and get free marketing.\nWho: Both\n\nSteps:\n1. You create the Discord server and a bot app in the Discord Developer Portal.\n2. Claude builds a /fps command that calls the estimate API.\n3. Add the server link to the site footer.\n\nDone when: /fps rtx 4060 cyberpunk answers in your server.\n\nWebsite · Accounts, community and polish · Phase 5 · Effort: M (a few days)",
     "column": "todo",
     "priority": "medium",
     "phase": 5
   },
   {
-    "sourceId": "W20",
-    "title": "W20 · Add an embeddable FPS widget that YouTubers and blogs can put on their sites",
-    "description": "Website · Search traffic\nPhase 5 · Effort: M (a few days)\n\nWhy: Free backlinks and traffic\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "sourceId": "W50",
+    "title": "W50 · Add accessibility checks: contrast, keyboard use and screen reader labels",
+    "description": "Goal: Reach a wider audience and lower legal risk.\nWho: Claude\n\nSteps:\n1. Claude runs an automated check (axe) on every page.\n2. Claude fixes contrast, focus styles and missing labels.\n3. Check the calculator works with keyboard only.\n\nDone when: No serious accessibility issues remain.\n\nWebsite · Accounts, community and polish · Phase 1 · Effort: S (under a day)",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 1
+  },
+  {
+    "sourceId": "D1",
+    "title": "D1 · Add an in-game FPS overlay with a hotkey, showing FPS, 1% lows, GPU and CPU load and temperatures",
+    "description": "Goal: Give gamers the feature they expect most.\nWho: Claude\n\nSteps:\n1. Claude builds a transparent always-on-top window fed by the recorder.\n2. Add a hotkey (default Ctrl+Shift+F) and a corner and size choice.\n3. Test it in borderless games; note that exclusive fullscreen may hide it.\n\nDone when: The overlay shows live FPS in a borderless game.\n\nDesktop app · Gaming performance · Phase 4 · Effort: L (a week or more)",
+    "column": "todo",
+    "priority": "high",
+    "phase": 4
+  },
+  {
+    "sourceId": "D2",
+    "title": "D2 · Add before and after benchmark reports: record, change something, record again, compare side by side",
+    "description": "Goal: Prove an upgrade or tweak worked.\nWho: Claude\n\nSteps:\n1. Claude lets you mark a session as Before and a later one as After.\n2. Show FPS, lows and temperatures side by side with the change in %.\n3. Export as an image and attach it to the upgrade plan.\n\nDone when: A before and after report shows the difference for one game.\n\nDesktop app · Gaming performance · Phase 4 · Effort: M (a few days)",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 4
+  },
+  {
+    "sourceId": "D3",
+    "title": "D3 · Add a bottleneck meter that tells the user if the CPU or the GPU is holding them back in each game",
+    "description": "Goal: Answer the top upgrade question with real data.\nWho: Claude\n\nSteps:\n1. Use recorded GPU and CPU load per session.\n2. GPU load under about 90% with a busy CPU thread means CPU-limited.\n3. Show the verdict per game with a suggested upgrade.\n\nDone when: Each session says CPU-limited or GPU-limited.\n\nDesktop app · Gaming performance · Phase 4 · Effort: M (a few days)",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 4
+  },
+  {
+    "sourceId": "D4",
+    "title": "D4 · Add frame-time graphs and stutter detection for each recorded session",
+    "description": "Goal: Show problems average FPS hides.\nWho: Claude\n\nSteps:\n1. Claude stores frame-time samples per session.\n2. Draw a frame-time graph and mark spikes over 2× the median.\n3. Show a stutter count per minute.\n\nDone when: Sessions show a frame-time graph with stutters marked.\n\nDesktop app · Gaming performance · Phase 4 · Effort: M (a few days)",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 4
+  },
+  {
+    "sourceId": "D5",
+    "title": "D5 · Detect running games automatically and start recording without a click",
+    "description": "Goal: Get more sessions with less effort.\nWho: Claude\n\nSteps:\n1. Claude watches for supported game processes.\n2. Start recording on launch and stop on exit when \"Record my games\" is on.\n3. Show a small tray notification when recording starts.\n\nDone when: Launching a supported game records without opening the app.\n\nDesktop app · Gaming performance · Phase 4 · Effort: M (a few days)",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 4
+  },
+  {
+    "sourceId": "D6",
+    "title": "D6 · Add a game settings tuner that suggests settings for a target FPS on the user's PC",
+    "description": "Goal: Help people hit their FPS target in each game.\nWho: Claude\n\nSteps:\n1. Claude builds per-game preset data (Low to Ultra, upscaling).\n2. Pick a target FPS and get the highest preset that should reach it.\n3. Check against a recorded session when one exists.\n\nDone when: The tuner suggests a preset and a recording confirms it.\n\nDesktop app · Gaming performance · Phase 5 · Effort: L (a week or more)",
     "column": "todo",
     "priority": "medium",
     "phase": 5
   },
   {
-    "sourceId": "W24",
-    "title": "W24 · Add laptop GPUs and handhelds (Steam Deck, ROG Ally, Legion Go)",
-    "description": "Website · Calculator and data\nPhase 5 · Effort: M (a few days)\n\nWhy: Large audience the site doesn’t cover yet\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "sourceId": "D7",
+    "title": "D7 · Add a built-in short GPU and CPU benchmark with a score",
+    "description": "Goal: Give a quick number to compare.\nWho: Claude\n\nSteps:\n1. Claude adds a 60-second GPU (WebGL or WebGPU) and CPU test.\n2. Save scores with date and specs.\n3. Show the score versus similar PCs once data exists.\n\nDone when: Running the benchmark gives a repeatable score within 3%.\n\nDesktop app · Gaming performance · Phase 4 · Effort: M (a few days)",
     "column": "todo",
     "priority": "medium",
-    "phase": 5
-  },
-  {
-    "sourceId": "W29",
-    "title": "W29 · Add a used-market price option (eBay sold prices) for parts",
-    "description": "Website · Calculator and data\nPhase 5 · Effort: M (a few days)\n\nWhy: Many buyers shop used\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
-    "column": "todo",
-    "priority": "medium",
-    "phase": 5
+    "phase": 4
   },
   {
     "sourceId": "D8",
     "title": "D8 · Add a Steam, Epic and Xbox library scan to list installed games and their expected FPS",
-    "description": "Desktop app · Gaming performance\nPhase 5 · Effort: M (a few days)\n\nWhy: Personalised list of what the PC can run\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "description": "Goal: Show what the PC can run from the user's own library.\nWho: Claude\n\nSteps:\n1. Claude reads Steam libraryfolders.vdf, Epic manifests and Xbox app installs.\n2. Match games to the site's list and show expected FPS for each.\n\nDone when: Installed games show with expected FPS.\n\nDesktop app · Gaming performance · Phase 5 · Effort: M (a few days)",
     "column": "todo",
     "priority": "medium",
     "phase": 5
   },
   {
-    "sourceId": "D6",
-    "title": "D6 · Add a game settings tuner that suggests settings for a target FPS on the user’s PC",
-    "description": "Desktop app · Gaming performance\nPhase 5 · Effort: L (a week or more)\n\nWhy: Practical help that brings people back for each new game\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "sourceId": "D9",
+    "title": "D9 · Add a performance history per game across weeks, with alerts when FPS drops",
+    "description": "Goal: Catch driver or Windows updates that hurt FPS.\nWho: Claude\n\nSteps:\n1. Chart average FPS per game over time from saved sessions.\n2. Alert when a session is 10% or more below that game's usual average.\n3. Note driver changes on the chart.\n\nDone when: A slower session triggers an alert.\n\nDesktop app · Gaming performance · Phase 4 · Effort: M (a few days)",
     "column": "todo",
     "priority": "medium",
-    "phase": 5
+    "phase": 4
+  },
+  {
+    "sourceId": "D10",
+    "title": "D10 · Add a one-click gaming mode: high-performance power plan, close background apps, turn off notifications",
+    "description": "Goal: Give users a simple win they can feel.\nWho: Claude\n\nSteps:\n1. Claude adds a Gaming mode switch.\n2. It sets the High performance power plan, turns on Focus assist and lists heavy background apps to close.\n3. Turning it off restores the previous settings.\n\nDone when: Gaming mode on and off changes and restores settings.\n\nDesktop app · Gaming performance · Phase 3 · Effort: S (under a day)",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 3
+  },
+  {
+    "sourceId": "D11",
+    "title": "D11 · Add ping and packet-loss tests to real game servers (Valorant, CS2, Fortnite, Apex, by region)",
+    "description": "Goal: Show the ping gamers actually get.\nWho: Claude\n\nSteps:\n1. Claude collects public server endpoints per game and region.\n2. Measure ping, jitter and packet loss to each.\n3. Show the best region per game and save results with the speed test history.\n\nDone when: The test shows ping and loss to at least 4 games' servers.\n\nDesktop app · Network · Phase 3 · Effort: M (a few days)",
+    "column": "todo",
+    "priority": "high",
+    "phase": 3
+  },
+  {
+    "sourceId": "D12",
+    "title": "D12 · Add scheduled speed tests, for example every hour, with a \"worst times of day\" chart",
+    "description": "Goal: Show when the internet slows down.\nWho: Claude\n\nSteps:\n1. Add a schedule setting (off, hourly, every 6 hours), skipped while a game runs.\n2. Chart average speed by hour of day.\n\nDone when: A day of hourly tests shows a time-of-day chart.\n\nDesktop app · Network · Phase 3 · Effort: S (under a day)",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 3
+  },
+  {
+    "sourceId": "D13",
+    "title": "D13 · Add a live ping graph that runs while a game is open",
+    "description": "Goal: Link lag spikes to moments in a match.\nWho: Claude\n\nSteps:\n1. Ping the game's server region every second while recording.\n2. Save it with the session and show it under the FPS graph.\n\nDone when: A session shows FPS and ping on one timeline.\n\nDesktop app · Network · Phase 4 · Effort: M (a few days)",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 4
   },
   {
     "sourceId": "D14",
     "title": "D14 · Add a Wi-Fi analyser with signal strength, channel congestion and a tip to change channel",
-    "description": "Desktop app · Network\nPhase 5 · Effort: M (a few days)\n\nWhy: Many players are on Wi-Fi and don’t know it’s the problem\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "description": "Goal: Show Wi-Fi players when Wi-Fi is the problem.\nWho: Claude\n\nSteps:\n1. Read nearby networks with netsh wlan show networks mode=bssid.\n2. Show signal and channel crowding.\n3. Suggest the least-used channel and moving to 5 GHz or Ethernet.\n\nDone when: On Wi-Fi, the app shows signal and a channel tip.\n\nDesktop app · Network · Phase 5 · Effort: M (a few days)",
     "column": "todo",
     "priority": "medium",
     "phase": 5
@@ -674,15 +674,23 @@
   {
     "sourceId": "D15",
     "title": "D15 · Add a route trace to a game server that shows where the lag starts",
-    "description": "Desktop app · Network\nPhase 5 · Effort: M (a few days)\n\nWhy: Tells the user if the problem is their router, ISP or the game\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "description": "Goal: Tell users if lag comes from their router, ISP or the game.\nWho: Claude\n\nSteps:\n1. Run tracert to the chosen server and time each hop.\n2. Label the hops as home, ISP and game network.\n3. Point out the first hop where ping jumps.\n\nDone when: A trace shows the hop where lag starts.\n\nDesktop app · Network · Phase 5 · Effort: M (a few days)",
     "column": "todo",
     "priority": "medium",
     "phase": 5
   },
   {
+    "sourceId": "D16",
+    "title": "D16 · Add a DNS speed test with a one-click switch to the fastest DNS",
+    "description": "Goal: Give a small, visible improvement.\nWho: Claude\n\nSteps:\n1. Time lookups against the current DNS, Cloudflare, Google and Quad9.\n2. Offer a one-click switch (needs an admin prompt) and an undo.\n\nDone when: The app shows DNS times and can switch and undo.\n\nDesktop app · Network · Phase 3 · Effort: S (under a day)",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 3
+  },
+  {
     "sourceId": "D17",
     "title": "D17 · Add a list of apps using the network right now, and how much",
-    "description": "Desktop app · Network\nPhase 5 · Effort: M (a few days)\n\nWhy: Finds background downloads that cause lag\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "description": "Goal: Find background downloads that cause lag.\nWho: Claude\n\nSteps:\n1. Read per-process network use from Windows performance counters.\n2. List the top apps with live upload and download speed.\n\nDone when: Starting a download shows that app at the top.\n\nDesktop app · Network · Phase 5 · Effort: M (a few days)",
     "column": "todo",
     "priority": "medium",
     "phase": 5
@@ -690,31 +698,63 @@
   {
     "sourceId": "D18",
     "title": "D18 · Add an ISP report: plan speed versus measured speed over the month, exportable as a PDF",
-    "description": "Desktop app · Network\nPhase 5 · Effort: S (under a day)\n\nWhy: Gives users proof to get a refund or a fix\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "description": "Goal: Give users proof for their ISP.\nWho: Claude\n\nSteps:\n1. Let users enter their plan's speed.\n2. Build a monthly report from saved speed tests, with averages, worst times and % of plan.\n3. Export as PDF.\n\nDone when: A PDF report shows a month of results against the plan.\n\nDesktop app · Network · Phase 5 · Effort: S (under a day)",
     "column": "todo",
     "priority": "medium",
     "phase": 5
+  },
+  {
+    "sourceId": "D19",
+    "title": "D19 · Add an alert when the Ethernet link drops to 100 Mb/s or Wi-Fi signal goes weak",
+    "description": "Goal: Catch cable and router problems early.\nWho: Claude\n\nProgress so far: Partly done: the health check flags a 100 Mb/s link.\n\nSteps:\n1. Watch the adapter's link speed and Wi-Fi signal every minute.\n2. Show a Windows notification when Ethernet drops below 1 Gb/s or signal falls under 50%.\n\nDone when: Unplugging and replugging at 100 Mb/s shows an alert.\n\nDesktop app · Network · Phase 3 · Effort: S (under a day)",
+    "column": "in_progress",
+    "priority": "medium",
+    "phase": 3
   },
   {
     "sourceId": "D20",
     "title": "D20 · Add a speed test comparison with other FrameForecast users on the same ISP and city",
-    "description": "Desktop app · Network\nPhase 5 · Effort: M (a few days)\n\nWhy: Community data that also feeds the website\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "description": "Goal: Show users how their connection compares.\nWho: Claude\n\nSteps:\n1. Use opted-in results saved to accounts (ISP and server city only).\n2. Show the user's result against the median for the same ISP and city once there are 10 or more results.\n\nDone when: The speed test page shows a comparison where data exists.\n\nDesktop app · Network · Phase 5 · Effort: M (a few days)",
     "column": "todo",
     "priority": "medium",
     "phase": 5
   },
   {
+    "sourceId": "D21",
+    "title": "D21 · Add driver update checks for NVIDIA, AMD and Intel, with links to the official download",
+    "description": "Goal: Fix a top cause of low FPS.\nWho: Claude\n\nSteps:\n1. Read the installed GPU driver version.\n2. Compare with the latest version from each maker's official source.\n3. Show \"Update available\" with a link to the official download page.\n\nDone when: An older driver shows an update link.\n\nDesktop app · PC health and maintenance · Phase 3 · Effort: M (a few days)",
+    "column": "todo",
+    "priority": "high",
+    "phase": 3
+  },
+  {
+    "sourceId": "D22",
+    "title": "D22 · Add a BIOS update check for the user's motherboard, with a link to the maker's page",
+    "description": "Goal: Flag old BIOS versions.\nWho: Claude\n\nSteps:\n1. Read the board model and BIOS version and date.\n2. Link to the maker's support page for that board (ASUS, MSI, Gigabyte, ASRock).\n3. Warn if the BIOS is over 2 years old.\n\nDone when: My PC shows the BIOS date and a support link.\n\nDesktop app · PC health and maintenance · Phase 3 · Effort: M (a few days)",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 3
+  },
+  {
+    "sourceId": "D23",
+    "title": "D23 · Add a step-by-step XMP or EXPO guide when RAM runs below its rated speed",
+    "description": "Goal: Help users get the RAM speed they paid for.\nWho: Claude\n\nSteps:\n1. When RAM runs below its rated speed, show a guide with the BIOS key per maker.\n2. Include where XMP or EXPO lives in each maker's BIOS and what to do if the PC won't boot.\n\nDone when: The health check links to a guide when RAM is slow.\n\nDesktop app · PC health and maintenance · Phase 3 · Effort: S (under a day)",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 3
+  },
+  {
     "sourceId": "D24",
     "title": "D24 · Add drive health (SMART), wear level and a warning before a drive fails",
-    "description": "Desktop app · PC health and maintenance\nPhase 5 · Effort: M (a few days)\n\nWhy: Prevents data loss\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "description": "Goal: Prevent data loss.\nWho: Claude\n\nSteps:\n1. Read SMART status and NVMe wear level through Windows storage APIs.\n2. Show health per drive and warn on reallocated sectors or wear over 80%.\n\nDone when: Each drive shows a health status.\n\nDesktop app · PC health and maintenance · Phase 5 · Effort: M (a few days)",
     "column": "todo",
     "priority": "medium",
     "phase": 5
   },
   {
     "sourceId": "D25",
-    "title": "D25 · Add a startup apps manager that shows each app’s boot impact",
-    "description": "Desktop app · PC health and maintenance\nPhase 5 · Effort: M (a few days)\n\nWhy: Faster boot and less background load\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "title": "D25 · Add a startup apps manager that shows each app's boot impact",
+    "description": "Goal: Speed up boot and cut background load.\nWho: Claude\n\nSteps:\n1. List startup apps from the registry and Startup folder.\n2. Show impact (Task Manager's rating where available) and let users turn items off and back on.\n\nDone when: Turning a startup app off stops it at the next boot.\n\nDesktop app · PC health and maintenance · Phase 5 · Effort: M (a few days)",
     "column": "todo",
     "priority": "medium",
     "phase": 5
@@ -722,47 +762,183 @@
   {
     "sourceId": "D26",
     "title": "D26 · Add a cleanup tool for shader caches, temp files and old installers",
-    "description": "Desktop app · PC health and maintenance\nPhase 5 · Effort: M (a few days)\n\nWhy: Frees space safely\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "description": "Goal: Free space safely.\nWho: Claude\n\nSteps:\n1. Scan temp folders, NVIDIA and AMD shader caches and the Downloads installers.\n2. Show sizes, let users pick, and move items to the Recycle Bin instead of deleting.\n\nDone when: The cleanup frees space and everything is in the Recycle Bin.\n\nDesktop app · PC health and maintenance · Phase 5 · Effort: M (a few days)",
     "column": "todo",
     "priority": "medium",
     "phase": 5
+  },
+  {
+    "sourceId": "D27",
+    "title": "D27 · Add temperature and throttling logs while gaming, with an alert above a set limit",
+    "description": "Goal: Show overheating that hurts FPS.\nWho: Claude\n\nSteps:\n1. Temperatures are already saved every 5 seconds per session.\n2. Detect GPU clock drops at high temperature as throttling.\n3. Alert when the GPU passes a set limit (default 85 °C).\n\nDone when: A session marks throttling and the alert fires above the limit.\n\nDesktop app · PC health and maintenance · Phase 4 · Effort: M (a few days)",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 4
+  },
+  {
+    "sourceId": "D28",
+    "title": "D28 · Add a short stability test (CPU and GPU load for 10 minutes) with a pass or fail",
+    "description": "Goal: Check new builds and overclocks.\nWho: Claude\n\nSteps:\n1. Run a 10-minute CPU and GPU load while logging temperatures and clocks.\n2. Fail on errors, crashes or temperatures over the limit.\n\nDone when: The test gives pass or fail with a temperature graph.\n\nDesktop app · PC health and maintenance · Phase 4 · Effort: M (a few days)",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 4
+  },
+  {
+    "sourceId": "D29",
+    "title": "D29 · Add a Windows settings check: HAGS, Game Mode, VBS, mouse acceleration, display scaling",
+    "description": "Goal: Catch settings that change FPS and input lag.\nWho: Claude\n\nSteps:\n1. Read each setting from the registry and Windows APIs.\n2. Add them to the health check with what to change and where.\n\nDone when: The health check lists each setting with a fix.\n\nDesktop app · PC health and maintenance · Phase 3 · Effort: S (under a day)",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 3
   },
   {
     "sourceId": "D30",
     "title": "D30 · Add a weekly health report notification with one thing to fix",
-    "description": "Desktop app · PC health and maintenance\nPhase 5 · Effort: S (under a day)\n\nWhy: Brings the user back each week\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "description": "Goal: Bring users back each week.\nWho: Claude\n\nSteps:\n1. Run the health check weekly in the background.\n2. Send one Windows notification with the most useful fix.\n\nDone when: A weekly notification links to one fix.\n\nDesktop app · PC health and maintenance · Phase 5 · Effort: S (under a day)",
     "column": "todo",
     "priority": "medium",
     "phase": 5
   },
   {
+    "sourceId": "D31",
+    "title": "D31 · Add an \"upgrade for me\" page that ranks the best next part for the user's own PC and budget",
+    "description": "Goal: Offer the most useful paid feature, from real specs.\nWho: Claude\n\nSteps:\n1. Send the scanned specs to the site's advisor.\n2. Rank the next part by FPS gain per dollar for the user's games and budget.\n3. Link each pick to the plan builder and affiliate links.\n\nDone when: The app shows a ranked upgrade list for your PC.\n\nDesktop app · Upgrades and money · Phase 4 · Effort: M (a few days)",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 4
+  },
+  {
+    "sourceId": "D32",
+    "title": "D32 · Add part price alerts in the app, with affiliate links",
+    "description": "Goal: Turn app users into affiliate revenue.\nWho: Claude\n\nSteps:\n1. Let users watch parts from the upgrade list.\n2. Show a Windows notification when the price drops to their target, with an affiliate link.\n\nDone when: A watched part's drop shows a notification.\n\nDesktop app · Upgrades and money · Phase 4 · Effort: S (under a day)",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 4
+  },
+  {
     "sourceId": "D33",
-    "title": "D33 · Add a resale value estimate for the user’s current parts",
-    "description": "Desktop app · Upgrades and money\nPhase 5 · Effort: M (a few days)\n\nWhy: Helps people afford the upgrade\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "title": "D33 · Add a resale value estimate for the user's current parts",
+    "description": "Goal: Help users afford the upgrade.\nWho: Claude\n\nSteps:\n1. Needs W29 (used prices).\n2. Show what each current part sells for used and the net cost of the upgrade.\n\nDone when: The upgrade page shows net cost after selling old parts.\n\nDesktop app · Upgrades and money · Phase 5 · Effort: M (a few days)",
     "column": "todo",
     "priority": "medium",
     "phase": 5
+  },
+  {
+    "sourceId": "D34",
+    "title": "D34 · Add a compatibility check before buying: socket, PSU, case size, BIOS version",
+    "description": "Goal: Prevent costly mistakes.\nWho: Claude\n\nSteps:\n1. Check a chosen part against the scanned PC: CPU socket and chipset, PSU wattage, GPU length versus case, and BIOS support.\n2. Show pass, warn or fail with a reason.\n\nDone when: Picking an incompatible part shows why.\n\nDesktop app · Upgrades and money · Phase 4 · Effort: M (a few days)",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 4
+  },
+  {
+    "sourceId": "D35",
+    "title": "D35 · Track the user's upgrade plan inside the app, ticking steps off as new parts are detected",
+    "description": "Goal: Connect the app to the website's plans.\nWho: Claude\n\nSteps:\n1. Load the linked account's plans.\n2. When a scan detects a planned part, mark that step done and record a before and after session.\n\nDone when: Installing a planned part ticks its step on the website.\n\nDesktop app · Upgrades and money · Phase 4 · Effort: M (a few days)",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 4
+  },
+  {
+    "sourceId": "D36",
+    "title": "D36 · Add Pro-only features in the app, such as the overlay, game server ping and history beyond 30 days",
+    "description": "Goal: Give a reason to pay from inside the app.\nWho: Claude\n\nSteps:\n1. Read the linked account's plan.\n2. Lock the chosen features for Free with an Upgrade button that opens /pricing.\n\nDone when: A Free account sees the lock and a Pro account doesn't.\n\nDesktop app · Upgrades and money · Phase 3 · Effort: S (under a day)",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 3
+  },
+  {
+    "sourceId": "D37",
+    "title": "D37 · Add sign-in inside the app instead of only device linking",
+    "description": "Goal: Make the account and app feel like one product.\nWho: Claude\n\nSteps:\n1. Add Sign in that opens the browser and returns to the app (device code flow).\n2. Keep link codes as a fallback.\n\nDone when: Signing in from the app links it in one step.\n\nDesktop app · Upgrades and money · Phase 3 · Effort: M (a few days)",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 3
   },
   {
     "sourceId": "D38",
     "title": "D38 · Reward contributors with badges and free Pro time for recorded sessions",
-    "description": "Desktop app · Upgrades and money\nPhase 5 · Effort: S (under a day)\n\nWhy: More real data for the website\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "description": "Goal: Get more real data for the website.\nWho: Claude\n\nSteps:\n1. Contributors already get Plus free at 3 sessions in 30 days.\n2. Add badges (10, 50, 100 sessions) on the account and public profile.\n\nDone when: Badges show after the session counts are reached.\n\nDesktop app · Upgrades and money · Phase 5 · Effort: S (under a day)",
     "column": "todo",
     "priority": "medium",
     "phase": 5
   },
   {
+    "sourceId": "D39",
+    "title": "D39 · Add a one-click \"share my PC\" card image for Reddit and Discord",
+    "description": "Goal: Get free marketing each time someone shares.\nWho: Claude\n\nSteps:\n1. Generate an image with specs, a top FPS result and the FrameForecast link.\n2. Add Copy image and Save buttons.\n\nDone when: Pasting the image into Discord shows a clean card.\n\nDesktop app · Upgrades and money · Phase 4 · Effort: S (under a day)",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 4
+  },
+  {
     "sourceId": "D40",
-    "title": "D40 · Add a “what can I run” score for upcoming games using their minimum and recommended specs",
-    "description": "Desktop app · Upgrades and money\nPhase 5 · Effort: M (a few days)\n\nWhy: Timely reason to open the app before big releases\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "title": "D40 · Add a \"what can I run\" score for upcoming games using their minimum and recommended specs",
+    "description": "Goal: Give a timely reason to open the app.\nWho: Claude\n\nSteps:\n1. Keep a list of upcoming games with published specs.\n2. Compare to the scanned PC and show Below minimum, Minimum, Recommended or Above.\n\nDone when: Upcoming games show a score for your PC.\n\nDesktop app · Upgrades and money · Phase 5 · Effort: M (a few days)",
     "column": "todo",
     "priority": "medium",
     "phase": 5
+  },
+  {
+    "sourceId": "D41",
+    "title": "D41 · Sign the installer with a code-signing certificate",
+    "description": "Goal: Remove the \"Windows protected your PC\" warning.\nWho: Both\n\nSteps:\n1. Order a certificate: Azure Artifact Signing (about $10 a month) or an OV certificate from Certum or SSL.com.\n2. Finish the identity check (takes a few days).\n3. Give Claude access the way the provider says (never paste secrets in chat).\n4. Claude signs builds in npm run dist and publishes a signed release.\n\nDone when: Installing a fresh download shows your name as publisher.\n\nDesktop app · App quality and distribution · Phase 3 · Effort: S (under a day)",
+    "column": "todo",
+    "priority": "high",
+    "phase": 3
+  },
+  {
+    "sourceId": "D42",
+    "title": "D42 · Add automatic updates",
+    "description": "Goal: Get fixes to users without reinstalling.\nWho: Claude\n\nSteps:\n1. Use electron-updater with the frameforecast-desktop GitHub releases.\n2. Check on launch, download in the background, install on restart.\n3. Works best once D41 signing is in place.\n\nDone when: Publishing a new release updates an older install.\n\nDesktop app · App quality and distribution · Phase 3 · Effort: M (a few days)",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 3
+  },
+  {
+    "sourceId": "D43",
+    "title": "D43 · Offer a per-user installer that needs no admin prompt",
+    "description": "Goal: Lose fewer people during install.\nWho: Claude\n\nSteps:\n1. Set the NSIS installer to per-user (perMachine false).\n2. Ask for admin only for features that need it (DNS switch, drivers).\n\nDone when: A standard Windows user installs with no admin prompt.\n\nDesktop app · App quality and distribution · Phase 3 · Effort: S (under a day)",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 3
+  },
+  {
+    "sourceId": "D44",
+    "title": "D44 · Add a tray icon with quick stats and a start-with-Windows option",
+    "description": "Goal: Keep the app running for alerts and scheduled tests.\nWho: Claude\n\nProgress so far: Partly done: the tray icon exists.\n\nSteps:\n1. Add a tray menu with last FPS, GPU temperature and recording status.\n2. Add a \"Start with Windows\" setting (off by default).\n\nDone when: The tray shows stats and the app starts with Windows when on.\n\nDesktop app · App quality and distribution · Phase 3 · Effort: S (under a day)",
+    "column": "in_progress",
+    "priority": "medium",
+    "phase": 3
+  },
+  {
+    "sourceId": "D45",
+    "title": "D45 · Add a first-run tour that shows the 5 main features",
+    "description": "Goal: Help users find more than the specs page.\nWho: Claude\n\nSteps:\n1. Show 5 short steps on first launch: My PC, Health check, Record FPS, Speed test, Link account.\n2. Add Skip and a way to replay it from Settings.\n\nDone when: A fresh install shows the tour once.\n\nDesktop app · App quality and distribution · Phase 3 · Effort: S (under a day)",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 3
+  },
+  {
+    "sourceId": "D46",
+    "title": "D46 · Add light theme and compact mode options",
+    "description": "Goal: Match user preference.\nWho: Claude\n\nSteps:\n1. Add Theme (Dark, Light, System) and Compact mode settings.\n2. Check contrast in both themes.\n\nDone when: Switching theme updates every page.\n\nDesktop app · App quality and distribution · Phase 6 · Effort: S (under a day)",
+    "column": "todo",
+    "priority": "low",
+    "phase": 6
+  },
+  {
+    "sourceId": "D47",
+    "title": "D47 · Add crash reports with the user's permission",
+    "description": "Goal: Fix problems you'd never hear about.\nWho: Claude\n\nSteps:\n1. Add an opt-in \"Send crash reports\" setting.\n2. Send crashes to Sentry (W5) with no personal data.\n\nDone when: A test crash shows in Sentry only when opted in.\n\nDesktop app · App quality and distribution · Phase 3 · Effort: S (under a day)",
+    "column": "todo",
+    "priority": "medium",
+    "phase": 3
   },
   {
     "sourceId": "D48",
     "title": "D48 · Publish on the Microsoft Store and winget",
-    "description": "Desktop app · App quality and distribution\nPhase 5 · Effort: M (a few days)\n\nWhy: More installs and more trust\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "description": "Goal: Get more installs and more trust.\nWho: Both\n\nSteps:\n1. Do D41 first.\n2. Claude prepares the winget manifest and opens the pull request to microsoft/winget-pkgs.\n3. You create a Microsoft Partner Center developer account and submit the Store listing.\n\nDone when: winget install FrameForecast works and the Store listing is live.\n\nDesktop app · App quality and distribution · Phase 5 · Effort: M (a few days)",
     "column": "todo",
     "priority": "medium",
     "phase": 5
@@ -770,33 +946,17 @@
   {
     "sourceId": "D49",
     "title": "D49 · Add a portable version (no install) for USB sticks and PC shops",
-    "description": "Desktop app · App quality and distribution\nPhase 5 · Effort: S (under a day)\n\nWhy: Useful for builders checking many PCs\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "description": "Goal: Help builders check many PCs.\nWho: Claude\n\nSteps:\n1. Add a portable build target to electron-builder.\n2. Keep settings next to the exe instead of in AppData.\n3. Attach it to each release.\n\nDone when: The portable exe runs from a USB stick with no install.\n\nDesktop app · App quality and distribution · Phase 5 · Effort: S (under a day)",
     "column": "todo",
-    "priority": "medium",
+    "priority": "low",
     "phase": 5
   },
   {
-    "sourceId": "W19",
-    "title": "W19 · Translate the top pages into Spanish, Portuguese and German",
-    "description": "Website · Search traffic\nPhase 6 · Effort: L (a week or more)\n\nWhy: Large PC gaming audiences with less competition\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
-    "column": "todo",
-    "priority": "medium",
-    "phase": 6
-  },
-  {
     "sourceId": "D50",
-    "title": "D50 · Add translations that match the website’s languages",
-    "description": "Desktop app · App quality and distribution\nPhase 6 · Effort: M (a few days)\n\nWhy: Same new audiences as W19\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
+    "title": "D50 · Add translations that match the website's languages",
+    "description": "Goal: Reach the same new audiences as W19.\nWho: Claude\n\nSteps:\n1. Move app text into language files.\n2. Add Spanish, Portuguese and German with a language setting.\n\nDone when: The app switches language from Settings.\n\nDesktop app · App quality and distribution · Phase 6 · Effort: M (a few days)",
     "column": "todo",
-    "priority": "medium",
-    "phase": 6
-  },
-  {
-    "sourceId": "D46",
-    "title": "D46 · Add light theme and compact mode options",
-    "description": "Desktop app · App quality and distribution\nPhase 6 · Effort: S (under a day)\n\nWhy: Matches user preference\n\nSource: FrameForecast: 100 things to add and change · Dec 20, 2026 · @ClearRolex",
-    "column": "todo",
-    "priority": "medium",
+    "priority": "low",
     "phase": 6
   }
 ]

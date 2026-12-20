@@ -31,7 +31,7 @@ import {
   type AdminTaskBoard,
 } from "../../services/adminTaskBoards";
 
-import { importFrameForecastTasks } from "../../services/importFrameForecastTasks";
+import { FRAMEFORECAST_TASK_COUNT, importFrameForecastTasks } from "../../services/importFrameForecastTasks";
 
 type StatusTone = "success" | "error" | null;
 type EditorMode = "create" | "edit";
@@ -787,13 +787,16 @@ export default function AdminTasksPage() {
               <Button type="button" variant="secondary" loading={importingTasks}
                 disabled={loading || boardsLoading || Boolean(boardsError) || boardBusy}
                 onClick={async () => {
+                  if (!window.confirm(`Replace all tasks on FrameForecast with the updated ${FRAMEFORECAST_TASK_COUNT}-task list? This resets card details, statuses, priorities, assignments, due dates, and order to the supplied roadmap and removes cards outside that list. Other boards are unchanged.`)) return;
                   setImportingTasks(true);
                   setStatusMessage(null);
                   try {
-                    const count = await importFrameForecastTasks(
-                      activeBoardId, Math.max(-1, ...tasks.map((task) => task.order)) + 1,
-                    );
-                    setStatusMessage(count ? `Imported ${count} FrameForecast tasks. Existing imported cards were preserved.` : "All 100 FrameForecast tasks have already been imported.");
+                    const count = await importFrameForecastTasks(activeBoardId);
+                    resetEditorState();
+                    closeQuickAdd();
+                    setDraggingTaskId(null);
+                    setDropTarget(null);
+                    setStatusMessage(`FrameForecast rebuilt with ${count} tasks from the updated roadmap.`);
                     setStatusTone("success");
                   } catch (error) {
                     setStatusMessage(error instanceof Error ? error.message : "Unable to import tasks. Please try again.");
@@ -802,7 +805,7 @@ export default function AdminTasksPage() {
                     setImportingTasks(false);
                   }
                 }}>
-                Import 100 roadmap tasks
+                Replace with {FRAMEFORECAST_TASK_COUNT} updated tasks
               </Button>
             ) : null}
             <Button
