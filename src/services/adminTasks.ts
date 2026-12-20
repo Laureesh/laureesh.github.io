@@ -8,6 +8,7 @@ import { assertCurrentUserCanAccessAdmin } from "./adminSecurity";
 import { createRecord, deleteRecord, updateRecord } from "./repository";
 
 export interface AdminTaskDraft {
+  boardId?: string;
   title: string;
   description: string;
   column: TaskColumn;
@@ -32,6 +33,7 @@ const TASK_COLUMN_ORDER: Record<TaskColumn, number> = {
 
 function normalizeTaskDraft(input: AdminTaskDraft) {
   return {
+    boardId: input.boardId ?? "default",
     title: input.title.trim(),
     description: input.description.trim(),
     column: input.column,

@@ -295,6 +295,7 @@ export interface RankRecord extends TimestampFields {
 }
 
 export interface TaskRecord extends TimestampFields {
+  boardId?: string;
   id?: string;
   title: string;
   description: string;

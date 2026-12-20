@@ -24,6 +24,11 @@ import {
 import type { TaskColumn, TaskPriority, TaskRecord } from "../../types/models";
 import { getAuthPhotoURL } from "../../utils/authUserProfile";
 
+import {
+  createAdminTaskBoard, subscribeAdminTaskBoards, DEFAULT_TASK_BOARD, MAX_TASK_BOARDS,
+  type AdminTaskBoard,
+} from "../../services/adminTaskBoards";
+
 type StatusTone = "success" | "error" | null;
 type EditorMode = "create" | "edit";
 
@@ -308,7 +313,20 @@ function isTaskOverdue(task: TaskRecord) {
 export default function AdminTasksPage() {
   const { user, userProfile } = useAuth();
   const editorFormId = useId();
-  const [tasks, setTasks] = useState<TaskRecord[]>([]);
+  const [allTasks, setAllTasks] = useState<TaskRecord[]>([]);
+  const [boards, setBoards] = useState<AdminTaskBoard[]>([DEFAULT_TASK_BOARD]);
+  const [boardsLoading, setBoardsLoading] = useState(true);
+  const [boardsError, setBoardsError] = useState<string | null>(null);
+  const [activeBoardId, setActiveBoardId] = useState(DEFAULT_TASK_BOARD.id);
+  const [boardEditorOpen, setBoardEditorOpen] = useState(false);
+  const [boardName, setBoardName] = useState("");
+  const [boardError, setBoardError] = useState<string | null>(null);
+  const [creatingBoard, setCreatingBoard] = useState(false);
+  const tasks = allTasks.filter((task) => (task.boardId ?? DEFAULT_TASK_BOARD.id) === activeBoardId);
+  const setTasks = (nextTasks: TaskRecord[]) => setAllTasks((current) => [
+    ...current.filter((task) => (task.boardId ?? DEFAULT_TASK_BOARD.id) !== activeBoardId),
+    ...nextTasks,
+  ]);
   const [loading, setLoading] = useState(true);
   const [editorOpen, setEditorOpen] = useState(false);
   const [editorMode, setEditorMode] = useState<EditorMode>("create");
@@ -327,6 +345,18 @@ export default function AdminTasksPage() {
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [statusTone, setStatusTone] = useState<StatusTone>(null);
 
+  const boardBusy = saving || Boolean(movingTaskId || deletingTaskId || quickAddSubmittingColumn) || creatingBoard;
+  const activeBoard = boards.find((board) => board.id === activeBoardId) ?? DEFAULT_TASK_BOARD;
+
+  useEffect(() => subscribeAdminTaskBoards((records) => {
+    setBoards(records);
+    setBoardsLoading(false);
+    setBoardsError(null);
+  }, () => {
+    setBoardsLoading(false);
+    setBoardsError("Unable to load additional boards. Please reload to try again.");
+  }), []);
+
   const editingTask = tasks.find((task) => task.id === editingTaskId) ?? null;
   const currentUserAvatarSrc = userProfile?.photoURL || getAuthPhotoURL(user) || null;
   const currentUserCardLabel = userProfile?.username?.trim()
@@ -342,7 +372,7 @@ export default function AdminTasksPage() {
   useEffect(() => {
     const unsubscribe = subscribeAdminTasks(
       (records) => {
-        setTasks(records);
+        setAllTasks(records);
         setLoading(false);
       },
       () => {
@@ -498,6 +528,7 @@ export default function AdminTasksPage() {
     try {
       await createAdminTask(
         {
+          boardId: activeBoardId,
           title,
           description: "",
           column,
@@ -584,7 +615,7 @@ export default function AdminTasksPage() {
         setStatusMessage("Task updated.");
         setStatusTone("success");
       } else {
-        await createAdminTask(sharedUpdates, user.uid, getColumnTasks(tasks, formState.column).length);
+        await createAdminTask({ ...sharedUpdates, boardId: activeBoardId }, user.uid, getColumnTasks(tasks, formState.column).length);
         setStatusMessage("Task added to the board.");
         setStatusTone("success");
       }
@@ -646,7 +677,7 @@ export default function AdminTasksPage() {
           <div className="admin-stat-card">
             <span className="admin-stat-card__label">Total cards</span>
             <strong>{totalTasks}</strong>
-            <span>Every admin task currently stored in Firestore</span>
+            <span>Cards on {activeBoard.name}</span>
           </div>
           <div className="admin-stat-card">
             <span className="admin-stat-card__label">Active work</span>
@@ -665,13 +696,39 @@ export default function AdminTasksPage() {
         <div className="admin-panel__header">
           <div className="admin-panel__title-row">
             <Clock3 size={18} />
-            <h2>Board</h2>
+            <h2>{activeBoard.name}</h2>
           </div>
           <p>
             Click a card to open details, drag cards to reorder them, and add new work directly from the
             lane where it belongs.
           </p>
         </div>
+
+        <div className="admin-task-board-picker" aria-label="Task boards">
+          <div className="admin-task-board-picker__tabs">
+            {boards.map((board) => (
+              <Button key={board.id} variant={board.id === activeBoardId ? "primary" : "secondary"}
+                aria-pressed={board.id === activeBoardId} disabled={boardBusy}
+                onClick={() => {
+                  setActiveBoardId(board.id);
+                  resetEditorState();
+                  closeQuickAdd();
+                  setDraggingTaskId(null);
+                  setDropTarget(null);
+                  setStatusMessage(null);
+                }}>
+                {board.name}
+              </Button>
+            ))}
+          </div>
+          <Button variant="secondary" icon={<Plus size={16} />}
+            disabled={boardsLoading || Boolean(boardsError) || boardBusy || boards.length >= MAX_TASK_BOARDS}
+            onClick={() => { setBoardName(""); setBoardError(null); setBoardEditorOpen(true); }}>
+            New board ({boards.length}/{MAX_TASK_BOARDS})
+          </Button>
+        </div>
+        {boards.length >= MAX_TASK_BOARDS ? <p className="admin-task-toolbar__hint">Maximum of 3 boards reached.</p> : null}
+        {boardsError ? <div role="alert" className="admin-inline-status is-error">{boardsError}</div> : null}
 
         <div className="admin-task-toolbar">
           <div className="admin-task-toolbar__info">
@@ -685,6 +742,7 @@ export default function AdminTasksPage() {
               type="button"
               variant="secondary"
               icon={<Plus size={16} />}
+              disabled={loading}
               onClick={() => openCreateTask("todo")}
             >
               New task
@@ -957,6 +1015,37 @@ export default function AdminTasksPage() {
           </div>
         )}
       </section>
+
+      <Modal open={boardEditorOpen} title="Create board" onClose={() => {
+        if (!creatingBoard) setBoardEditorOpen(false);
+      }}>
+        <form className="admin-content-form" onSubmit={async (event) => {
+          event.preventDefault();
+          if (creatingBoard) return;
+          setCreatingBoard(true);
+          setBoardError(null);
+          try {
+            const board = await createAdminTaskBoard(boardName);
+            setBoards((current) => current.some((item) => item.id === board.id) ? current : [...current, board]);
+            setActiveBoardId(board.id);
+            closeQuickAdd();
+            resetEditorState();
+            setDraggingTaskId(null);
+            setDropTarget(null);
+            setStatusMessage(null);
+            setBoardEditorOpen(false);
+          } catch (error) {
+            setBoardError(error instanceof Error ? error.message : "Unable to create board. Please try again.");
+          } finally {
+            setCreatingBoard(false);
+          }
+        }}>
+          <Input label="Board name" value={boardName} maxLength={60} autoFocus required
+            onChange={(event) => setBoardName(event.target.value)} error={boardError ?? undefined}
+            placeholder="e.g. Website improvements" />
+          <Button type="submit" loading={creatingBoard} disabled={!boardName.trim()}>Create board</Button>
+        </form>
+      </Modal>
 
       <Modal
         open={editorOpen}
