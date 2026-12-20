@@ -2,6 +2,8 @@ import { useEffect, useId, useLayoutEffect, useRef, useState, type DragEvent, ty
 import { Timestamp } from "firebase/firestore";
 import {
   CalendarRange,
+  ChevronLeft,
+  ChevronRight,
   Clock3,
   GripVertical,
   ListTodo,
@@ -317,6 +319,7 @@ export default function AdminTasksPage() {
   const editorFormId = useId();
   const titleFieldRef = useRef<HTMLTextAreaElement>(null);
   const detailsFieldRef = useRef<HTMLTextAreaElement>(null);
+  const originalTaskFormRef = useRef<TaskFormState>(EMPTY_TASK_FORM);
   const [allTasks, setAllTasks] = useState<TaskRecord[]>([]);
   const [boards, setBoards] = useState<AdminTaskBoard[]>([DEFAULT_TASK_BOARD]);
   const [boardsLoading, setBoardsLoading] = useState(true);
@@ -386,6 +389,8 @@ export default function AdminTasksPage() {
   }), []);
 
   const editingTask = tasks.find((task) => task.id === editingTaskId) ?? null;
+  const navigableTasks = sortAdminTasks(tasks).filter((task) => Boolean(task.id));
+  const editingTaskIndex = navigableTasks.findIndex((task) => task.id === editingTaskId);
   const currentUserAvatarSrc = userProfile?.photoURL || getAuthPhotoURL(user) || null;
   const currentUserCardLabel = userProfile?.username?.trim()
     ? `@${userProfile.username.trim()}`
@@ -452,9 +457,21 @@ export default function AdminTasksPage() {
     setStatusTone(null);
     setEditorMode("edit");
     setEditingTaskId(task.id ?? null);
-    setFormState(toTaskFormState(task));
+    const taskForm = toTaskFormState(task);
+    originalTaskFormRef.current = taskForm;
+    setFormState(taskForm);
     setFormError(null);
     setEditorOpen(true);
+  };
+
+  const navigateTask = (direction: -1 | 1) => {
+    if (saving || deletingTaskId || editingTaskIndex < 0) return;
+    const nextTask = navigableTasks[editingTaskIndex + direction];
+    if (!nextTask) return;
+    const hasUnsavedChanges = JSON.stringify(formState) !== JSON.stringify(originalTaskFormRef.current);
+    if (hasUnsavedChanges && !window.confirm("Discard unsaved changes and open another task? Cancel to keep editing and save your changes.")) return;
+    openEditTask(nextTask);
+    titleFieldRef.current?.closest(".ui-modal__body")?.scrollTo({ top: 0 });
   };
 
   const handleTaskDrop = async (targetColumn: TaskColumn, targetIndex: number) => {
@@ -1108,6 +1125,21 @@ export default function AdminTasksPage() {
         size="lg"
         footer={(
           <>
+            {editorMode === "edit" && editingTask ? (
+              <nav className="admin-task-editor__navigation" aria-label="Browse board tasks">
+                <Button type="button" variant="secondary" size="sm" icon={<ChevronLeft size={16} />}
+                  disabled={saving || Boolean(deletingTaskId) || editingTaskIndex <= 0}
+                  onClick={() => navigateTask(-1)}>
+                  Previous task
+                </Button>
+                <span aria-live="polite">{editingTaskIndex + 1} of {navigableTasks.length}</span>
+                <Button type="button" variant="secondary" size="sm" icon={<ChevronRight size={16} />}
+                  disabled={saving || Boolean(deletingTaskId) || editingTaskIndex < 0 || editingTaskIndex >= navigableTasks.length - 1}
+                  onClick={() => navigateTask(1)}>
+                  Next task
+                </Button>
+              </nav>
+            ) : null}
             {editorMode === "edit" && editingTask ? (
               <Button
                 type="button"

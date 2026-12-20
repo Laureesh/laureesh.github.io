@@ -1715,3 +1715,22 @@
   overflow: hidden;
   overflow-wrap: anywhere;
 }
+
+.ui-modal__footer:has(.admin-task-editor__navigation) {
+  flex-wrap: wrap;
+}
+
+.admin-task-editor__navigation {
+  display: flex;
+  flex: 0 0 100%;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.admin-task-editor__navigation > span {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
