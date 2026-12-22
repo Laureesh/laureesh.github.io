@@ -679,7 +679,25 @@ export default function AdminTasksPage() {
         setStatusTone("success");
       }
 
-      resetEditorState();
+      if (editorMode === "edit" && editingTask?.id) {
+        const savedFormState = {
+          ...formState,
+          title: sharedUpdates.title,
+          description: sharedUpdates.description,
+          assignedTo: sharedUpdates.assignedTo ?? "",
+        };
+        originalTaskFormRef.current = savedFormState;
+        setFormState(savedFormState);
+        const nextTaskIndex = editingTaskIndex < navigableTasks.length - 1
+          ? editingTaskIndex + 1
+          : editingTaskIndex - 1;
+        const nextTask = navigableTasks[nextTaskIndex];
+        if (nextTask) {
+          openEditTask(nextTask);
+        }
+      } else {
+        resetEditorState();
+      }
     } catch {
       setStatusMessage("Unable to save task changes right now.");
       setStatusTone("error");
@@ -1228,7 +1246,7 @@ export default function AdminTasksPage() {
           <div className="admin-task-editor__intro">
             <p>
               {editorMode === "edit" && editingTask
-                ? "Update the card details here. You can still drag the card on the board when you close this modal."
+                ? "Saving advances to the next task, or the previous task when you reach the end of the list."
                 : "Create a full card with description, priority, assignee, and due date."}
             </p>
           </div>
