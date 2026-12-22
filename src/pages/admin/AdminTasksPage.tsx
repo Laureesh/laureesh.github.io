@@ -855,7 +855,8 @@ export default function AdminTasksPage() {
 
         <div className="admin-task-filters">
           <Input label="Search tasks" type="search" icon={<Search size={16} />}
-            placeholder="Search titles and details…" value={taskView.search}
+            placeholder={'e.g. Who: Claude, "Website ·"'} hint="Separate terms with spaces or commas; all must match. Quote phrases."
+            value={taskView.search}
             onChange={(event) => setTaskView((view) => ({ ...view, search: event.target.value }))} />
           <Select label="Filter by column" value={taskView.column}
             options={[{ value: "", label: "All columns" }, ...TASK_COLUMN_OPTIONS]}

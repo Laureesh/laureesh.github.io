@@ -26,6 +26,19 @@ test("search and highlighting treat special characters literally", () => {
     .filter((part) => part.match).map((part) => part.text), ["<script>"]);
 });
 
+test("search requires every term and supports quoted phrases", () => {
+  const searchTasks = [
+    { id: "match", title: "Claude support", description: "Who: Claude\nCategory: Website · Ops", column: "todo", priority: "low" },
+    { id: "one-term", title: "Claude support", description: "Who: Claude\nCategory: Internal", column: "todo", priority: "low" },
+    { id: "other-term", title: "Website support", description: "Who: Both\nCategory: Website · Ops", column: "todo", priority: "low" },
+  ];
+  const searchIds = (search) => getVisibleTasks(searchTasks, { ...DEFAULT_TASK_VIEW, search }).map((task) => task.id);
+
+  assert.deepEqual(searchIds('Who: Claude, "Website ·"'), ["match"]);
+  assert.deepEqual(searchIds("Who: Claude Website"), ["match"]);
+  assert.deepEqual(searchIds('"Who: Claude" "Website ·"'), ["match"]);
+});
+
 test("search combines with column, priority, and assignee filters", () => {
   assert.deepEqual(ids({ search: "keyword", column: "in_progress", priority: "high", assignee: "name:Laureesh" }), ["b"]);
   assert.deepEqual(ids({ search: "keyword", priority: "medium" }), []);
